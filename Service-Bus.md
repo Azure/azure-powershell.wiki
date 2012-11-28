@@ -1,4 +1,4 @@
-# Design for Service Bus Powershell
+## Design for Service Bus Powershell
 
      New-AzureSBNamespace -Name -Location
 Creates a new namespace
