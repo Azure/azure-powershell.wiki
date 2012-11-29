@@ -14,10 +14,10 @@ Remove a namespace
 
 **Name**: Namespace to remove <br>
 
-     Get-AzureServiceSBLocation
+     Get-AzureSBLocation
 Retrieve the list of available locations
 
-     Test-AzureName [-Namespace*] (P2)
+     Test-AzureName [-Namespace] (P2)
 Verify whether the namespace is available
 
 **Namespace**: Namespace to verify
