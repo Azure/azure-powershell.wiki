@@ -30,7 +30,34 @@ Get-AzureWebsite | Remove-AzureWebsite
 ```
 Get-AzureWebsite will return a set of Website objects and then invoke Remove-AzureWebsite passing each object one by one. 
 
-As long as the property names match in the objects getting returned from Get-AzureWebsite and Remove-AzureWebsite's properties are properly annotated with [Parameter(ValueFromPipeline)] you'll get some piping for free.
+#### Piping in
+
+As long as the property names match in the objects getting returned from Get-AzureWebsite and Remove-AzureWebsite's properties are properly annotated with [Parameter(ValueFromPipeline)] piping in will work.
+
+In this case, the ```RemoveAzureWebsite``` and ```GetAzureWebsite``` classes both inherit from ```WebsitesBaseCmdlet```. This base class includes a "Name" parameter which is properly annotated as is shown below:
+
+```csharp
+[Parameter(Position = 0, Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = "The web site name.")]
+[ValidateNotNullOrEmpty]
+public string Name
+{
+   get;
+   set;
+}
+```
+
+ValueFromPipelineByPropertyName=true instructs Powershell to try to match any objects coming in by the property name and type. If it finds a match then the value will be plugged in. Multiple properties can be annotated in this way.
+
+#### Piping out
+
+To pipe out, you use the cmdlet's WriteObject method. This will then write the objects out to the pipeline. Below is an example of how this is done in the ```GetAzureWebsite``` class.
+
+```
+protected virtual void WriteWebsites(IEnumerable<Site> websites)
+{
+    WriteObject(websites, true);
+}
+```
 
 For more information on piping, see the following links:
 
