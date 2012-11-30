@@ -46,7 +46,7 @@ public string Name
 }
 ```
 
-ValueFromPipelineByPropertyName=true instructs Powershell to try to match any objects coming in by the property name and type. If it finds a match then the value will be plugged in. Multiple properties can be annotated in this way.
+ValueFromPipelineByPropertyName=true instructs Powershell to try to match any objects coming in from the pipeline by the property name and type. If it finds a match then the value will be plugged in. Multiple properties can be annotated in this way.
 
 #### Piping out
 
