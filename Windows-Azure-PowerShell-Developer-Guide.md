@@ -18,14 +18,16 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 ```
 -NoExit -Command "Import-Module .\Microsoft.WindowsAzure.Management.CloudService.dll, .\Microsoft.WindowsAzure.Management.dll"
 ```
+
 ## Authoring cmdlets
 ### Understanding piping
+
 In Powershell cmdlets pipe objects between one another. Cmdlets should not return text, they should return objects.
 
 For example, if you use our Azure cmdlets, you can do the following
-
-     Get-AzureWebsite | Remove-AzureWebsite
-
+```
+Get-AzureWebsite | Remove-AzureWebsite
+```
 Get-AzureWebsite will return a set of Website objects and then invoke Remove-AzureWebsite passing each object one by one. 
 
 As long as the property names match in the objects getting returned from Get-AzureWebsite and Remove-AzureWebsite's properties are properly annotated with [Parameter(ValueFromPipeline)] you'll get some piping for free.
