@@ -19,7 +19,7 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 -NoExit -Command "Import-Module .\Microsoft.WindowsAzure.Management.CloudService.dll, .\Microsoft.WindowsAzure.Management.dll"
 ```
 
-## Authoring cmdlets
+## Developing cmdlets
 ### Understanding piping
 
 In Powershell cmdlets pipe objects between one another. Cmdlets should not return text, they should return objects.
