@@ -32,7 +32,7 @@ Get-AzureWebsite will return a set of Website objects and then invoke Remove-Azu
 
 #### Piping in
 
-As long as the property names match in the objects getting returned from Get-AzureWebsite, with those of Remove-AzureWebsite, and Remove-AzureWebsite's properties are properly annotated with [Parameter(ValueFromPipeline)], then piping between them works.
+As long as the property names of the objects getting returned from Get-AzureWebsite match those of Remove-AzureWebsite, and Remove-AzureWebsite's properties are properly annotated with [Parameter(ValueFromPipeline)], then piping between them works.
 
 In this case, the ```RemoveAzureWebsite``` and ```GetAzureWebsite``` classes both inherit from ```WebsitesBaseCmdlet```. This base class includes a "Name" parameter which is properly annotated as is shown below:
 
