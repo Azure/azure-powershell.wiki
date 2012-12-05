@@ -1,6 +1,7 @@
 ## Management.CloudService
+The error channel has default behavior with all cmdlets that it emits the propagated exceptions as they are except for `CommunicationException` as it tries to give more HTTP friendly error for this particular exception.
 ### Add-AzureCacheWorkerRole
-**Output**
+**Output Channel**
 
 Object Type
 ```c#
@@ -11,7 +12,7 @@ Properties
 RoleName - string
 ```
 ### New-AzureServiceProject
-**Output**
+**Output Channel**
 
 Object Type
 ```c#
@@ -22,6 +23,6 @@ Properties
 ServiceName - string
 RootPath - string
 ```
-**Verbose**
+**Verbose Channel**
 Creation successful
 > Service has been created at _root path_
