@@ -25,7 +25,9 @@ RootPath - string
 ```
 **Verbose Channel**
 Creation successful
-> Service has been created at _root path_
+>
+Service has been created at _root path_
+>
 ### Disable-AzureRemoteDesktop
 No messaging provided
 ### Enable-AzureMemcacheRole
