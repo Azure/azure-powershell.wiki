@@ -76,3 +76,22 @@ RootPath - string
 Creation successful
 
 >Service has been created at _root path_
+
+### Set-AzureServiceProject
+**Output Channel**
+
+Object Type
+```c#
+Microsoft.WindowsAzure.Management.CloudService.Model.ServiceSettings
+```
+Properties
+```c#
+Slot - string
+Location - string
+Subscription - string
+StorageAccountName - string
+```
+
+### Set-AzureServiceProjectRole
+No messaging provided
+### 
