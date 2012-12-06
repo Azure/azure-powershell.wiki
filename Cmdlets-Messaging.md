@@ -11,24 +11,6 @@ Properties
 ```c#
 RoleName - string
 ```
-### New-AzureServiceProject
-**Output Channel**
-
-Object Type
-```c#
-Microsoft.WindowsAzure.Management.CloudService.Model.AzureService
-```
-Properties
-```c#
-ServiceName - string
-RootPath - string
-```
-**Verbose Channel**
-
-Creation successful
-
->Service has been created at _root path_
-
 ### Disable-AzureRemoteDesktop
 No messaging provided
 ### Enable-AzureMemcacheRole
@@ -52,3 +34,45 @@ Cache is already enabled for the web role
 Memcache is enabled successfully on the web role
 
 >Memcache is enabled for role " _web role name_ " using cache role " _cache worker role name_ " to connect use server name " _host name_ " with port _shim port_
+### Enable-AzureServiceProjectRemoteDesktop
+**Error Channel**
+
+Password is not provided
+
+>Argument required "Password"
+
+The provided password is not complex
+
+>The password should include at least three different kinds of characters (uppercase, lowercase, digits, and other symbols) and be at least six characters long.
+
+### Get-AzureServiceProjectRoleRuntime
+**Output Channel**
+
+Object Type
+```c#
+List<Microsoft.WindowsAzure.Management.CloudService.Model.CloudRuntimePackage>
+```
+Properties
+```c#
+Runtime - Microsoft.WindowsAzure.Management.CloudService.Model.Runtime
+Version - string
+PackageUri - System.Uri
+IsDefault - bool
+```
+### New-AzureServiceProject
+**Output Channel**
+
+Object Type
+```c#
+Microsoft.WindowsAzure.Management.CloudService.Model.AzureService
+```
+Properties
+```c#
+ServiceName - string
+RootPath - string
+```
+**Verbose Channel**
+
+Creation successful
+
+>Service has been created at _root path_
