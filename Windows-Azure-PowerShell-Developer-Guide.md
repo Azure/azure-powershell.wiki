@@ -81,7 +81,7 @@ The test project for the new added cmdlets
 
 **Adding to Windows Azure PowerShell [Azure.psd1](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management/Azure.psd1)**
 
-** Adding to MSI setup project**
+**Adding to MSI setup project**
 
 ## Developing cmdlets
 ### Understanding piping
