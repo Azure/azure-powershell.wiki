@@ -27,43 +27,44 @@ It's recommended to enable verbose as it's enabled by default when using Windows
 ## Getting a new cmdlet it
 ### The story
 Based of [Lord of the Rings novel](http://en.wikipedia.org/wiki/The_Lord_of_the_Rings), [Sauron](http://en.wikipedia.org/wiki/Sauron) the creator of [rings of power](http://en.wikipedia.org/wiki/Rings_of_Power) decided to move to the cloud. So he asked one of his slaves to add these cmdletts to Windows Azure PowerShell:
-_Get-AzureRingOfPower_
-_Add-AzureRingOfPower_
-_Remove-AzureRingOfPower_
+
+**Get-AzureRingOfPower**
+
+**Add-AzureRingOfPower**
+
+**Remove-AzureRingOfPower**
 
 ### The REST backbone (ServiceManagement.csproj)
 
 This project holds main parts of doing REST calls with Windows Azure.
 
-_Add Operation Contracts (Contract)_
+**Add Operation Contracts (Contract)**
 
-_Add Data Contract (ResourceModel)_
+**Add Data Contract (ResourceModel)**
 
 ### Windows Azure PowerShell cmdlets backbone (Management.csproj)
 
 Common pieces of code to deal with PowerShell, it contains all base cmdlets that Sauron slave need to extend to add their own cmdlets.
 
-_When to extend CmdletBase.cs_
+**When to extend CmdletBase.cs**
 
-_When to extend CloudBaseCmdlet.cs_
+**When to extend CloudBaseCmdlet.cs**
 
 ### Rings of Power Project (Management.RingsOfPower.csproj)
 
 The rings of power management project which will contain the actual cmdlets that users are going to use.
 
-_Microsoft.WindowsAzure.Management.RingsOfPower.dll-Help.xml_
+**Microsoft.WindowsAzure.Management.RingsOfPower.dll-Help.xml**
 
-_MSSharedLibKey.snk_
+**MSSharedLibKey.snk**
 
-_Project Cofiguration_
+**Project Cofiguration**
  
-_Implemening Get-AzureRingOfPower_
+**Implemening Get-AzureRingOfPower**
 
-_Implemening Add-AzureRingOfPower_
+**Implemening Add-AzureRingOfPower**
 
-_Implemening Remove-AzureRingOfPower_
-
-
+**Implemening Remove-AzureRingOfPower**
 
 ### Rings of Power Test Project (Management.RingsOfPower.Test.csproj)
 
