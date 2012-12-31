@@ -19,6 +19,54 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 -NoExit -Command "Import-Module .\Microsoft.WindowsAzure.Management.CloudService.dll, .\Microsoft.WindowsAzure.Management.dll"
 ```
 
+It's recommended to enable verbose as it's enabled by default when using Windows Azure PowerShell shortcut
+```
+-NoExit -Command "$VerbosePreference=\"Continue\";Import-Module .\Microsoft.WindowsAzure.Management.CloudService.dll, .\Microsoft.WindowsAzure.Management.dll"
+```
+
+## Getting a new cmdlet it
+### The story
+Based of [Lord of the Rings novel](http://en.wikipedia.org/wiki/The_Lord_of_the_Rings) [Sauron](http://en.wikipedia.org/wiki/Sauron) the creator of [rings of power](http://en.wikipedia.org/wiki/Rings_of_Power) decided to move to the cloud. So he asked one of his slaves to add these cmdletts to Windows Azure PowerShell:
+_Get-AzureRingOfPower_
+_Add-AzureRingOfPower_
+_Remove-AzureRingOfPower_
+
+### The REST backbone (ServiceManagement.csproj)
+
+This project holds main parts of doing REST calls with Windows Azure.
+
+_Add Operation Contracts (Contract)_
+
+_Add Data Contract (ResourceModel)_
+
+### Windows Azure PowerShell cmdlets backbone (Management.csproj)
+
+Common pieces of code to deal with PowerShell, it contains all base cmdlets that Sauron slave need to extend to add their own cmdlets.
+
+_When to extend CmdletBase.cs_
+
+_When to extend CloudBaseCmdlet.cs_
+
+### Rings of Power Project (Management.RingsOfPower.csproj)
+
+The rings of power management project which will contain the actual cmdlets that users are going to use.
+
+_Microsoft.WindowsAzure.Management.RingsOfPower.dll-Help.xml_
+
+_MSSharedLibKey.snk_
+
+_Project Cofiguration_
+ 
+_Implemening Get-AzureRingOfPower_
+
+_Implemening Add-AzureRingOfPower_
+
+_Implemening Remove-AzureRingOfPower_
+
+
+
+### Rings of Power Test Project (Management.RingsOfPower.Test.csproj)
+
 ## Developing cmdlets
 ### Understanding piping
 
