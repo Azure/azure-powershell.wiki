@@ -46,9 +46,9 @@ This project holds main parts of doing REST calls with Windows Azure.
 
 Common pieces of code to deal with PowerShell, it contains all base cmdlets that Sauron slave need to extend to add their own cmdlets.
 
-**When to extend CmdletBase.cs**
+**Extending CmdletBase.cs**
 
-**When to extend CloudBaseCmdlet.cs**
+**Extending CloudBaseCmdlet.cs**
 
 ### Rings of Power Project (Management.RingsOfPower.csproj)
 
@@ -59,6 +59,8 @@ The rings of power management project which will contain the actual cmdlets that
 **MSSharedLibKey.snk**
 
 **Project Cofiguration**
+
+**Microsoft.WindowsAzure.Management.RingsOfPower.format.ps1xml**
  
 **Implemening Get-AzureRingOfPower**
 
@@ -67,6 +69,19 @@ The rings of power management project which will contain the actual cmdlets that
 **Implemening Remove-AzureRingOfPower**
 
 ### Rings of Power Test Project (Management.RingsOfPower.Test.csproj)
+The test project for the new added cmdlets
+
+**MSSharedLibKey.snk**
+
+**Project Cofiguration**
+
+**Implementing SimpleRingsOfPowerManagement.cs (Mock Channel)**
+
+### Inject the cmdlets into Windows Azure PowerShell installation
+
+**Adding to Windows Azure PowerShell [Azure.psd1](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management/Azure.psd1)**
+
+** Adding to MSI setup project**
 
 ## Developing cmdlets
 ### Understanding piping
