@@ -62,11 +62,11 @@ The rings of power management project which will contain the actual cmdlets that
 
 **Microsoft.WindowsAzure.Management.RingsOfPower.format.ps1xml**
  
-**Implemening Get-AzureRingOfPower**
+**Implementing Get-AzureRingOfPower**
 
-**Implemening Add-AzureRingOfPower**
+**Implementing Add-AzureRingOfPower**
 
-**Implemening Remove-AzureRingOfPower**
+**Implementing Remove-AzureRingOfPower**
 
 ### Rings of Power Test Project (Management.RingsOfPower.Test.csproj)
 The test project for the new added cmdlets
