@@ -61,6 +61,8 @@ The rings of power management project which will contain the actual cmdlets that
 **Project Cofiguration**
 
 **Microsoft.WindowsAzure.Management.RingsOfPower.format.ps1xml**
+
+**Implementing RingOfPowerCmdletBase**
  
 **Implementing Get-AzureRingOfPower**
 
