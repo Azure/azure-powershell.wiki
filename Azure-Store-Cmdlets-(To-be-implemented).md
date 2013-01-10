@@ -1,0 +1,5 @@
+Get-AzureStoreAvailableAddon
+New-AzureStoreAddOn
+Get-AzureStoreAddon
+Set-AzureStoreAddon
+Remove-AzureStoreAddon
