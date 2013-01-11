@@ -1,8 +1,7 @@
 # Get all the available Azure Store Add-Ons
 
-```
-Get-AzureStoreAvailableAddon [[-CountryCode] <String>]
-```
+``Get-AzureStoreAvailableAddon [[-CountryCode] <String>]``
+
 Get all the available Azure Store Addons.
 * ``-CountryCode``: only return the Azure Store Addons available in that country.
 
