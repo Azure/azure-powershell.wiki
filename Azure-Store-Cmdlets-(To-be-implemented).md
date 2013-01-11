@@ -26,5 +26,6 @@ Set-AzureStoreAddon [-Name] <String> [-Plan] <String> [[-PromotionCode] <String>
 
 Remove an Azure Store Add-On you purchased
 ```
-Remove-AzureStoreAddon [-Name] <String> [[-Provider] <String>] [[-Location] <String>] [[-SubscriptionName] <String>]
+Remove-AzureStoreAddon [-Name] <String> [[-Provider] <String>] [[-Location] <String>]
+ [[-SubscriptionName] <String>]
 ```
