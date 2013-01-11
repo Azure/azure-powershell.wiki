@@ -8,18 +8,20 @@ Get all the available Azure Store Addons.
 
 ## Purchase an Azure Store Add-On
 ```
-New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Plan] <String> [[-Location] <String>]
- [[-PromotionCode] <String>] [[-SubscriptionName] <String>]
+New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Plan] <String>
+ [[-Location] <String>] [[-PromotionCode] <String>] [[-SubscriptionName] <String>]
 ```
 
 Get One or All Azure Store Add-Ons you purchased
 ```
-Get-AzureStoreAddon [[-Name] <String>] [[-Provider] <String>] [[-Location] <String>] [[-SubscriptionName] <String>]
+Get-AzureStoreAddon [[-Name] <String>] [[-Provider] <String>] [[-Location] <String>]
+ [[-SubscriptionName] <String>]
 ```
 
 Change the Plan and/or Promotion Code of an Azure Store Add-On
 ```
-Set-AzureStoreAddon [-Name] <String> [-Plan] <String> [[-PromotionCode] <String>] [[-Provider] <String>] [[-Location] <String>] [[-SubscriptionName] <String>]
+Set-AzureStoreAddon [-Name] <String> [-Plan] <String> [[-PromotionCode] <String>]
+ [[-Provider] <String>] [[-Location] <String>] [[-SubscriptionName] <String>]
 ```
 
 Remove an Azure Store Add-On you purchased
