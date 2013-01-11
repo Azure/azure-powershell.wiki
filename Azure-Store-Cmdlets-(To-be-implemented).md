@@ -1,5 +1,4 @@
-# Get all the available Azure Store Add-Ons
-
+## Get all the available Azure Store Add-Ons for purchasing
 ```
 Get-AzureStoreAvailableAddon [[-CountryCode] <String>]
 ```
