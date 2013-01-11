@@ -7,7 +7,10 @@ Get all the available Azure Store Addons.
 * ``-CountryCode``: only return the Azure Store Addons available in that country.
 
 ## Purchase an Azure Store Add-On
-``New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Plan] <String> [[-Location] <String>] [[-PromotionCode] <String>] [[-SubscriptionName] <String>]``
+```
+New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Plan] <String> [[-Location] <String>]
+ [[-PromotionCode] <String>] [[-SubscriptionName] <String>]
+```
 
 Get One or All Azure Store Add-Ons you purchased
 ```
