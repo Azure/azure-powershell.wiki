@@ -1,67 +1,64 @@
 ## Get all the available Azure Store Add-Ons for purchasing
 ```
-Get-AzureStoreAvailableAddon [[-Market] <String>]
+Get-AzureStoreAvailableAddon [[-Country] <String>]
 ```
 * **Parameters**
-    * ``-Market``: if specified only return the Azure Store Add-Ons available in that market. Otherwise, return the Azure Store Add-Ons available in all markets.
+    * ``-Country``: If specified only return the Azure Store Add-Ons available in that Country. Default is ``US``.
 * **Output**
 * **Verbose**
 
 ## Purchase an Azure Store Add-On
 ```
 New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Plan] <String>
- [[-Location] <String>] [[-PromotionCode] <String>] [[-SubscriptionName] <String>]
+ [[-Location] <String>] [[-PromotionCode] <String>]
 ```
 * **Parameters**
-    * ``-Name``:
-    * ``-Provider``:
-    * ``-Addon``:
-    * ``-Plan``:
-    * ``-Location``:
-    * ``-PromotionCode``:
-    * ``-SubscriptionName``:
+    * ``-Name``: Name of the add-on instance being created. Must be unique per provider per location.
+    * ``-Provider``: Name of the provider of the add-on.
+    * ``-Addon``: Name of the add-on you want to purchase.
+    * ``-Plan``: Name of the plan you want to purchase.
+    * ``-Location``: Location of the add-on instance being created. Default is ``East US``.
+    * ``-PromotionCode``: Promotion Code if you have any.
     * ``-WhatIf``:
 * **Output**
 * **Verbose**
 
 ## Get One or All Azure Store Add-Ons you purchased
 ```
-Get-AzureStoreAddon [[-Name] <String>] [[-Provider] <String>] [[-Location] <String>]
- [[-SubscriptionName] <String>]
+Get-AzureStoreAddon [[-Name] <String>] [[-Provider] <String>]
 ```
 * **Parameters**
-    * ``-Name``:
-    * ``-Provider``:
-    * ``-Location``:
-    * ``-SubscriptionName``:
+    * ``-Name``: Name of the add-on instances you want to get.
+        * If provided, will return all the instances which match the name if provided.
+        * If not provided, will return all the add-on instances of the subscription.
+    * ``-Provider``: Name of the provider of the add-on instances you want to get.
+        * If provided, will return only the add-on instances you have of the provider.
+        * If not provided, will return the add-on instances you have of any provider.
 * **Output**
 * **Verbose**
 
 ## Change the Plan and/or Promotion Code of an Azure Store Add-On
 ```
 Set-AzureStoreAddon [-Name] <String> [-Plan] <String> [[-PromotionCode] <String>]
- [[-Provider] <String>] [[-Location] <String>] [[-SubscriptionName] <String>]
+ [[-Provider] <String>] [[-Location] <String>]
 ```
 * **Parameters**
-    * ``-Name``:
-    * ``-Plan``:
-    * ``-PromotionCode``:
-    * ``-Provider``:
-    * ``-Location``:
-    * ``-SubscriptionName``:
+    * ``-Name``: Name of the add-on instance you want to change. If there are more than 1 add-on instance with the given name, operation will abort and an error will be reported.
+    * ``-Plan``: Name of the new plan you are going to use. It cannot be the same as the current plan.
+    * ``-PromotionCode``: Promotion code you can apply to the new plan if you have any. It only works when you specify the ``-Plan`` parameter and set it to a new plan.
+    * ``-Provider``: Name of the provide of the add-on instance you want to change. Use this parameter will narrow down add-on instances.
+    * ``-Location``: Location of the add-on instance you want to change. Use this parameter will narrow down add-on instances.
 * **Output**
 * **Verbose**
 
 ## Remove an Azure Store Add-On you purchased
 ```
 Remove-AzureStoreAddon [-Name] <String> [[-Provider] <String>] [[-Location] <String>]
- [[-SubscriptionName] <String>]
 ```
 * **Parameters**
-    * ``-Name``:
-    * ``-Provider``:
-    * ``-Location``:
-    * ``-SubscriptionName``:
+    * ``-Name``: Name of the add-on instance you want to remove. If there are more than 1 add-on instance with the given name, operation will abort and an error will be reported.
+    * ``-Provider``: Name of the provide of the add-on instance you want to remove. Use this parameter will narrow down add-on instances.
+    * ``-Location``: Location of the add-on instance you want to remove. Use this parameter will narrow down add-on instances.
     * ``-WhatIf``:
 * **Output**
 * **Verbose**
