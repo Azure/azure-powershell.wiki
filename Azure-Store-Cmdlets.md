@@ -4,7 +4,7 @@ _**To be implemented**_
 
 ## Get all the available Azure Store Add-Ons for purchasing
 ```
-Get-AzureStoreAvailableAddon [[-Country] <String>]
+Get-AzureStoreAvailableAddOn [[-Country] <String>]
 ```
 * **Parameters**
     * ``-Country``: If specified only return the Azure Store Add-Ons available in that Country. Default is ``US``.
@@ -29,7 +29,7 @@ New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Pl
 
 ## Get One or All Azure Store Add-Ons you purchased
 ```
-Get-AzureStoreAddon [[-Name] <String>] [[-Provider] <String>]
+Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>]
 ```
 * **Parameters**
     * ``-Name``: Name of the add-on instances you want to get.
@@ -43,7 +43,7 @@ Get-AzureStoreAddon [[-Name] <String>] [[-Provider] <String>]
 
 ## Change the Plan and/or Promotion Code of an Azure Store Add-On
 ```
-Set-AzureStoreAddon [-Name] <String> [-Plan] <String> [[-PromotionCode] <String>]
+Set-AzureStoreAddOn [-Name] <String> [-Plan] <String> [[-PromotionCode] <String>]
  [[-Provider] <String>] [[-Location] <String>]
 ```
 * **Parameters**
@@ -57,7 +57,7 @@ Set-AzureStoreAddon [-Name] <String> [-Plan] <String> [[-PromotionCode] <String>
 
 ## Remove an Azure Store Add-On you purchased
 ```
-Remove-AzureStoreAddon [-Name] <String> [[-Provider] <String>] [[-Location] <String>]
+Remove-AzureStoreAddOn [-Name] <String> [[-Provider] <String>] [[-Location] <String>]
 ```
 * **Parameters**
     * ``-Name``: Name of the add-on instance you want to remove. If there are more than 1 add-on instance with the given name, operation will abort and an error will be reported.
