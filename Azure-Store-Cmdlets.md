@@ -35,7 +35,7 @@ New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Pl
     * Microsoft Add-Ons
         ```
 By typing "Yes", I (a) authorize Microsoft to charge my current payment method on a monthly basis 
-for the amount indicated at <_url_> for _<plan>_ until my service is cancelled or terminated, and (b) 
+for the amount indicated at _<url>_ for _<plan>_ until my service is cancelled or terminated, and (b) 
 agree to the _<provider>_’s terms of user and privacy statement at _<url>_ and (c) agree to sharing my 
 contact information with _<provider>_.
         ```
