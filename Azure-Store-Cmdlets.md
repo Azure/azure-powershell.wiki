@@ -34,11 +34,11 @@ New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Pl
 * **Prompt**
     * Microsoft Add-Ons
         ```
-        By typing "Yes", I (a) authorize Microsoft to charge my current payment method on a monthly basis for the amount indicated at <url> for <plan> until my service is cancelled or terminated, and (b) agree to the <provider>’s terms of user and privacy statement at <url> and (c) agree to sharing my contact information with <provider>.
+        By typing "Yes", I (a) authorize Microsoft to charge my current payment method on a monthly basis for the amount indicated at _<url>_ for _<plan>_ until my service is cancelled or terminated, and (b) agree to the _<provider>_’s terms of user and privacy statement at _<url>_ and (c) agree to sharing my contact information with _<provider>_.
         ```
     * Non-Microsoft Add-Ons
         ```
-            By typing "Yes", I (a) authorize Microsoft to charge my current payment method on a monthly basis for the amount indicated at <url> for <plan> until my service is cancelled or terminated, and (b) acknowledge the offering is provided by <provider>, not Microsoft, and agree to <provider>’s terms of use and privacy statement at <url> and (c) agree to sharing my contact information with <provider>.
+            By typing "Yes", I (a) authorize Microsoft to charge my current payment method on a monthly basis for the amount indicated at _<url>_ for _<plan>_ until my service is cancelled or terminated, and (b) acknowledge the offering is provided by _<provider>_, not Microsoft, and agree to _<provider>_’s terms of use and privacy statement at _<url>_ and (c) agree to sharing my contact information with _<provider>_.
         ```
 * **Output**
 * **Verbose**
@@ -68,6 +68,17 @@ Set-AzureStoreAddOn [-Name] <String> [-Plan] <String> [[-PromotionCode] <String>
     * ``-PromotionCode``: Promotion code you can apply to the new plan if you have any. It only works when you specify the ``-Plan`` parameter and set it to a new plan.
     * ``-Provider``: Name of the provide of the add-on instance you want to change. Use this parameter will narrow down add-on instances.
     * ``-Location``: Location of the add-on instance you want to change. Use this parameter will narrow down add-on instances.
+* **Prompt**
+    * Microsoft Add-Ons
+        ```
+        Note - You will be charged the amount for the new plan, without being refunded for time remaining in the existing plan.
+By typing "Yes", I (a) authorize Microsoft to charge my current payment method on a monthly basis for the amount indicated at _<url>_ for _<plan>_ until my service is cancelled or terminated, and (b) agree to the _<provider>_’s terms of user and privacy statement at _<url>_ and (c) agree to sharing my contact information with _<provider>_.
+        ```
+    * Non-Microsoft Add-Ons
+        ```
+        Note - You will be charged the amount for the new plan, without being refunded for time remaining in the existing plan.
+By typing "Yes", I (a) authorize Microsoft to charge my current payment method on a monthly basis for the amount indicated at _<url>_ for _<plan>_ until my service is cancelled or terminated, and (b) acknowledge the offering is provided by _<provider>_, not Microsoft, and agree to _<provider>_’s terms of use and privacy statement at _<url>_ and (c) agree to sharing my contact information with _<provider>_.
+        ```
 * **Output**
 * **Verbose**
 
