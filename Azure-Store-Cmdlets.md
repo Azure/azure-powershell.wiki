@@ -31,6 +31,15 @@ New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Pl
     * ``-Location``: Location of the add-on instance being created. Default is ``East US``.
     * ``-PromotionCode``: Promotion Code if you have any.
     * ``-WhatIf``:
+* **Prompt**
+    * Microsoft Add-Ons
+        ```
+        By typing "Yes", I (a) authorize Microsoft to charge my current payment method on a monthly basis for the amount indicated at <url> for <plan> until my service is cancelled or terminated, and (b) agree to the <provider>’s terms of user and privacy statement at <url> and (c) agree to sharing my contact information with <provider>.
+        ```
+    * Non-Microsoft Add-Ons
+        ```
+            By typing "Yes", I (a) authorize Microsoft to charge my current payment method on a monthly basis for the amount indicated at <url> for <plan> until my service is cancelled or terminated, and (b) acknowledge the offering is provided by <provider>, not Microsoft, and agree to <provider>’s terms of use and privacy statement at <url> and (c) agree to sharing my contact information with <provider>.
+        ```
 * **Output**
 * **Verbose**
 
