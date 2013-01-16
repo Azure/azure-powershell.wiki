@@ -46,7 +46,7 @@ for the amount indicated at <url> for <plan> until my service is cancelled or te
 acknowledge the offering is provided by <provider>, not Microsoft, and agree to <provider>’s terms of 
 use and privacy statement at <url> and (c) agree to sharing my contact information with <provider>.
         ```
-* **Output**
+* **Output**: See what the REST API returns.
 * **Verbose**
 
 ## Get One or All Azure Store Add-Ons you purchased
@@ -107,7 +107,7 @@ for the amount indicated at <url> for <plan> until my service is cancelled or te
 acknowledge the offering is provided by <provider>, not Microsoft, and agree to <provider>’s terms of 
 use and privacy statement at <url> and (c) agree to sharing my contact information with <provider>.
         ```
-* **Output**
+* **Output**: See what the REST API returns.
 * **Verbose**
 
 ## Remove an Azure Store Add-On you purchased
@@ -125,5 +125,5 @@ If you delete this addon, your data may be deleted and the operation may not be 
 You may have to purchase it again from the Azure Store to use it. The price of the add-on 
 may not be refunded. Are you sure you want to delete this add-on? Enter “Yes” to confirm.
     ```
-* **Output**
+* **Output**: See what the REST API returns.
 * **Verbose**
