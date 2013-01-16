@@ -9,16 +9,13 @@ Get-AzureStoreAvailableAddOn [[-Country] <String>]
 * **Parameters**
     * ``-Country``: If specified only return the Azure Store Add-Ons available in that Country. Default is ``US``.
 * **Output**
-
+    ```
     Provider        Addon        Plans
-    
     --------------  -----------  ------------------------------------
-    
     Sendgrid        SendGrid     free, bronze, silver, gold, platinum
-    
     Bing            Search       2.5M-1, 100K-1
-    
     MongoLab        MongoDB      Free
+    ```
 * **Verbose**
 
 ## Purchase an Azure Store Add-On
