@@ -105,5 +105,11 @@ Remove-AzureStoreAddOn [-Name] <String> [[-Provider] <String>] [[-Location] <Str
     * ``-Provider``: Name of the provide of the add-on instance you want to remove. Use this parameter will narrow down add-on instances.
     * ``-Location``: Location of the add-on instance you want to remove. Use this parameter will narrow down add-on instances.
     * ``-WhatIf``:
+* **Prompt**
+    ```
+If you delete this addon, your data may be deleted and the operation may not be undone. 
+You may have to purchase it again from the Azure Store to use it. The price of the add-on 
+may not be refunded. Are you sure you want to delete this add-on? Enter “Yes” to confirm.
+    ```
 * **Output**
 * **Verbose**
