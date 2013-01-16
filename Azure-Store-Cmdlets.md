@@ -60,7 +60,21 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>]
     * ``-Provider``: Name of the provider of the add-on instances you want to get.
         * If provided, will return only the add-on instances you have of the provider.
         * If not provided, will return the add-on instances you have of any provider.
-* **Output**
+* **Output**: One add-on object or a list of add-on objects. Each object is shown as the following format.
+    ```
+Name: MySendGrid
+Provider: Sendgrid
+AddOn: SendGrid
+Plan: free
+Location: East US
+Settings:
+    <setting properties>
+Usage:
+    Name: Database Storage (GB)
+    Used: 45000
+    Included: 50000
+    Unit: bytes
+    ```
 * **Verbose**
 
 ## Change the Plan and/or Promotion Code of an Azure Store Add-On
