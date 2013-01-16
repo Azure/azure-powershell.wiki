@@ -9,6 +9,7 @@ Get-AzureStoreAvailableAddOn [[-Country] <String>]
 * **Parameters**
     * ``-Country``: If specified only return the Azure Store Add-Ons available in that Country. Default is ``US``.
 * **Output**
+
     Provider        Addon        Plans
     
     --------------  -----------  ------------------------------------
