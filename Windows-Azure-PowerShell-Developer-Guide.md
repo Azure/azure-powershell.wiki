@@ -39,51 +39,81 @@ Based on the [Lord of the Rings novel](http://en.wikipedia.org/wiki/The_Lord_of_
 This project holds main parts of doing REST calls with Windows Azure.
 
 **Add Operation Contracts (Contract)**
+- Under Contract folder in `ServiceManagement.csproj` add new file called `RingsOfPower.cs`
+- In this file define and implement the REST APIs Sauron asked for.
 
 **Add Data Contract (ResourceModel)**
+- Under `ResourceModel` folder create new file called `RingsOfPower.cs`
+- Add all data contracts (actual classes) that the service will return.
 
 ### Windows Azure PowerShell cmdlets backbone (Management.csproj)
 
 Common pieces of code to deal with PowerShell, it contains all base cmdlets that Sauron slave need to extend to add their own cmdlets.
 
 **Extending CmdletBase.cs**
+- If you have any cmdlet that will __not__ do REST work then most probably it should extend `CmdletBase`
 
 **Extending CloudBaseCmdlet.cs**
+- This is the base cmdlet for all cloud based cmdlets. Mainly you'll extend it with type of your channel.
 
 ### Rings of Power Project (Management.RingsOfPower.csproj)
 
 The rings of power management project which will contain the actual cmdlets that users are going to use.
 
 **Microsoft.WindowsAzure.Management.RingsOfPower.dll-Help.xml**
+It's essential to have XML help file, check [Microsoft.WindowsAzure.Management.CloudService.dll-Help.xml](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.CloudService/Microsoft.WindowsAzure.Management.CloudService.dll-Help.xml)
 
 **MSSharedLibKey.snk**
+Adding this public key to your project is essential for the signing process on the CI server. The key is found [here](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.CloudService/MSSharedLibKey.snk)
+
+**AssemblyInfo.cs**
+Align this file with an existing [`AssemblyInfo.cs]`(https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.CloudService/Properties/AssemblyInfo.cs)
 
 **Project Cofiguration**
+Make sure to add `ReleaseSigned` configuration to your project and make it the default configuration. Check sample of `ReleaseSigned` configuration [here](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.CloudService/Management.CloudService.csproj#L70)
 
-**Microsoft.WindowsAzure.Management.RingsOfPower.format.ps1xml**
+**Microsoft.WindowsAzure.Management.RingsOfPower.format.ps1xml (Optional)**
+The format file is optionally added when the cmdlet output will be customized. Check [this sample](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.CloudService/Microsoft.WindowsAzure.Management.CloudService.format.ps1xml) for more info.
 
-**Implementing RingOfPowerCmdletBase**
- 
-**Implementing Get-AzureRingOfPower**
+**Implementing RingOfPowerCmdletBase (Optional)**
+If there are any common code, authentication process, etc.. all that should be in this base class.
 
-**Implementing Add-AzureRingOfPower**
-
-**Implementing Remove-AzureRingOfPower**
+**Cmdlet development guidelines**
+Any cmdlet added should make sure from the following guidelines:
+- The cmdlet verb portion in the name uses [Approved Verbs for Windows PowerShell Commands](http://msdn.microsoft.com/en-us/library/windows/desktop/ms714428%28v=vs.85%29.aspx)
+- The cmdlet name starts with `Azure` as prefix.
+- The cmdlet specifies an `OutputType` property.
+- One object is emitted to the output pipeline.
+- Any information message should be written to verbose stream.
+- The debug stream should at least have REST call (request/response) information.
+- Any warnings should be written to the warning stream.
+- If the cmdlet will emit an enumerable collection make sure to use `WriteObject` with `true` for `enumerable` parameter.
+- If the cmdlet does any operation that will result is a loss of data and non-recoverable then this operation should be surrounded with [`ShouldProcess`](http://msdn.microsoft.com/en-us/library/windows/desktop/ms568267%28v=vs.85%29.aspx) method and the cmdlet class should have the attribute [`SupportsShouldProcess`](http://msdn.microsoft.com/en-us/library/system.management.automation.cmdletcommonmetadataattribute.supportsshouldprocess%28v=vs.85%29.aspx)
+- Any cmdlet that uses `ShouldProcess` should provide `Force` parameter to enable automation.
+- Most of Remove/Set/Start/Stop/... cmdlets does not return any value and throwing an error indicates failure. If that's the case add `PassThru` parameter which forces the cmdlet to return something if passed.
 
 ### Rings of Power Test Project (Management.RingsOfPower.Test.csproj)
 The test project for the new added cmdlets
 
 **MSSharedLibKey.snk**
+Adding this is will eliminate a warning in the build process.
 
 **Project Cofiguration**
+Make sure to have `ReleaseSigned` config, check [this sample](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.CloudService.Test/Management.CloudService.Test.csproj#L49)
 
 **Implementing SimpleRingsOfPowerManagement.cs (Mock Channel)**
+This mock channel will act as replacement for the real channel used in the cmdlets. Check [SimpleServiceManagement](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.CloudService.Test/Utilities/SimpleServiceManagement.cs) as an example.
 
 ### Inject the cmdlets into Windows Azure PowerShell installation
 
 **Adding to Windows Azure PowerShell [Azure.psd1](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management/Azure.psd1)**
+- Update `FormatsToProcess` entry to add format file.
+- Update `NestedModules` to include cmdlets DLL.
+- Updaye `FileList` to include the help xml file.
 
 **Adding to MSI setup project**
+- Using `build.proj` in the project root folder, execute a target called `BuildRelease`
+- Make sure to have wix tools in the `PATH` env variable and then execute [`getenrate.exe`](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/setup/generate.cmd). This will add the all the output of new project into the MSI installation process.
 
 ## Developing cmdlets
 ### Understanding piping
