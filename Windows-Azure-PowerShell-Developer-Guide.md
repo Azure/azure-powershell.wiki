@@ -24,7 +24,7 @@ It's recommended to enable verbose as it's enabled by default when using Windows
 -NoExit -Command "$VerbosePreference=\"Continue\";Import-Module .\Microsoft.WindowsAzure.Management.CloudService.dll, .\Microsoft.WindowsAzure.Management.dll"
 ```
 
-## Getting a new cmdlet it
+## Walkthrough: Developing a new cmdlet LOTR style
 ### The story
 Based on the [Lord of the Rings novel](http://en.wikipedia.org/wiki/The_Lord_of_the_Rings), [Sauron](http://en.wikipedia.org/wiki/Sauron) the creator of [rings of power](http://en.wikipedia.org/wiki/Rings_of_Power) decided to move to the cloud. So he asked one of his slaves to add these cmdletts to Windows Azure PowerShell:
 
