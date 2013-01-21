@@ -115,7 +115,7 @@ This mock channel will act as replacement for the real channel used in the cmdle
 - Using `build.proj` in the project root folder, execute a target called `BuildRelease`
 - Make sure to have wix tools in the `PATH` env variable and then execute [`getenrate.exe`](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/setup/generate.cmd). This will add the all the output of new project into the MSI installation process.
 
-## Developing cmdlets
+## Misc
 ### Understanding piping
 
 In Powershell cmdlets pipe objects between one another. Cmdlets should not return text, they should return objects.
