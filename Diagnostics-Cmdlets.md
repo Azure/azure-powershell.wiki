@@ -8,8 +8,8 @@ _**To be implemented**_
 Set-AzureWebsite
 ```
 * __Parameters (TBD)__
-  - Enabling Diagnostics for XDrive
-  - Verbosity level for XDrive Diagnostics
+  - Enabling Diagnostics for Azure Drive
+  - Verbosity level for Azure Drive Diagnostics
   - Enabling Diagnostics to Table Storage
   - Verbosity level of Table diagnostics
   - Set Table storage to be used for the Diagnostic data
