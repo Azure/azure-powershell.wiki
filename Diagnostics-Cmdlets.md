@@ -19,8 +19,7 @@ Set-AzureWebsite
 ## Get-AzureWebsiteLog
 
 ```
-Get-AzureWebsiteLog [[-Newest] <Int32>] [[-Level] <Int32[]>] [[-LogPath] <String[]>]
- [[-Filter] <String>]
+Get-AzureWebsiteLog [[-Newest] <Int32>] [[-Level] <Int32[]>] [[-Filter] <String>]
 Get-AzureWebsiteLog [[-Level] <Int32[]>] [[-LogPath] <String[]>] [[-Filter] <String>]
  [-Tail [<SwitchParameter>]]
 ```
