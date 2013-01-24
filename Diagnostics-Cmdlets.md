@@ -19,13 +19,14 @@ Set-AzureWebsite
 ## Get-AzureWebsiteLog
 
 ```
-Get-AzureWebsiteLog [-Name] <String> [[-Newest] <Int32>] [[-Level] <Int32[]>] [[-Filter] <String>]
-Get-AzureWebsiteLog [-Name] <String> [[-Paging] <Int32>] [[-Level] <Int32[]>] [[-Filter] <String>]
-Get-AzureWebsiteLog [-Name] <String> [[-Level] <Int32[]>] [[-LogPath] <String[]>] [[-Filter] <String>]
+Get-AzureWebsiteLog [[-Name] <String>] [[-Newest] <Int32>] [[-Level] <Int32[]>] [[-Filter] <String>]
+Get-AzureWebsiteLog [[-Name] <String>] [[-Paging] <Int32>] [[-Level] <Int32[]>] [[-Filter] <String>]
+Get-AzureWebsiteLog [[-Name] <String>] [[-Level] <Int32[]>] [[-LogPath] <String[]>] [[-Filter] <String>]
  [-Tail [<SwitchParameter>]]
 ```
 
 * __Parameters__
+  - ``-Name``: Specify the name of the website you want to export the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
   - ``-Newest``: Get the newest n logs. Default is 100. If there is not enough logs returned, return all of them. **Notice** that it cannot be used together with ``Paging`` or ``-Tail``.
   - ``-Level``: Specify the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
   - ``-LogPath``: Specify the paths of the logs you want to get. Default is **Application**. You can provide a single string or an array of strings which indicates the log paths. Use **Root** if you want to cover all the paths. **Notice** that this parameter is only available for log streaming mode.
@@ -38,8 +39,8 @@ Get-AzureWebsiteLog [-Name] <String> [[-Level] <Int32[]>] [[-LogPath] <String[]>
 ## Export-AzureWebsiteLog
 
 ```
-Export-AzureWebsiteLog [-Path] <String> [[-Level] <Int32[]>] [[-LogPath] <String[]>]
- [[-Source] <String[]>] [[-Name] <String>]
+Export-AzureWebsiteLog [[-Name] <String>] [-Path] <String> [[-Level] <Int32[]>] [[-LogPath] <String[]>]
+ [[-Source] <String[]>]
 ```
 
 * __Parameters__
