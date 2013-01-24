@@ -4,4 +4,4 @@ Welcome to the azure-sdk-tools wiki!
 
 [Service Bus Cmdlets](https://github.com/WindowsAzure/azure-sdk-tools/wiki/Service-Bus)
 
-[Cmdlets Messaging](https://github.com/WindowsAzure/azure-sdk-tools/wiki/Cmdlets-Messaging)
+[Windows Azure Store Cmdlets](https://github.com/WindowsAzure/azure-sdk-tools/wiki/Azure-Store-Cmdlets)
