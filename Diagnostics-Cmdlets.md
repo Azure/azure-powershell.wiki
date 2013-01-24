@@ -2,7 +2,7 @@ _**To be implemented**_
 
 ***
 
-## Set-AzureWebsite
+## Configure Azure Website Diagnostics Settings
 
 ```
 Set-AzureWebsite
@@ -16,12 +16,12 @@ Set-AzureWebsite
 * __Output__
 * __Verbose__
 
-## Get-AzureWebsiteLog
+## View Azure Website Log
 
 ```
-Get-AzureWebsiteLog [[-Name] <String>] [[-Newest] <Int32>] [[-Level] <Int32[]>] [[-Filter] <String>]
-Get-AzureWebsiteLog [[-Name] <String>] [[-Paging] <Int32>] [[-Level] <Int32[]>] [[-Filter] <String>]
-Get-AzureWebsiteLog [[-Name] <String>] [[-Level] <Int32[]>] [[-LogPath] <String[]>] [[-Filter] <String>]
+Get-AzureWebsiteLog [[-Newest] <Int32>] [[-Level] <Int32[]>] [[-Filter] <String>] [[-Name] <String>]
+Get-AzureWebsiteLog [[-Paging] <Int32>] [[-Level] <Int32[]>] [[-Filter] <String>] [[-Name] <String>]
+Get-AzureWebsiteLog [[-Level] <Int32[]>] [[-LogPath] <String[]>] [[-Filter] <String>] [[-Name] <String>]
  [-Tail [<SwitchParameter>]]
 ```
 
@@ -31,24 +31,24 @@ Get-AzureWebsiteLog [[-Name] <String>] [[-Level] <Int32[]>] [[-LogPath] <String[
   - ``-Level``: Specify the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
   - ``-LogPath``: Specify the paths of the logs you want to get. Default is **Application**. You can provide a single string or an array of strings which indicates the log paths. Use **Root** if you want to cover all the paths. **Notice** that this parameter is only available for log streaming mode.
   - ``-Filter``: Specify a string which will be used to match the log content. Only the logs which include this string will be returned.
-  - ``-Paging``: Get the logs with the given page size. Behavior is the same as ``Out-Host -Paging``. **Notice** that it cannot be used together with ``-Newest`` or ``-Tail``.
+  - ``-Paging``: Get the logs with the given page size. Behavior is similar as ``Out-Host -Paging`` but without the "next line" option (due to performance reason). **Notice** that it cannot be used together with ``-Newest`` or ``-Tail``.
   - ``-Tail``: Set this cmdlet to log streaming mode. **Notice** that it cannot be used together with ``-Newest`` or ``-Paging``.
 * __Output__
 * __Verbose__
 
-## Export-AzureWebsiteLog
+## Download Azure Website Log
 
 ```
-Export-AzureWebsiteLog [[-Name] <String>] [-Path] <String> [[-Level] <Int32[]>] [[-LogPath] <String[]>]
- [[-Source] <String[]>]
+Save-AzureWebsiteLog [[-Output] <String>] [[-Level] <Int32[]>] [[-LogPath] <String[]>]
+ [[-Source] <String[]>] [[-Name] <String>]
 ```
 
-* __Parameters__
+* __New Parameters__
+  - ``-Output``: Specify where you want to put the exported logs.
   - ``-Name``: Specify the name of the website you want to export the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
-  - ``-Path``: Specify where you want to put the exported logs.
-  - ``-Level``: Specify the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
-  - ``-LogPath``: Specify the paths of the logs you want to get. Default is **Application**. You can provide a single string or an array of strings which indicates the log paths. Use **Root** if you want to cover all the paths.
-  - ``-Source``: Specify which log source you want to include. You can provide a single string or an array of strings which indicates the log sources. Possible values for now are ``azure storage`` and ``file drive``.
+  - ``-Level``: **P2** Specify the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
+  - ``-LogPath``: **P2** Specify the paths of the logs you want to get. Default is **Application**. You can provide a single string or an array of strings which indicates the log paths. Use **Root** if you want to cover all the paths.
+  - ``-Source``: Specify which log source you want to include. You can provide a single string or an array of strings which indicates the log sources. Possible values for now are ``azure storage`` and ``file drive``. **Notice** that the names for the values may change.
 * __Output__
 * __Verbose__
 
