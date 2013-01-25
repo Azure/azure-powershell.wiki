@@ -34,6 +34,12 @@ Get-AzureWebsiteLog [[-Level] <Int32[]>] [[-LogPath] <String[]>] [[-Filter] <Str
   - ``-Paging``: Get the logs with the given page size. Behavior is similar as ``Out-Host -Paging`` but without the "next line" option (due to performance reason). **Notice** that it cannot be used together with ``-Newest`` or ``-Tail``.
   - ``-Tail``: Set this cmdlet to log streaming mode. **Notice** that it cannot be used together with ``-Newest`` or ``-Paging``.
 * __Output__
+```
+2013-01-25T21:54:43  PID[8512] Error       sample error
+2013-01-25T21:54:44  PID[8512] Warning     sample warning
+2013-01-25T21:54:44  PID[8512] Information sample information
+2013-01-25T21:54:44  PID[8512] Verbose     sample message
+```
 * __Verbose__
 
 ## Download Azure Website Log
