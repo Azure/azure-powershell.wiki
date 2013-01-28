@@ -51,7 +51,7 @@ use and privacy statement at <url> and (c) agree to sharing my contact informati
 
 ## Get One or All Azure Store Add-Ons you purchased
 ```
-Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>]
+Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <String>]
 ```
 * **Parameters**
     * ``-Name``: Name of the add-on instances you want to get.
@@ -60,6 +60,9 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>]
     * ``-Provider``: Name of the provider of the add-on instances you want to get.
         * If provided, will return only the add-on instances you have of the provider.
         * If not provided, will return the add-on instances you have of any provider.
+    * ``-Location``: Name of the location of the add-on instances you want to get.
+        * If provided, will return only the add-on instances you have in that location.
+        * If not provided, will return the add-on instances you have in all locations.
 * **Output**: One add-on object or a list of add-on objects. Each object is shown as the following format.
     ```
 Name: MySendGrid
