@@ -10,6 +10,7 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 - Open this project properties.
 - Go to Debug tab.
 - Under **Start Action** pick _Start external program_ and type Windows PowerShell directory (i.e. `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`)
+- Make sure to open VS cmdline and run this command from the project root directory: `msbuild build.proj /t:BuildDebug`
 
 ### Importing modules automatically when start debugging
 - Assuming the Debug page is opened, go to **Start Options**
