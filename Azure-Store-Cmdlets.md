@@ -18,6 +18,9 @@ Get-AzureStoreAvailableAddOn [[-Country] <String>]
     ```
 * **Verbose**
 
+* **Errors**
+   - Should check that country code is in proper form (two character ISO-3166) or return an error statign that a two character country code is required
+
 ## Purchase an Azure Store Add-On
 ```
 New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Plan] <String>
