@@ -22,6 +22,76 @@ Get-AzureStoreAvailableAddOn [[-Country] <String>]
 * **Errors**
    - Should check that country code is in proper form (two character ISO-3166) or return an error statign that a two character country code is required
 
+## Get One or All Azure Store Add-Ons you purchased
+```
+Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <String>]
+ [-ExtendedDetails [<SwitchParameter>]]
+```
+* **Parameters**
+    * ``-Name``: Name of the add-on instances you want to get.
+        * If provided, will return all the instances which match the name if provided.
+        * If not provided, will return all the add-on instances of the subscription.
+    * ``-Provider``: Identifier of the provider of the add-on instances you want to get.
+        * If provided, will return only the add-on instances you have of the provider.
+        * If not provided, will return the add-on instances you have of any provider.
+    * ``-Location``: Name of the location of the add-on instances you want to get.
+        * If provided, will return only the add-on instances you have in that location.
+        * If not provided, will return the add-on instances you have in all locations.
+    * ``-ExtendedDetails``: If specified, returns output items and usage meters information in addition to the core settings.
+* **Output**: One add-on object or a list of add-on objects. Each object is shown as the following format.
+  * Without ``-ExtendedDetails``
+    ```
+    Name                : Bing-Search123
+    Provider            : DataMarket
+    AddOn               : Bing-Search
+    Plan                : 5K-1
+    Location            : West US
+    SchemaVersion       : 1.0
+    State               : Started
+    LastOperationStatus :
+                          Type   : Create
+                          Result : Succeeded
+    ```
+  * With ``-ExtendedDetails``
+    ```
+    Name                : Bing-Search123
+    Provider            : DataMarket
+    AddOn               : Bing-Search
+    Plan                : 5K-1
+    Location            : West US
+    SchemaVersion       : 1.0
+    State               : Started
+    LastOperationStatus :
+                          Type   : Create
+                          Result : Succeeded
+    OutputItems         :
+                          PrimaryAccountKey   : none
+                          TransactionBalance  : 0
+                          OAuthToken          : none
+                          DataMarketAccountId : none
+    UsageMeters         :
+                          Name     : PrimaryAccountKey
+                          Unit     : generic
+                          Included : 1000000000
+                          Used     : DaSKiwpMQ+U9Kj5j/PFlQr309cuQgb4LPpso2a4rTU=
+
+                          Name     : TransactionBalance
+                          Unit     : generic
+                          Included : 1000000000
+                          Used     : 5000
+
+                          Name     : OAuthToken
+                          Unit     : generic
+                          Included : 1000000000
+                          Used     : Audience=https%3a%2f%2fapi.datamarket.azure.com%2f&ExpiresOn=1360284301&Issuer=h...
+
+                          Name     : DataMarketAccountId
+                          Unit     : generic
+                          Included : 1000000000
+                          Used     : 9727f4cb-65ad-4f30-bb2e-8280bdeea9f6
+    ```
+* **Verbose**
+
 ## Purchase an Azure Store Add-On
 ```
 New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Plan] <String>
@@ -50,38 +120,8 @@ for the amount indicated at <url> for <plan> until my service is cancelled or te
 acknowledge the offering is provided by <provider>, not Microsoft, and agree to <provider>’s terms of 
 use and privacy statement at <url> and (c) agree to sharing my contact information with <provider>.
         ```
-* **Output**: See what the REST API returns. (We need to make sure enough information is returned to connect to the add-on)
-* **Verbose**
-
-## Get One or All Azure Store Add-Ons you purchased
-```
-Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <String>]
-```
-* **Parameters**
-    * ``-Name``: Name of the add-on instances you want to get.
-        * If provided, will return all the instances which match the name if provided.
-        * If not provided, will return all the add-on instances of the subscription.
-    * ``-Provider``: Identifier of the provider of the add-on instances you want to get.
-        * If provided, will return only the add-on instances you have of the provider.
-        * If not provided, will return the add-on instances you have of any provider.
-    * ``-Location``: Name of the location of the add-on instances you want to get.
-        * If provided, will return only the add-on instances you have in that location.
-        * If not provided, will return the add-on instances you have in all locations.
-* **Output**: One add-on object or a list of add-on objects. Each object is shown as the following format.
-  * Without ``-ExtendedDetails``
-    ```
-    Name                : Bing-Search123
-    Provider            : DataMarket
-    AddOn               : Bing-Search
-    Plan                : 5K-1
-    Location            : West US
-    SchemaVersion       : 1.0
-    State               : Started
-    LastOperationStatus :
-                          Type   : Create
-                          Result : Succeeded
-    ```
-* **Verbose**
+* **Output**: The same as ``Get-AzureStoreAddon`` with a single add-on instance returned.
+* **Verbose**:
 
 ## Change the Plan and/or Promotion Code of an Azure Store Add-On
 ```
@@ -113,8 +153,8 @@ for the amount indicated at <url> for <plan> until my service is cancelled or te
 acknowledge the offering is provided by <provider>, not Microsoft, and agree to <provider>’s terms of 
 use and privacy statement at <url> and (c) agree to sharing my contact information with <provider>.
         ```
-* **Output**: See what the REST API returns.
-* **Verbose**
+* **Output**: The same as ``Get-AzureStoreAddon`` with a single add-on instance returned.
+* **Verbose**:
 
 ## Remove an Azure Store Add-On you purchased
 ```
