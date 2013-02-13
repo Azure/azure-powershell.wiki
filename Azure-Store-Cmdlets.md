@@ -1,7 +1,7 @@
 _**In Progress**_
 
 ***
-
+[[_TOC_]]
 ## Content
 * [Get all the available Azure Store AddOns for purchasing](#get-all-the-available-azure-store-addons-for-purchasing)
 * [Get the locations where Azure Store is supported](#get-the-locations-where-azure-store-is-supported)
