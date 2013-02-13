@@ -50,7 +50,7 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <Stri
     * ``-ExtendedDetails``: If specified, returns output items and usage meters information in addition to the core settings.
 * **Output**: One add-on object or a list of add-on objects. Each object is shown as the following format.
   * Without ``-ExtendedDetails``
-    ```
+    ```bash
     Name                : Bing-Search123
     Provider            : DataMarket
     AddOn               : Bing-Search
