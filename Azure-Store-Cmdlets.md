@@ -16,7 +16,7 @@ Get-AzureStoreAvailableAddOn [[-Country] <String>]
     Bing            Search       2.5M-1, 100K-1
     MongoLab        MongoDB      Free
     ```
-    Notice that there we will show the identifiers of the plan, add-on and plan so that people can use them directly as the parameters of other Azure Store cmdlets.
+    **Notice** that there we will show the identifiers of the plan, add-on and plan so that people can use them directly as the parameters of other Azure Store cmdlets.
 * **Verbose**
 
 * **Errors**
@@ -68,19 +68,18 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <Stri
         * If provided, will return only the add-on instances you have in that location.
         * If not provided, will return the add-on instances you have in all locations.
 * **Output**: One add-on object or a list of add-on objects. Each object is shown as the following format.
+  * Without ``-ExtendedDetails``
     ```
-Name: MySendGrid
-Provider: Sendgrid
-AddOn: SendGrid
-Plan: free
-Location: East US
-Settings:
-    <setting properties>
-Usage:
-    Name: Database Storage (GB)
-    Used: 45000
-    Included: 50000
-    Unit: bytes
+    Name                : Bing-Search123
+    Provider            : DataMarket
+    AddOn               : Bing-Search
+    Plan                : 5K-1
+    Location            : West US
+    SchemaVersion       : 1.0
+    State               : Started
+    LastOperationStatus :
+                          Type   : Create
+                          Result : Succeeded
     ```
 * **Verbose**
 
