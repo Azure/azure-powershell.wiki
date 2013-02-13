@@ -49,7 +49,7 @@ for the amount indicated at <url> for <plan> until my service is cancelled or te
 acknowledge the offering is provided by <provider>, not Microsoft, and agree to <provider>’s terms of 
 use and privacy statement at <url> and (c) agree to sharing my contact information with <provider>.
         ```
-* **Output**: See what the REST API returns.
+* **Output**: See what the REST API returns. (We need to make sure enough information is returned to connect to the add-on)
 * **Verbose**
 
 ## Get One or All Azure Store Add-Ons you purchased
