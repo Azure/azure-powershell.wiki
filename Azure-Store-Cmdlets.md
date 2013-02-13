@@ -11,7 +11,7 @@ _**In Progress**_
 * [Change the Plan and/or Promotion Code of an Azure Store Add-On](#change-the-plan-and-or-promotion-code-of-an-azure-store-add-on)
 * [Remove an Azure Store Add-On you purchased](#remove-an-azure-store-add-on-you-purchased)
 
-## Get all the available Azure Store Add-Ons for purchasing
+## <a name="get-all-the-available-azure-store-add-ons-for-purchasing"/> Get all the available Azure Store Add-Ons for purchasing
 
 ```bash
 Get-AzureStoreAvailableAddOn [[-Country] <String>]
