@@ -13,13 +13,14 @@ _**In Progress**_
 
 ## Get all the available Azure Store Add-Ons for purchasing
 
-```
+```bash
 Get-AzureStoreAvailableAddOn [[-Country] <String>]
 ```
+
 * **Parameters**
     * ``-Country``: If specified only return the Azure Store Add-Ons available in that Country. Default is ``US``.
 * **Output**
-    ```
+    ```bash
     Provider        Addon        Plans
     --------------  -----------  ------------------------------------
     Sendgrid        SendGrid     free, bronze, silver, gold, platinum
@@ -33,10 +34,12 @@ Get-AzureStoreAvailableAddOn [[-Country] <String>]
    - Should check that country code is in proper form (two character ISO-3166) or return an error statign that a two character country code is required
 
 ## Get One or All Azure Store Add-Ons you purchased
-```
+
+```bash
 Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <String>]
  [-ExtendedDetails [<SwitchParameter>]]
 ```
+
 * **Parameters**
     * ``-Name``: Name of the add-on instances you want to get.
         * If provided, will return all the instances which match the name if provided.
@@ -49,7 +52,7 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <Stri
         * If not provided, will return the add-on instances you have in all locations.
     * ``-ExtendedDetails``: If specified, returns output items and usage meters information in addition to the core settings.
 * **Output**: One add-on object or a list of add-on objects. Each object is shown as the following format.
-  * Without ``-ExtendedDetails``
+  * Without ``-ExtendedDetails``:
     ```bash
     Name                : Bing-Search123
     Provider            : DataMarket
@@ -62,8 +65,8 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <Stri
                           Type   : Create
                           Result : Succeeded
     ```
-  * With ``-ExtendedDetails``
-    ```
+  * With ``-ExtendedDetails``:
+    ```bash
     Name                : Bing-Search123
     Provider            : DataMarket
     AddOn               : Bing-Search
@@ -103,10 +106,12 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <Stri
 * **Verbose**
 
 ## Purchase an Azure Store Add-On
-```
+
+```bash
 New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Plan] <String>
  [[-Location] <String>] [[-PromotionCode] <String>]
 ```
+
 * **Parameters**
     * ``-Name``: Name of the add-on instance being created. Must be unique per provider per location.
     * ``-Provider``: Identifier of the provider of the add-on.
@@ -117,14 +122,14 @@ New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Pl
     * ``-WhatIf``:
 * **Prompt**
     * Microsoft Add-Ons
-        ```
+        ```bash
 By typing "Yes", I (a) authorize Microsoft to charge my current payment method on a monthly basis 
 for the amount indicated at <url> for <plan> until my service is cancelled or terminated, and (b) 
 agree to the <provider>’s terms of user and privacy statement at <url> and (c) agree to sharing my 
 contact information with <provider>.
         ```
     * Non-Microsoft Add-Ons
-        ```
+        ```bash
 By typing "Yes", I (a) authorize Microsoft to charge my current payment method on a monthly basis 
 for the amount indicated at <url> for <plan> until my service is cancelled or terminated, and (b) 
 acknowledge the offering is provided by <provider>, not Microsoft, and agree to <provider>’s terms of 
@@ -134,10 +139,12 @@ use and privacy statement at <url> and (c) agree to sharing my contact informati
 * **Verbose**:
 
 ## Change the Plan and/or Promotion Code of an Azure Store Add-On
-```
+
+```bash
 Set-AzureStoreAddOn [-Name] <String> [-Plan] <String> [[-PromotionCode] <String>]
  [[-Provider] <String>] [[-Location] <String>]
 ```
+
 * **Parameters**
     * ``-Name``: Name of the add-on instance you want to change. If there are more than 1 add-on instance with the given name, operation will abort and an error will be reported.
     * ``-Plan``: Name of the new plan you are going to use. It cannot be the same as the current plan.
@@ -146,7 +153,7 @@ Set-AzureStoreAddOn [-Name] <String> [-Plan] <String> [[-PromotionCode] <String>
     * ``-Location``: Location of the add-on instance you want to change. Use this parameter will narrow down add-on instances.
 * **Prompt**
     * Microsoft Add-Ons
-        ```
+        ```bash
 Note - You will be charged the amount for the new plan, without being refunded for time remaining 
 in the existing plan.
 By typing "Yes", I (a) authorize Microsoft to charge my current payment method on a monthly basis 
@@ -155,7 +162,7 @@ agree to the <provider>’s terms of user and privacy statement at <url> and (c)
 contact information with <provider>.
         ```
     * Non-Microsoft Add-Ons
-        ```
+        ```bash
 Note - You will be charged the amount for the new plan, without being refunded for time remaining 
 in the existing plan.
 By typing "Yes", I (a) authorize Microsoft to charge my current payment method on a monthly basis 
@@ -167,19 +174,21 @@ use and privacy statement at <url> and (c) agree to sharing my contact informati
 * **Verbose**:
 
 ## Remove an Azure Store Add-On you purchased
-```
+
+```bash
 Remove-AzureStoreAddOn [-Name] <String> [[-Provider] <String>] [[-Location] <String>]
 ```
+
 * **Parameters**
     * ``-Name``: Name of the add-on instance you want to remove. If there are more than 1 add-on instance with the given name, operation will abort and an error will be reported.
     * ``-Provider``: Name of the provide of the add-on instance you want to remove. Use this parameter will narrow down add-on instances.
     * ``-Location``: Location of the add-on instance you want to remove. Use this parameter will narrow down add-on instances.
     * ``-WhatIf``:
 * **Prompt**
-    ```
+    ```bash
 If you delete this addon, your data may be deleted and the operation may not be undone. 
 You may have to purchase it again from the Azure Store to use it. The price of the add-on 
 may not be refunded. Are you sure you want to delete this add-on? Enter “Yes” to confirm.
     ```
 * **Output**: See what the REST API returns.
-* **Verbose**
+* **Verbose**:
