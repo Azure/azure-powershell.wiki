@@ -33,7 +33,17 @@ Get-AzureStoreAvailableAddOn [[-Country] <String>]
 * **Errors**
    - Should check that country code is in proper form (two character ISO-3166) or return an error statign that a two character country code is required
 
-## Get One or All Azure Store Add-Ons you purchased
+## <a name="get-the-locations-where-azure-store-is-supported"/> Get the locations where Azure Store is supported
+
+```bash
+Get-AzureStoreLocation
+```
+
+* **Parameters**: None
+* **Output**:
+* **Verbose**:
+
+## <a name="get-one-or-all-azure-store-add-ons-you-purchased"/> Get One or All Azure Store Add-Ons you purchased
 
 ```bash
 Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <String>]
@@ -105,7 +115,7 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <Stri
     ```
 * **Verbose**
 
-## Purchase an Azure Store Add-On
+## <a name="purchase-an-azure-store-add-on"/> Purchase an Azure Store Add-On
 
 ```bash
 New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Plan] <String>
@@ -138,7 +148,7 @@ use and privacy statement at <url> and (c) agree to sharing my contact informati
 * **Output**: The same as ``Get-AzureStoreAddon`` with a single add-on instance returned.
 * **Verbose**:
 
-## Change the Plan and/or Promotion Code of an Azure Store Add-On
+## <a name="change-the-plan-and-or-promotion-code-of-an-azure-store-add-on"/> Change the Plan and/or Promotion Code of an Azure Store Add-On
 
 ```bash
 Set-AzureStoreAddOn [-Name] <String> [-Plan] <String> [[-PromotionCode] <String>]
@@ -173,7 +183,7 @@ use and privacy statement at <url> and (c) agree to sharing my contact informati
 * **Output**: The same as ``Get-AzureStoreAddon`` with a single add-on instance returned.
 * **Verbose**:
 
-## Remove an Azure Store Add-On you purchased
+## <a name="remove-an-azure-store-add-on-you-purchased"/> Remove an Azure Store Add-On you purchased
 
 ```bash
 Remove-AzureStoreAddOn [-Name] <String> [[-Provider] <String>] [[-Location] <String>]
