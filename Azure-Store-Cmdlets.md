@@ -16,6 +16,7 @@ Get-AzureStoreAvailableAddOn [[-Country] <String>]
     Bing            Search       2.5M-1, 100K-1
     MongoLab        MongoDB      Free
     ```
+    Notice that there we will show the identifiers of the plan, add-on and plan so that people can use them directly as the parameters of other Azure Store cmdlets.
 * **Verbose**
 
 * **Errors**
@@ -28,9 +29,9 @@ New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Pl
 ```
 * **Parameters**
     * ``-Name``: Name of the add-on instance being created. Must be unique per provider per location.
-    * ``-Provider``: Name of the provider of the add-on.
-    * ``-Addon``: Name of the add-on you want to purchase.
-    * ``-Plan``: Name of the plan you want to purchase.
+    * ``-Provider``: Identifier of the provider of the add-on.
+    * ``-Addon``: Identifier of the add-on you want to purchase.
+    * ``-Plan``: Identifier of the plan you want to purchase.
     * ``-Location``: Location of the add-on instance being created. Default is ``East US``.
     * ``-PromotionCode``: Promotion Code if you have any.
     * ``-WhatIf``:
@@ -60,7 +61,7 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <Stri
     * ``-Name``: Name of the add-on instances you want to get.
         * If provided, will return all the instances which match the name if provided.
         * If not provided, will return all the add-on instances of the subscription.
-    * ``-Provider``: Name of the provider of the add-on instances you want to get.
+    * ``-Provider``: Identifier of the provider of the add-on instances you want to get.
         * If provided, will return only the add-on instances you have of the provider.
         * If not provided, will return the add-on instances you have of any provider.
     * ``-Location``: Name of the location of the add-on instances you want to get.
