@@ -1,8 +1,8 @@
 _**In Progress**_
 
 ***
-[[_TOC_]]
-## Content
+
+## Table of Content
 * [Get all the available Azure Store AddOns for purchasing](#get-all-the-available-azure-store-addons-for-purchasing)
 * [Get the locations where Azure Store is supported](#get-the-locations-where-azure-store-is-supported)
 * [Get One or All Azure Store Add-Ons you purchased](#get-one-or-all-azure-store-add-ons-you-purchased)
@@ -11,6 +11,7 @@ _**In Progress**_
 * [Remove an Azure Store Add-On you purchased](#remove-an-azure-store-add-on-you-purchased)
 
 ## Get all the available Azure Store AddOns for purchasing
+
 ```
 Get-AzureStoreAvailableAddOn [[-Country] <String>]
 ```
