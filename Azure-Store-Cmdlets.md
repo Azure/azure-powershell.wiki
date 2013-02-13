@@ -3,14 +3,14 @@ _**In Progress**_
 ***
 
 ## Content
-* [Get all the available Azure Store Add-Ons for purchasing](#get-all-the-available-azure-store-add-ons-for-purchasing)
+* [Get all the available Azure Store AddOns for purchasing](#get-all-the-available-azure-store-addons-for-purchasing)
 * [Get the locations where Azure Store is supported](#get-the-locations-where-azure-store-is-supported)
 * [Get One or All Azure Store Add-Ons you purchased](#get-one-or-all-azure-store-add-ons-you-purchased)
 * [Purchase an Azure Store Add-On](#purchase-on-azure-store-add-on)
 * [Change the Plan and/or Promotion Code of an Azure Store Add-On](#change-the-plan-and-or-promotion-code-of-an-azure-store-add-on)
 * [Remove an Azure Store Add-On you purchased](#remove-an-azure-store-add-on-you-purchased)
 
-## Get all the available Azure Store Add-Ons for purchasing
+## Get all the available Azure Store AddOns for purchasing
 ```
 Get-AzureStoreAvailableAddOn [[-Country] <String>]
 ```
