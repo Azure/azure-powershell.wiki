@@ -64,7 +64,7 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <Stri
                           Type   : Create
                           Result : Succeeded
     ```
-  * With ``-ExtendedDetails``:
+  * With ``-Detailed``:
     ```bash
     Name                : Bing-Search123
     Provider            : DataMarket
