@@ -36,7 +36,7 @@ Get-AzureStoreAvailableAddOn [[-Country] <String>]
 
 ```bash
 Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <String>]
- [-ExtendedDetails [<SwitchParameter>]]
+ [-Detailed[<SwitchParameter>]]
 ```
 
 * **Parameters**
@@ -49,9 +49,9 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <Stri
     * ``-Location``: Name of the location of the add-on instances you want to get.
         * If provided, will return only the add-on instances you have in that location.
         * If not provided, will return the add-on instances you have in all locations.
-    * ``-ExtendedDetails``: If specified, returns output items and usage meters information in addition to the core settings.
+    * ``-Detailed``: If specified, returns output items and usage meters information in addition to the core settings.
 * **Output**: One add-on object or a list of add-on objects. Each object is shown as the following format.
-  * Without ``-ExtendedDetails``:
+  * Without ``-Detailed``:
     ```bash
     Name                : Bing-Search123
     Provider            : DataMarket
