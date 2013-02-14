@@ -20,11 +20,11 @@ Get-AzureStoreAvailableAddOn [[-Country] <String>]
     * ``-Country``: If specified only return the Azure Store Add-Ons available in that Country. Default is ``US``.
 * **Output**
     ```bash
-    Provider        Addon        Plans
-    --------------  -----------  ------------------------------------
-    Sendgrid        SendGrid     free, bronze, silver, gold, platinum
-    Bing            Search       2.5M-1, 100K-1
-    MongoLab        MongoDB      Free
+    Provider        Addon        Locations                          Plans
+    --------------  -----------  ---------------------------------  ------------------------------------
+    Sendgrid        SendGrid     West US, East US                   free, bronze, silver, gold, platinum
+    Bing            Search       West US, West Europe, East Asia    2.5M-1, 100K-1
+    MongoLab        MongoDB      Southeast Asia                     Free
     ```
     **Notice** that there we will show the identifiers of the plan, add-on and plan so that people can use them directly as the parameters of other Azure Store cmdlets.
 * **Verbose**
