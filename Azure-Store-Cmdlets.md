@@ -5,7 +5,6 @@ _**In Progress**_
 ## Table of Content
 
 * [Get all the available Azure Store Add-Ons for purchasing](#get-all-the-available-azure-store-add-ons-for-purchasing)
-* [Get the locations where Azure Store is supported](#get-the-locations-where-azure-store-is-supported)
 * [Get One or All Azure Store Add-Ons you purchased](#get-one-or-all-azure-store-add-ons-you-purchased)
 * [Purchase an Azure Store Add-On](#purchase-an-azure-store-add-on)
 * [Change the Plan and/or Promotion Code of an Azure Store Add-On](#change-the-plan-and-or-promotion-code-of-an-azure-store-add-on)
@@ -32,16 +31,6 @@ Get-AzureStoreAvailableAddOn [[-Country] <String>]
 
 * **Errors**
    - Should check that country code is in proper form (two character ISO-3166) or return an error statign that a two character country code is required
-
-## <a name="get-the-locations-where-azure-store-is-supported"/> Get the locations where Azure Store is supported
-
-```bash
-Get-AzureStoreLocation
-```
-
-* **Parameters**: None
-* **Output**:
-* **Verbose**:
 
 ## <a name="get-one-or-all-azure-store-add-ons-you-purchased"/> Get One or All Azure Store Add-Ons you purchased
 
