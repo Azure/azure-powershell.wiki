@@ -35,19 +35,19 @@ Get-AzureStoreAvailableAddOn [[-Country] <String>]
 ## <a name="get-one-or-all-azure-store-add-ons-you-purchased"/> Get One or All Azure Store Add-Ons you purchased
 
 ```bash
-Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <String>]
- [-Detailed[<SwitchParameter>]]
+Get-AzureStoreAddOn [[-Name] <String>] [-Detailed[<SwitchParameter>]]
 ```
 
 * **Parameters**
     * ``-Name``: Name of the add-on instances you want to get.
         * If provided, will return all the instances which match the name if provided.
         * If not provided, will return all the add-on instances of the subscription.
-    * ``-Detailed``: If specified, returns output items and usage meters information in addition to the core settings.
+    * ``-Detailed``: If specified, returns add-on specific information (like connection string of a mongodb) in addition to the core settings.
 * **Output**: One add-on object or a list of add-on objects. Each object is shown as the following format.
   * Without ``-Detailed``:
     ```bash
     Name                : mongodb01
+    Type                : App Service
     AddOn               : mongolab
     Plan                : free
     Location            : West US
@@ -60,6 +60,7 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <Stri
   * With ``-Detailed``:
     ```bash
     Name                : mongodb01
+    Type                : App Service
     AddOn               : mongolab
     Plan                : free
     Location            : West US
@@ -71,18 +72,18 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <Stri
     OutputItems         :
                           MONGOLAB_URI : mongodb://mongolab2:6eYtHAZTnivtBM1rXN6LDDNB1xVgxdpzD_VPrRPEcso-@ds041177.mongol...
     ```
+    **Notice** that we will only show ``OutputItems`` for data add-ons since the value of this property is not useful for app service add-on at all for now.
 * **Verbose**
 
 ## <a name="purchase-an-azure-store-add-on"/> Purchase an Azure Store Add-On
 
 ```bash
-New-AzureStoreAddOn [-Name] <String> [-Provider] <String> [-Addon] <String> [-Plan] <String>
- [[-Location] <String>] [[-PromotionCode] <String>]
+New-AzureStoreAddOn [-Name] <String> [-Addon] <String> [-Plan] <String> [[-Location] <String>]
+ [[-PromotionCode] <String>]
 ```
 
 * **Parameters**
     * ``-Name``: Name of the add-on instance being created. Must be unique per provider per location.
-    * ``-Provider``: Identifier of the provider of the add-on.
     * ``-Addon``: Identifier of the add-on you want to purchase.
     * ``-Plan``: Identifier of the plan you want to purchase.
     * ``-Location``: Location of the add-on instance being created. Default is ``East US``.
@@ -110,15 +111,12 @@ use and privacy statement at <url> and (c) agree to sharing my contact informati
 
 ```bash
 Set-AzureStoreAddOn [-Name] <String> [-Plan] <String> [[-PromotionCode] <String>]
- [[-Provider] <String>] [[-Location] <String>]
 ```
 
 * **Parameters**
     * ``-Name``: Name of the add-on instance you want to change. If there are more than 1 add-on instance with the given name, operation will abort and an error will be reported.
     * ``-Plan``: Name of the new plan you are going to use. It cannot be the same as the current plan.
     * ``-PromotionCode``: Promotion code you can apply to the new plan if you have any. It only works when you specify the ``-Plan`` parameter and set it to a new plan.
-    * ``-Provider``: Name of the provide of the add-on instance you want to change. Use this parameter will narrow down add-on instances.
-    * ``-Location``: Location of the add-on instance you want to change. Use this parameter will narrow down add-on instances.
 * **Prompt**
     * Microsoft Add-Ons
         ```bash
@@ -144,13 +142,11 @@ use and privacy statement at <url> and (c) agree to sharing my contact informati
 ## <a name="remove-an-azure-store-add-on-you-purchased"/> Remove an Azure Store Add-On you purchased
 
 ```bash
-Remove-AzureStoreAddOn [-Name] <String> [[-Provider] <String>] [[-Location] <String>]
+Remove-AzureStoreAddOn [-Name] <String>
 ```
 
 * **Parameters**
     * ``-Name``: Name of the add-on instance you want to remove. If there are more than 1 add-on instance with the given name, operation will abort and an error will be reported.
-    * ``-Provider``: Name of the provide of the add-on instance you want to remove. Use this parameter will narrow down add-on instances.
-    * ``-Location``: Location of the add-on instance you want to remove. Use this parameter will narrow down add-on instances.
     * ``-WhatIf``:
 * **Prompt**
     ```bash
