@@ -43,22 +43,15 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <Stri
     * ``-Name``: Name of the add-on instances you want to get.
         * If provided, will return all the instances which match the name if provided.
         * If not provided, will return all the add-on instances of the subscription.
-    * ``-Provider``: Identifier of the provider of the add-on instances you want to get.
-        * If provided, will return only the add-on instances you have of the provider.
-        * If not provided, will return the add-on instances you have of any provider.
-    * ``-Location``: Name of the location of the add-on instances you want to get.
-        * If provided, will return only the add-on instances you have in that location.
-        * If not provided, will return the add-on instances you have in all locations.
     * ``-Detailed``: If specified, returns output items and usage meters information in addition to the core settings.
 * **Output**: One add-on object or a list of add-on objects. Each object is shown as the following format.
   * Without ``-Detailed``:
     ```bash
-    Name                : Bing-Search123
-    Provider            : DataMarket
-    AddOn               : Bing-Search
-    Plan                : 5K-1
+    Name                : mongodb01
+    AddOn               : mongolab
+    Plan                : free
     Location            : West US
-    SchemaVersion       : 1.0
+    SchemaVersion       :
     State               : Started
     LastOperationStatus :
                           Type   : Create
@@ -66,41 +59,17 @@ Get-AzureStoreAddOn [[-Name] <String>] [[-Provider] <String>] [[-Location] <Stri
     ```
   * With ``-Detailed``:
     ```bash
-    Name                : Bing-Search123
-    Provider            : DataMarket
-    AddOn               : Bing-Search
-    Plan                : 5K-1
+    Name                : mongodb01
+    AddOn               : mongolab
+    Plan                : free
     Location            : West US
-    SchemaVersion       : 1.0
+    SchemaVersion       :
     State               : Started
     LastOperationStatus :
                           Type   : Create
                           Result : Succeeded
     OutputItems         :
-                          PrimaryAccountKey   : none
-                          TransactionBalance  : 0
-                          OAuthToken          : none
-                          DataMarketAccountId : none
-    UsageMeters         :
-                          Name     : PrimaryAccountKey
-                          Unit     : generic
-                          Included : 1000000000
-                          Used     : DaSKiwpMQ+U9Kj5j/PFlQr309cuQgb4LPpso2a4rTU=
-
-                          Name     : TransactionBalance
-                          Unit     : generic
-                          Included : 1000000000
-                          Used     : 5000
-
-                          Name     : OAuthToken
-                          Unit     : generic
-                          Included : 1000000000
-                          Used     : Audience=https%3a%2f%2fapi.datamarket.azure.com%2f&ExpiresOn=1360284301&Issuer=h...
-
-                          Name     : DataMarketAccountId
-                          Unit     : generic
-                          Included : 1000000000
-                          Used     : 9727f4cb-65ad-4f30-bb2e-8280bdeea9f6
+                          MONGOLAB_URI : mongodb://mongolab2:6eYtHAZTnivtBM1rXN6LDDNB1xVgxdpzD_VPrRPEcso-@ds041177.mongol...
     ```
 * **Verbose**
 
