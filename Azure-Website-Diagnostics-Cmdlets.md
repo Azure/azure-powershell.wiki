@@ -21,32 +21,27 @@ Set-AzureWebsite
 ## View Azure Website Log
 
 ### Modeled After ``Get-WinEvent``
-```
+```bash
 Get-AzureWebsiteLog [[-Max] <Int64>] [[-FilterHashtable] <Hashtable[]>] [[-Name] <String>]
  [-Oldest [<SwitchParameter>]]
 Get-AzureWebsiteLog [[-FilterHashtable] <Hashtable[]>] [[-Name] <String>] [-Tail [<SwitchParameter>]]
 Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
 ```
-[[-Level] <Int32[]>] [[-Path] <String[]>]
 * __Parameters__
-  - ``-Name``: Specify the name of the website you want to export the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
-  - ``-Max``: Specifies the maximum number of logs that this cmdlet returns. Enter an integer. The default is to return all the events in the logs or files. **Notice** that it cannot be used together with ``-Tail``.
-  - ``-FilterHashtable``: Uses a query in hash table format to select logs from one or more logs. The query contains a hash table with one or more key-value pairs. Hash table queries have the following rules:
-    - Keys and values are case-insensitive.
-    - Each key can be listed only once in each hash-table.
-    - The valid key-value pairs are as follows:
-      - ``Level <Int32[]>``: 
-      - ``Path <String[]>``: 
-      - ``StartTime <DateTime>``: 
-      - ``EndTime <DateTime>``:
-
-
-- ``-Level``: Specify the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
-  - ``-Path``: Specify the paths of the logs you want to get. Default is **Application**. You can provide a single string or an array of strings which indicates the log paths. Use **Root** if you want to cover all the paths. **Notice** that this parameter is only available for log streaming mode.
+    - ``-Name``: Specify the name of the website you want to export the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
+    - ``-Max``: Specifies the maximum number of logs that this cmdlet returns. Enter an integer. The default is to return all the events in the logs or files. **Notice** that it cannot be used together with ``-Tail``.
+    - ``-FilterHashtable``: Uses a query in hash table format to select logs from one or more logs. The query contains a hash table with one or more key-value pairs. Hash table queries have the following rules:
+        - Keys and values are case-insensitive.
+        - Each key can be listed only once in each hash-table.
+        - The valid key-value pairs are as follows:
+            - ``Level <Int32[]>``: Specify the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
+            - ``Path <String[]>``: Specify the paths of the logs you want to get. Default is **Application**. You can provide a single string or an array of strings which indicates the log paths. Use **Root** if you want to cover all the paths. **Notice** that this parameter is only available for log streaming mode.
+            - ``StartTime <DateTime>``: 
+            - ``EndTime <DateTime>``:
   
-- ``-Filter``: Specify a string which will be used to match the log content. Only the logs which include this string will be returned.
-  - ``-Paging``: Get the logs with the given page size. Behavior is similar as ``Out-Host -Paging`` but without the "next line" option (due to performance reason). **Notice** that it cannot be used together with ``-Newest`` or ``-Tail``.
-  - ``-Tail``: Set this cmdlet to log streaming mode. **Notice** that it cannot be used together with ``-Newest`` or ``-Paging``.
+    - ``-Filter``: Specify a string which will be used to match the log content. Only the logs which include this string will be returned.
+    - ``-Paging``: Get the logs with the given page size. Behavior is similar as ``Out-Host -Paging`` but without the "next line" option (due to performance reason). **Notice** that it cannot be used together with ``-Newest`` or ``-Tail``.
+    - ``-Tail``: Set this cmdlet to log streaming mode. **Notice** that it cannot be used together with ``-Newest`` or ``-Paging``.
 * __Output__
 ```
 2013-01-25T21:54:43  PID[8512] Error       sample error
