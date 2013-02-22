@@ -40,7 +40,6 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
             - ``EndTime <DateTime>``:
   
     - ``-Filter``: Specify a string which will be used to match the log content. Only the logs which include this string will be returned.
-    - ``-Paging``: Get the logs with the given page size. Behavior is similar as ``Out-Host -Paging`` but without the "next line" option (due to performance reason). **Notice** that it cannot be used together with ``-Newest`` or ``-Tail``.
     - ``-Tail``: Set this cmdlet to log streaming mode. **Notice** that it cannot be used together with ``-Newest`` or ``-Paging``.
 * __Output__
 ```
@@ -50,6 +49,9 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
 2013-01-25T21:54:44  PID[8512] Verbose     sample message
 ```
 * __Verbose__
+
+**TBD**
+``-Paging``: Get the logs with the given page size. Behavior is similar as ``Out-Host -Paging`` but without the "next line" option (due to performance reason). **Notice** that it cannot be used together with ``-Newest`` or ``-Tail``.
 
 ### Modeled After OData
 
