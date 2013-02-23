@@ -35,12 +35,12 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
         - Each key can be listed only once in each hash-table.
         - The valid key-value pairs are as follows:
             - ``Level <Int32[]>``: Specify the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
-            - ``Path <String[]>``: Specify the paths of the logs you want to get. Default is **Application**. You can provide a single string or an array of strings which indicates the log paths. Use **Root** if you want to cover all the paths. **Notice** that this parameter is only available for log streaming mode.
-            - ``StartTime <DateTime>``: 
-            - ``EndTime <DateTime>``:
-  
-    - ``-Filter``: Specify a string which will be used to match the log content. Only the logs which include this string will be returned.
-    - ``-Tail``: Set this cmdlet to log streaming mode. **Notice** that it cannot be used together with ``-Newest`` or ``-Paging``.
+            - ``Path <String[]>``: Specify the paths of the logs you want to get. Default is **Application**. You can provide a single string or an array of strings which indicates the log paths. Use **Root** if you want to cover all the paths. **Notice** that this parameter is only available with ``-Tail``.
+            - ``StartTime <DateTime>``: Specifies the start time of the logs you want.
+            - ``EndTime <DateTime>``: Specifies the end time of the logs you want.
+            - ``Content <String>``: Specifies a string which will be used to match the log content. Only the logs which include this string will be returned.
+    - ``-Tail``: Set this cmdlet to log streaming mode. **Notice** that it cannot be used together with ``-Max`` or ``-Oldest``.
+    - ``-ListPath``: Gets the list of log paths for the website.
 * __Output__
 ```
 2013-01-25T21:54:43  PID[8512] Error       sample error
@@ -54,10 +54,38 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
 ``-Paging``: Get the logs with the given page size. Behavior is similar as ``Out-Host -Paging`` but without the "next line" option (due to performance reason). **Notice** that it cannot be used together with ``-Newest`` or ``-Tail``.
 
 ### Modeled After OData
-
-Get-AzureWebsiteLog [[-Top] <Int32>] [[-Skip] <Int32>] [[-Filter] <ODataFilterObject>] [[-Name] <String>]
+```powershell
+Get-AzureWebsiteLog [[-Top] <Int64>] [[-Skip] <Int64>] [[-Filter] <ODataFilterObject>] [[-Name] <String>]
 Get-AzureWebsiteLog [[-Filter] <ODataFilterObject>] [[-Name] <String>] [-Tail [<SwitchParameter>]]
 Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
+```
+* __Parameters__
+    - ``-Name``: Specifies the name of the website you want to export the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
+    - ``-Top``: Specifies that only the first n logs SHOULD be returned, where n is a non-negative integer value. The default is to return all the logs. **Notice** that it cannot be used together with ``-Tail``.
+    - ``-Skip``: Specifies the result MUST NOT include the first n logs, where n is a non-negative integer value. When ``-Skip`` and ``-Top`` are used together, ``-Skip`` will always be applied first.
+    - ``-Filter``: Uses a query in hash table format to select logs from one or more logs. The query contains a hash table with one or more key-value pairs. Hash table queries have the following rules:
+        - Keys and values are case-insensitive.
+        - Each key can be listed only once in each hash-table.
+        - The valid key-value pairs are as follows:
+            - ``Level <Int32[]>``: Specifies the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
+            - ``Path <String[]>``: Specifies the paths of the logs you want to get. Default is **Application**. You can provide a single string or an array of strings which indicates the log paths. Use **Root** if you want to cover all the paths. **Notice** that this parameter is only available with ``-Tail``.
+            - ``StartTime <DateTime>``: 
+            - ``EndTime <DateTime>``:
+            - ``Content <String>``: Specifies a string which will be used to match the log content. Only the logs which include this string will be returned
+    - ``OrderBy``: Specifies the order in which logs are returned.
+    - ``-Tail``: Sets this cmdlet to log streaming mode. **Notice** that it cannot be used together with ``-Max`` or ``-Oldest``.
+    - ``-ListPath``: Gets the list of log paths for the website.
+* __Output__
+```
+2013-01-25T21:54:43  PID[8512] Error       sample error
+2013-01-25T21:54:44  PID[8512] Warning     sample warning
+2013-01-25T21:54:44  PID[8512] Information sample information
+2013-01-25T21:54:44  PID[8512] Verbose     sample message
+```
+* __Verbose__
+
+**TBD**
+``-Paging``: Get the logs with the given page size. Behavior is similar as ``Out-Host -Paging`` but without the "next line" option (due to performance reason). **Notice** that it cannot be used together with ``-Newest`` or ``-Tail``.
 
 ## Download Azure Website Log
 
