@@ -13,11 +13,12 @@ _**In Progress**_
 ## <a name="get-all-the-available-azure-store-add-ons-for-purchasing"/> Get all the available Azure Store Add-Ons for purchasing
 
 ```bash
-Get-AzureStoreAvailableAddOn [[-Country] <String>]
+Get-AzureStoreAddOn [[-Country] <String>] -ListAvailable [<SwitchParameter>]
 ```
 
 * **Parameters**
     * ``-Country``: If specified only return the Azure Store Add-Ons available in that Country. Default is ``US``.
+    * ``-ListAvailable``: Get all the available Azure Store Add-Ons for purchasing.
 * **Output**
     ```bash
     Provider        Addon        Locations                          Plans
@@ -35,29 +36,14 @@ Get-AzureStoreAvailableAddOn [[-Country] <String>]
 ## <a name="get-one-or-all-azure-store-add-ons-you-purchased"/> Get One or All Azure Store Add-Ons you purchased
 
 ```bash
-Get-AzureStoreAddOn [[-Name] <String>] [-Detailed[<SwitchParameter>]]
+Get-AzureStoreAddOn [[-Name] <String>]
 ```
 
 * **Parameters**
     * ``-Name``: Name of the add-on instances you want to get.
         * If provided, will return all the instances which match the name if provided.
         * If not provided, will return all the add-on instances of the subscription.
-    * ``-Detailed``: If specified, returns add-on specific information (like connection string of a mongodb) in addition to the core settings.
 * **Output**: One add-on object or a list of add-on objects. Each object is shown as the following format.
-  * Without ``-Detailed``:
-    ```bash
-    Name                : mongodb01
-    Type                : App Service
-    AddOn               : mongolab
-    Plan                : free
-    Location            : West US
-    SchemaVersion       :
-    State               : Started
-    LastOperationStatus :
-                          Type   : Create
-                          Result : Succeeded
-    ```
-  * With ``-Detailed``:
     ```bash
     Name                : mongodb01
     Type                : App Service
