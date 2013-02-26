@@ -13,7 +13,7 @@ These cmdlets are designed in a similar pattern of ``Get-WinEvent``.
 
 ## <a href="configure-azure-website-diagnostics-settings" />Configure Azure Website Diagnostics Settings
 
-```
+```powershell
 Set-AzureWebsite
 ```
 * __New Parameters (Naming TDB, waiting for Azure Portal design)__
@@ -27,31 +27,32 @@ Set-AzureWebsite
 
 ## <a href="view-azure-website-log"/>View Azure Website Log
 
-### Modeled After ``Get-WinEvent``
-```bash
+```powershell
 Get-AzureWebsiteLog [[-Max] <Int64>] [[-FilterHashtable] <Hashtable[]>] [[-Name] <String>]
 Get-AzureWebsiteLog [[-FilterHashtable] <Hashtable[]>] [[-Name] <String>] [-Tail [<SwitchParameter>]]
 Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
 ```
 * __Parameters__
-    - ``-Name``: Specify the name of the website you want to export the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
-    - ``-Max``: Specifies the maximum number of logs that this cmdlet returns. Enter an integer. The default is to return the latest 100 logs.
-      - It only works when Azure Table Storage Diagnostics is enabled.
-      - It cannot be used together with ``-Tail``.
-      - If it's used together with ``-FilterHashtable``, ``-FilterHashtable`` will always apply first.
-    - ``-FilterHashtable``: Uses a query in hash table format to select logs. The query contains a hash table with one or more key-value pairs. Hash table queries have the following rules:
-        - Keys and values are case-insensitive.
-        - Each key can be listed only once in each hash-table.
-        - The valid key-value pairs are as follows:
-            - ``Level <Int32[]>``: Specify the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
-            - ``Path <String[]>``: Specify the paths of the logs you want to get. Default is **Root** which means all the paths. **Notice** that this parameter only works when Azure Drive Diagnostics is enabled.
-            - ``StartTime <DateTime>``: Specifies the start time of the logs you want. **Notice** that this parameter only works when Azure Table Storage Diagnostics is enabled.
-            - ``EndTime <DateTime>``: Specifies the end time of the logs you want. **Notice** that this parameter only works when Azure Table Storage Diagnostics is enabled.
-            - ``Message <String>``: Specifies a string which will be used to match the log message. Only the logs which include this string will be returned.
-    - ``-Tail``: Set this cmdlet to log streaming mode.
-      - It only works when Azure Drive Diagnostics is enabled.
-      - It cannot be used together with ``-Max``.
-    - ``-ListPath``: **P2** Gets the list of log paths for the website.
+  - ``-Name``: Specify the name of the website you want to export the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
+  - ``-Max``: Specifies the maximum number of logs that this cmdlet returns. Enter an integer. The default is to return the latest 100 logs.
+    - It only works when Azure Table Storage Diagnostics is enabled.
+    - It cannot be used together with ``-Tail``.
+    - If it's used together with ``-FilterHashtable``, ``-FilterHashtable`` will always apply first.
+  - ``-FilterHashtable``: Uses a query in hash table format to select logs. The query contains a hash table with one or more key-value pairs. Hash table queries have the following rules:
+    - Keys and values are case-insensitive.
+    - Each key can be listed only once in each hash-table.
+    - The valid key-value pairs are as follows:
+      - ``Level <Int32[]>``: Specify the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
+      - ``Path <String[]>``: Specify the paths of the logs you want to get.
+        - Default is **Root** which means all the paths.
+        - This parameter only works when Azure Drive Diagnostics is enabled.
+      - ``StartTime <DateTime>``: Specifies the start time of the logs you want. **Notice** that this parameter only works when Azure Table Storage Diagnostics is enabled.
+      - ``EndTime <DateTime>``: Specifies the end time of the logs you want. **Notice** that this parameter only works when Azure Table Storage Diagnostics is enabled.
+      - ``Message <String>``: Specifies a string which will be used to match the log message. Only the logs which include this string will be returned.
+  - ``-Tail``: Set this cmdlet to log streaming mode.
+    - It only works when Azure Drive Diagnostics is enabled.
+    - It cannot be used together with ``-Max``.
+  - ``-ListPath``: **P2** Gets the list of log paths for the website.
 * __Output__
 ```
 2013-01-25T21:54:43  PID[8512] Error       sample error
@@ -63,7 +64,7 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
 
 ## <a href="download-azure-website-log" />Download Azure Website Log
 
-```
+```powershell
 Save-AzureWebsiteLog [[-Output] <String>] [[-Source] <String>] [[-FilterHashtable] <Hashtable[]>]
  [[-Name] <String>]
 ```
@@ -72,29 +73,43 @@ Save-AzureWebsiteLog [[-Output] <String>] [[-Source] <String>] [[-FilterHashtabl
   - ``-Output``: Specify where you want to put the exported logs.
   - ``-Source``: Specify which log source you want to include. Possible values for now are ``azure storage`` and ``file drive``. **Notice** that the names for the values may change.
   - ``-FilterHashtable``: **P2** Uses a query in hash table format to select logs. The query contains a hash table with one or more key-value pairs. Hash table queries have the following rules:
-        - Keys and values are case-insensitive.
-        - Each key can be listed only once in each hash-table.
-        - The valid key-value pairs are as follows:
-            - ``Level <Int32[]>``: Specify the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
-            - ``Path <String[]>``: Specify the paths of the logs you want to get. Default is **Root** which means all the paths. **Notice** that this parameter only works when Azure Drive Diagnostics is enabled.
-            - ``StartTime <DateTime>``: Specifies the start time of the logs you want.
-              - Default value is ``DateTime.now.AddDays(-1)``.
-              - This parameter only works when Azure Table Storage Diagnostics is enabled.
-            - ``EndTime <DateTime>``: Specifies the end time of the logs you want.
-              - Default value is ``DateTime.now``.
-              - This parameter only works when Azure Table Storage Diagnostics is enabled.
+    - Keys and values are case-insensitive.
+    - Each key can be listed only once in each hash-table.
+    - The valid key-value pairs are as follows:
+      - ``Level <Int32[]>``: Specify the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
+      - ``Path <String[]>``: Specify the paths of the logs you want to get.
+        - Default is **Root** which means all the paths.
+        - This parameter only works when Azure Drive Diagnostics is enabled.
+      - ``StartTime <DateTime>``: Specifies the start time of the logs you want.
+        - Default value is ``DateTime.now.AddDays(-1)``.
+        - This parameter only works when Azure Table Storage Diagnostics is enabled.
+      - ``EndTime <DateTime>``: Specifies the end time of the logs you want.
+        - Default value is ``DateTime.now``.
+        - This parameter only works when Azure Table Storage Diagnostics is enabled.
   - ``-Name``: Specify the name of the website you want to export the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
 * __Output__
 * __Verbose__
 
-## <a href="clear-azure-website-log" />Clear Azure Website Log
+## <a href="clear-azure-website-log" />P2: Clear Azure Website Log
 
 ```powershell
-Clear-AzureWebsiteLog [[-Name] <String>] [-Force [<SwitchParameter>]]
+Clear-AzureWebsiteLog [[-FilterHashtable] <Hashtable[]>] [[-Name] <String>] [-Force [<SwitchParameter>]]
 ```
 
-* __Parameters
-  - ``-Name``: Specify the name of the website you want to export the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
+* __Parameters__
+  - ``-FilterHashtable``: Uses a query in hash table format to select logs. The query contains a hash table with one or more key-value pairs. Hash table queries have the following rules:
+    - Keys and values are case-insensitive.
+    - Each key can be listed only once in each hash-table.
+    - The valid key-value pairs are as follows:
+      - ``StartTime``: Specifies the start time of the logs you want.
+        - Default value is ``DateTime.now.AddDays(-1)``.
+        - This parameter only works when Azure Table Storage Diagnostics is enabled.
+      - ``EndTime``: Specifies the end time of the logs you want.
+        - Default value is ``DateTime.now``.
+        - This parameter only works when Azure Table Storage Diagnostics is enabled.
+  - ``-Name``: Specify the name of the website you want to clear the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
+  - ``-Force``: Force the cmdlet not to prompt for the operation.
+* __Prompt__: By default the cmdlet will prompt the user to confirm the operation.
 * __Output__
 * __Verbose__
 
