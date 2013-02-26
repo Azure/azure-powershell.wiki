@@ -36,9 +36,9 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
         - The valid key-value pairs are as follows:
             - ``Level <Int32[]>``: Specify the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
             - ``Path <String[]>``: Specify the paths of the logs you want to get. Default is **Application**. You can provide a single string or an array of strings which indicates the log paths. Use **Root** if you want to cover all the paths. **Notice** that this parameter is only available with ``-Tail``.
-            - ``StartTime <DateTime>``: Specifies the start time of the logs you want.
-            - ``EndTime <DateTime>``: Specifies the end time of the logs you want.
-            - ``Content <String>``: Specifies a string which will be used to match the log content. Only the logs which include this string will be returned.
+            - ``StartTime <DateTime>``: Specifies the start time of the logs you want. **Notice** that this parameter is not available with ``-Tail``.
+            - ``EndTime <DateTime>``: Specifies the end time of the logs you want. **Notice** that this parameter is not available with ``-Tail``.
+            - ``Message <String>``: Specifies a string which will be used to match the log message. Only the logs which include this string will be returned.
     - ``-Tail``: Set this cmdlet to log streaming mode. **Notice** that it cannot be used together with ``-Max`` or ``-Oldest``.
     - ``-ListPath``: Gets the list of log paths for the website.
 * __Output__
