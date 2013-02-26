@@ -41,8 +41,12 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
   - ``-FilterHashtable``: Uses a query in hash table format to select logs. The query contains a hash table with one or more key-value pairs. Hash table queries have the following rules:
     - Keys and values are case-insensitive.
     - Each key can be listed only once in each hash-table.
+    - Only support path and message string matching for Azure Drive Diagnostics
+    - Support advanced query for Azure Table Storage Diagnostics
     - The valid key-value pairs are as follows:
-      - ``Level <Int32[]>``: Specify the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
+      - ``Level <Int32[]>``: Specify the levels of the logs you want to get. You can provide a single integer or an array of integers which indicates the levels.
+        - Default is all levels.
+        - This parameter only works when Azure Table Storage Diagnostics is enabled.
       - ``Path <String[]>``: Specify the paths of the logs you want to get.
         - Default is **Root** which means all the paths.
         - This parameter only works when Azure Drive Diagnostics is enabled.
@@ -75,8 +79,12 @@ Save-AzureWebsiteLog [[-Output] <String>] [[-Source] <String>] [[-FilterHashtabl
   - ``-FilterHashtable``: **P2** Uses a query in hash table format to select logs. The query contains a hash table with one or more key-value pairs. Hash table queries have the following rules:
     - Keys and values are case-insensitive.
     - Each key can be listed only once in each hash-table.
+    - Only support path and message string matching for Azure Drive Diagnostics
+    - Support advanced query for Azure Table Storage Diagnostics
     - The valid key-value pairs are as follows:
-      - ``Level <Int32[]>``: Specify the levels of the logs you want to get. Default is all. You can provide a single integer or an array of integers which indicates the levels.
+      - ``Level <Int32[]>``: Specify the levels of the logs you want to get. You can provide a single integer or an array of integers which indicates the levels.
+        - Default is all.
+        - This parameter only works when Azure Table Storage Diagnostics is enabled.
       - ``Path <String[]>``: Specify the paths of the logs you want to get.
         - Default is **Root** which means all the paths.
         - This parameter only works when Azure Drive Diagnostics is enabled.
@@ -100,6 +108,8 @@ Clear-AzureWebsiteLog [[-FilterHashtable] <Hashtable[]>] [[-Name] <String>] [-Fo
   - ``-FilterHashtable``: Uses a query in hash table format to select logs. The query contains a hash table with one or more key-value pairs. Hash table queries have the following rules:
     - Keys and values are case-insensitive.
     - Each key can be listed only once in each hash-table.
+    - Only support path and message string matching for Azure Drive Diagnostics
+    - Support advanced query for Azure Table Storage Diagnostics
     - The valid key-value pairs are as follows:
       - ``StartTime``: Specifies the start time of the logs you want.
         - Default value is ``DateTime.now.AddDays(-1)``.
