@@ -4,8 +4,10 @@ _**To be implemented**_
 
 ## Table of Content
 * [Configure Azure Website Diagnostics Settings](#configure-azure-website-diagnostics-settings)
-* [View Azure Website Log]#(view-azure-website-log)
+* [View Azure Website Log](#view-azure-website-log)
 * [Download Azure Website Log](#download-azure-website-log)
+* [Clear Azure Website Log](#clear-azure-website-log)
+* [References](#references)
 
 These cmdlets are designed in a similar pattern of ``Get-WinEvent``.
 
@@ -92,7 +94,7 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
 **TBD**
 ``-Paging``: Get the logs with the given page size. Behavior is similar as ``Out-Host -Paging`` but without the "next line" option (due to performance reason). **Notice** that it cannot be used together with ``-Newest`` or ``-Tail``.
 
-## <a href="download-azure-website-log" /> Download Azure Website Log
+## <a href="download-azure-website-log" />Download Azure Website Log
 
 ```
 Save-AzureWebsiteLog [[-Output] <String>] [[-Source] <String[]>] [[-Level] <Int32[]>]
@@ -108,7 +110,18 @@ Save-AzureWebsiteLog [[-Output] <String>] [[-Source] <String[]>] [[-Level] <Int3
 * __Output__
 * __Verbose__
 
-## References
+## <a href="clear-azure-website-log" />Clear Azure Website Log
+
+```powershell
+Clear-AzureWebsiteLog [[-Name] <String>] [-Force [<SwitchParameter>]]
+```
+
+* __Parameters
+  - ``-Name``: Specify the name of the website you want to export the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
+* __Output__
+* __Verbose__
+
+## <a href="references" />References
 
 * [Get-WinEvent](http://technet.microsoft.com/library/hh849682.aspx)
 * [Get-EventLog](http://technet.microsoft.com/library/hh849834.aspx)
