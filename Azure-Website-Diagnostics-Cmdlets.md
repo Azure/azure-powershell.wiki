@@ -14,6 +14,23 @@ These cmdlets are designed in a similar pattern of ``Get-WinEvent``.
 
 ## <a href="introduction-to-azure-website-diagnostics" />Introduction to Azure Website Diagnostics
 
+Windows Azure Websites is going to enable some new diagnostics feature soon. It will allow you to write application logs in .NET and Node.js applications into 2 different locations:
+
+* Azure Drive: a folder within Windows Azure Websites where logs are written into log files. This will
+  * Enable different log paths, like application or http.
+  * Enable path and full text matching.
+  * Enable log streaming.
+  * Only store at max 30MB logs.
+  * Be automatically turned off every 12 hours.
+* Azure Table Storage: a table in some storage account where logs are written as table entities. This will enable
+  * Enable store more logs.
+  * Advanced query like query by log level and timestamp.
+  * Only store application logs.
+
+Here we are adding a few new cmdlets to Windows Azure PowerShell to support these new Azure Website diagnostics features.
+
+**Notice** that accessing Azure Table Storage can have a billing impact. So all the cmdlets which access Azure Table Storage have some default values set up to make sure no large bill will be generated.
+
 ## <a href="configure-azure-website-diagnostics-settings" />Configure Azure Website Diagnostics Settings
 
 ```powershell
