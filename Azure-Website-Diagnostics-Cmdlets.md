@@ -65,7 +65,7 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
 2013-01-25T21:54:44  PID[8512] Verbose     sample message
 ```
 * __Verbose__
-
+* __Paging__: Need to make sure this paging scenario works ``Get-AzureWebsiteLog | Out-Host -Paging``
 ## <a href="download-azure-website-log" />Download Azure Website Log
 
 ```powershell
