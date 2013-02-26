@@ -3,6 +3,7 @@ _**To be implemented**_
 ***
 
 ## Table of Content
+* [Introduction to Azure Website Diagnostics](#introduction-to-azure-website-diagnostics)
 * [Configure Azure Website Diagnostics Settings](#configure-azure-website-diagnostics-settings)
 * [View Azure Website Log](#view-azure-website-log)
 * [Download Azure Website Log](#download-azure-website-log)
@@ -10,6 +11,8 @@ _**To be implemented**_
 * [References](#references)
 
 These cmdlets are designed in a similar pattern of ``Get-WinEvent``.
+
+## <a href="introduction-to-azure-website-diagnostics" />Introduction to Azure Website Diagnostics
 
 ## <a href="configure-azure-website-diagnostics-settings" />Configure Azure Website Diagnostics Settings
 
