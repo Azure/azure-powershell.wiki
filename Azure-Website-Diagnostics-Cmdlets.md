@@ -30,7 +30,6 @@ Set-AzureWebsite
 ### Modeled After ``Get-WinEvent``
 ```bash
 Get-AzureWebsiteLog [[-Max] <Int64>] [[-FilterHashtable] <Hashtable[]>] [[-Name] <String>]
- [-Oldest [<SwitchParameter>]]
 Get-AzureWebsiteLog [[-FilterHashtable] <Hashtable[]>] [[-Name] <String>] [-Tail [<SwitchParameter>]]
 Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
 ```
@@ -46,7 +45,7 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
             - ``StartTime <DateTime>``: Specifies the start time of the logs you want. **Notice** that this parameter is not available with ``-Tail``.
             - ``EndTime <DateTime>``: Specifies the end time of the logs you want. **Notice** that this parameter is not available with ``-Tail``.
             - ``Message <String>``: Specifies a string which will be used to match the log message. Only the logs which include this string will be returned.
-    - ``-Tail``: Set this cmdlet to log streaming mode. **Notice** that it cannot be used together with ``-Max`` or ``-Oldest``.
+    - ``-Tail``: Set this cmdlet to log streaming mode. **Notice** that it cannot be used together with ``-Max``.
     - ``-ListPath``: Gets the list of log paths for the website.
 * __Output__
 ```
