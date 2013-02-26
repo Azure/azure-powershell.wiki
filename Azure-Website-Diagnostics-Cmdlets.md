@@ -2,9 +2,14 @@ _**To be implemented**_
 
 ***
 
+## Table of Content
+* [Configure Azure Website Diagnostics Settings](#configure-azure-website-diagnostics-settings)
+* [View Azure Website Log]#(view-azure-website-log)
+* [Download Azure Website Log](#download-azure-website-log)
+
 These cmdlets are designed in a similar pattern of ``Get-WinEvent``.
 
-## Configure Azure Website Diagnostics Settings
+## <a href="configure-azure-website-diagnostics-settings" />Configure Azure Website Diagnostics Settings
 
 ```
 Set-AzureWebsite
@@ -18,7 +23,7 @@ Set-AzureWebsite
 * __Output__
 * __Verbose__
 
-## View Azure Website Log
+## <a href="view-azure-website-log"/>View Azure Website Log
 
 ### Modeled After ``Get-WinEvent``
 ```bash
@@ -87,7 +92,7 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
 **TBD**
 ``-Paging``: Get the logs with the given page size. Behavior is similar as ``Out-Host -Paging`` but without the "next line" option (due to performance reason). **Notice** that it cannot be used together with ``-Newest`` or ``-Tail``.
 
-## Download Azure Website Log
+## <a href="download-azure-website-log" /> Download Azure Website Log
 
 ```
 Save-AzureWebsiteLog [[-Output] <String>] [[-Source] <String[]>] [[-Level] <Int32[]>]
