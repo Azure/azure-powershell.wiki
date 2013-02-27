@@ -3,7 +3,11 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 
 ## Configuring Visual Studio
 ### Development Environment
+- You need to have this environment variable setup `EnableNuGetPackageRestore=true`
 <a target='_blank' title='ImageShack - Image And Video Hosting' href='http://imageshack.us/photo/my-images/197/configt.jpg/'><img src='http://img197.imageshack.us/img197/4485/configt.jpg' border='0'/>
+
+### Running unit tests
+- Run build.proj with target /t:Full
 
 ### Enable running Windows PowerShell when debugging
 - Choose any project and set it as startup project.
