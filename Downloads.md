@@ -2,9 +2,9 @@
 __2013.02.11__
 * Upgrade to use PowerShell 3.0
 * Released source code for VM and Cloud Services cmdlets
-* Added a few new cmdlets for Cloud Services (Add-AzureWebRole, Add-AzureWorkerRole, NewAzureRoleTemplate, Save-AzureServiceProjectPackage, Set-AzureServiceProjectRole -VMSize), See [Web Camps TV] (http://channel9.msdn.com/Shows/Web+Camps+TV/Whats-Coming-in-the-Command-Line-Tools-for-Windows-Azure-with-Glenn-Block) for more on these new cmdlets.
-* Added Support for SAS in destination Uri for Add-AzureVhd
-* Added -Confirm and -WhatIf support for Remove-Azure* cmdlets
+* Added a few new cmdlets for Cloud Services (``Add-AzureWebRole``, ``Add-AzureWorkerRole``, ``New-AzureRoleTemplate``, ``Save-AzureServiceProjectPackage``, ``Set-AzureServiceProjectRole -VMSize``), See [Web Camps TV] (http://channel9.msdn.com/Shows/Web+Camps+TV/Whats-Coming-in-the-Command-Line-Tools-for-Windows-Azure-with-Glenn-Block) for more on these new cmdlets.
+* Added Support for SAS in destination Uri for ``Add-AzureVhd``
+* Added ``-Confirm`` and ``-WhatIf`` support for ``Remove-Azure*`` cmdlets
 * Added configurable startup task for Node.js and generic roles
 * Enabled emulator support when running roles with memcache
 * Role based cmdlets don't require role name if run in a role folder
