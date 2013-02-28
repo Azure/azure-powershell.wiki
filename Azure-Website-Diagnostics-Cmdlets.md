@@ -14,7 +14,7 @@ These cmdlets are designed in a similar pattern of ``Get-WinEvent``.
 
 ## <a href="introduction-to-azure-website-diagnostics" />Introduction to Azure Website Diagnostics
 
-Windows Azure Websites is going to enable some new diagnostics feature soon. It will allow you to write application logs in .NET and Node.js applications into 2 different locations:
+Windows Azure Websites has just enabled some new diagnostics features. It allows you to write application logs in .NET and Node.js applications into 2 different locations:
 
 * Azure Drive: a folder within Windows Azure Websites where logs are written into log files. This will
   * Enable different log paths, like application or http.
@@ -26,6 +26,8 @@ Windows Azure Websites is going to enable some new diagnostics feature soon. It 
   * Enable store more logs.
   * Advanced query like query by log level and timestamp.
   * Only store application logs.
+
+The logs contain following information: timestamp, application name, event id, event tick count, level, message, pid and tid.
 
 Here we are adding a few new cmdlets to Windows Azure PowerShell to support these new Azure Website diagnostics features.
 
