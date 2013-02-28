@@ -66,10 +66,10 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
     - Only support path and message string matching for Azure Drive Diagnostics
     - Support advanced query for Azure Table Storage Diagnostics
     - The valid key-value pairs are as follows:
-      - ``Level <Int32[]>``: Specify the levels of the logs you want to get. You can provide a single integer or an array of integers which indicates the levels.
+      - ``LogLevel <Int32[]>``: Specify the levels of the logs you want to get. You can provide a single integer or an array of integers which indicates the levels.
         - Default is all levels.
         - This parameter only works when Azure Table Storage Diagnostics is enabled.
-      - ``Path <String[]>``: Specify the paths of the logs you want to get.
+      - ``LogPath <String[]>``: Specify the paths of the logs you want to get.
         - Default is **Root** which means all the paths.
         - This parameter only works when Azure Drive Diagnostics is enabled.
       - ``StartTime <DateTime>``: Specifies the start time of the logs you want. **Notice** that this parameter only works when Azure Table Storage Diagnostics is enabled.
@@ -78,7 +78,7 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
   - ``-Tail``: Set this cmdlet to log streaming mode.
     - It only works when Azure Drive Diagnostics is enabled.
     - It cannot be used together with ``-Max``.
-  - ``-ListPath``: **P2** Gets the list of log paths for the website.
+  - ``-ListLogPath``: **P2** Gets the list of log paths for the website.
 * __Output__
 ```
 2013-01-25T21:54:43  PID[8512] Error       sample error
@@ -104,10 +104,10 @@ Save-AzureWebsiteLog [[-Output] <String>] [[-Source] <String>] [[-FilterHashtabl
     - Only support path and message string matching for Azure Drive Diagnostics
     - Support advanced query for Azure Table Storage Diagnostics
     - The valid key-value pairs are as follows:
-      - ``Level <Int32[]>``: Specify the levels of the logs you want to get. You can provide a single integer or an array of integers which indicates the levels.
+      - ``LogLevel <Int32[]>``: Specify the levels of the logs you want to get. You can provide a single integer or an array of integers which indicates the levels.
         - Default is all.
         - This parameter only works when Azure Table Storage Diagnostics is enabled.
-      - ``Path <String[]>``: Specify the paths of the logs you want to get.
+      - ``LogPath <String[]>``: Specify the paths of the logs you want to get.
         - Default is **Root** which means all the paths.
         - This parameter only works when Azure Drive Diagnostics is enabled.
       - ``StartTime <DateTime>``: Specifies the start time of the logs you want.
