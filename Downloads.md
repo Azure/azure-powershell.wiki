@@ -1,4 +1,5 @@
 [Windows Azure PowerShell 0.6.10](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.10.msi)
+
 __2013.02.11__
 * Upgrade to use PowerShell 3.0
 * Released source code for VM and Cloud Services cmdlets
@@ -13,20 +14,55 @@ __2013.02.11__
 
 [Windows Azure PowerShell 0.6.9](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.9.msi)
 
+__2012.12.12__
+* Added Service Bus namespace management cmdlets ``help azuresb``
+* Added ``-ServiceBusNamespace`` param to ``Test-AzureName`` to verify namespace availability
+* Added VHD uploader cmdlet ``Add-AzureVHD`` for uploading VM images to blob storage.
+* Improved message reporting and piping for couple scaffolding cmdlets
+* Fixed PHP customization functionality for modifying php.ini and installing custom extensions
+* Verbose option is enabled by default when using Windows Azure PowerShell shortcut
+
 [Windows Azure PowerShell 0.6.8](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.8.msi)
+
+__2012.11.21__
+* Multiple bug fixes
+* Added dedicated cache role support
+* Added github support
 
 [Windows Azure PowerShell 0.6.7](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.7.msi)
 
-[Windows Azure PowerShell 0.6.6](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.6.msi)
-
-[Windows Azure PowerShell 0.6.5](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.5.msi)
-
-[Windows Azure PowerShell 0.6.4](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.4.msi)
-
-[Windows Azure PowerShell 0.6.3](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.3.msi)
+__October 2012__
 
 [Windows Azure PowerShell 0.6.2](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.2.msi)
 
+__August 2012__
+
 [Windows Azure PowerShell 0.6.1](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.1.msi)
 
+__July 2012__
+
 [Windows Azure PowerShell 0.6.0](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.0.msi)
+
+__2012.06.06__
+* Adding Powershell management cmdlets
+* Adding PHP Cmdlets
+* Renaming existing cmdlets to remove duplication
+* Node.exe is no longer embedded
+
+[Windows Azure PowerShell 0.5.4](http://az412849.vo.msecnd.net/downloads01/azuresdk-nodejs.0.5.4.msi)
+
+__May 2012__
+
+[Windows Azure PowerShell 0.5.3](http://az412849.vo.msecnd.net/downloads01/azuresdk-nodejs.0.5.3.msi)
+
+__February 2012__
+
+[Windows Azure PowerShell 0.5.2](http://az412849.vo.msecnd.net/downloads01/azuresdk-nodejs.0.5.2.msi)
+
+__January 2012__
+
+[Windows Azure PowerShell 0.5.1](http://az412849.vo.msecnd.net/downloads01/azuresdk-nodejs.0.5.1.msi)
+
+[Windows Azure PowerShell 0.5.0](http://az412849.vo.msecnd.net/downloads01/azuresdk-nodejs.msi)
+
+__November 2011__
