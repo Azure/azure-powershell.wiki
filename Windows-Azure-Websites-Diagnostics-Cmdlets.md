@@ -36,16 +36,18 @@ Here we are adding a few new cmdlets to Windows Azure PowerShell to support thes
 ## <a href="configure-azure-website-diagnostics-settings" />Configure Azure Website Diagnostics Settings
 
 ```powershell
-Set-AzureWebsite
+Set-AzureWebsite [-AzureDriveTraveEnabled [<Boolean>]] [-AzureTableTraceEnabled [<Boolean>]]
+ [-AzureDriveTraceLevel <Int32>] [-AzureTableTraceLevel <Int32>]
 ```
-* __New Parameters (Naming TDB, waiting for Azure Portal design)__
-  - Enabling Diagnostics for Azure Drive
-  - Verbosity level for Azure Drive Diagnostics
-  - Enabling Diagnostics to Table Storage
-  - Verbosity level of Table diagnostics
-  - Set Table storage to be used for the Diagnostic data
+* __New Parameters__
+  - ``-AzureDriveTraceEnabled``: Determines whether writing logs to Azure Drive is enabled
+  - ``-AzureDriveTraceLevel``: Sets the trace level for Azure Drive diagnostics
+  - ``-AzureTableTraceEnabled``: Determines whether writing logs to Table Storage is enabled
+  - ``-AzureTableTraceLevel``: Sets the trace level of Azure Table diagnostics
 * __Output__
 * __Verbose__
+
+The connection string of the Azure Storage account used by diagnostics can be configured via the existing ``-ConnectionStrings`` parameter.
 
 ## <a href="view-azure-website-log"/>View Azure Website Log
 
