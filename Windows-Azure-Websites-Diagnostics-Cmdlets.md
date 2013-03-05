@@ -36,8 +36,8 @@ Here we are adding a few new cmdlets to Windows Azure PowerShell to support thes
 ## <a href="configure-azure-website-diagnostics-settings" />Configure Azure Website Diagnostics Settings
 
 ```powershell
-Set-AzureWebsite [-AzureDriveTraveEnabled [<Boolean>]] [-AzureTableTraceEnabled [<Boolean>]]
- [-AzureDriveTraceLevel <Int32>] [-AzureTableTraceLevel <Int32>]
+Set-AzureWebsite [-AzureDriveTraveEnabled [<Boolean>]] [-AzureDriveTraceLevel <Int32>]
+ [-AzureTableTraceEnabled [<Boolean>]] [-AzureTableTraceLevel <Int32>]
 ```
 * __New Parameters__
   - ``-AzureDriveTraceEnabled``: Determines whether writing logs to Azure Drive is enabled
@@ -52,35 +52,31 @@ The connection string of the Azure Storage account used by diagnostics can be co
 ## <a href="view-azure-website-log"/>View Azure Website Log
 
 ```powershell
-Get-AzureWebsiteLog [[-Max] <Int64>] [[-FilterHashtable] <Hashtable[]>] [[-Name] <String>]
-Get-AzureWebsiteLog [[-FilterHashtable] <Hashtable[]>] [[-Name] <String>] [-Tail [<SwitchParameter>]]
+Get-AzureWebsiteLog [[-Max] <Int64>] [[-Level] <Int32[]>] [[-StartTime] <DateTime>] [[-EndTime] <DateTime>]
+ [[-Message] <String>] [[-Name] <String>]
+Get-AzureWebsiteLog [[-Level] <Int32[]>] [[-Path] <String[]>] [[-Message] <String>] [[-Name] <String>]
+ [-Tail [<SwitchParameter>]]
 Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
 ```
 * __Parameters__
-  - ``-Name``: Specify the name of the website you want to export the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
-  - ``-Max``: Specifies the maximum number of logs that this cmdlet returns. Enter an integer. The default is to return the latest 100 logs.
-    - It only works when Azure Table Storage Diagnostics is enabled.
-    - It cannot be used together with ``-Tail``.
-    - If it's used together with ``-FilterHashtable``, ``-FilterHashtable`` will always apply first.
-  - ``-FilterHashtable``: Uses a query in hash table format to select logs. The query contains a hash table with one or more key-value pairs. Hash table queries have the following rules:
-    - Keys and values are case-insensitive.
-    - Each key can be listed only once in each hash-table.
-    - Only support path and message string matching for Azure Drive Diagnostics
-    - Support advanced query for Azure Table Storage Diagnostics
-    - The valid key-value pairs are as follows:
-      - ``LogLevel <Int32[]>``: Specify the levels of the logs you want to get. You can provide a single integer or an array of integers which indicates the levels.
+    - ``-Name``: Specify the name of the website you want to export the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
+    - ``-Max``: Specifies the maximum number of logs that this cmdlet returns. Enter an integer. The default is to return the latest 100 logs.
+        - It only works when Azure Table Storage Diagnostics is enabled.
+        - It cannot be used together with ``-Tail``.
+        - If it's used together with the query parameters (``-Level``, ``Path``, ``-StartTime``, ``-EndTime`` and ``-Message``), the query parameters will always apply first.
+    - ``Level <Int32[]>``: Specifies the levels of the logs you want to get. You can provide a single integer or an array of integers which indicates the levels.
         - Default is all levels.
         - This parameter only works when Azure Table Storage Diagnostics is enabled.
-      - ``LogPath <String[]>``: Specify the paths of the logs you want to get.
+    - ``Path <String[]>``: Specify the paths of the logs you want to get.
         - Default is **Root** which means all the paths.
         - This parameter only works when Azure Drive Diagnostics is enabled.
-      - ``StartTime <DateTime>``: Specifies the start time of the logs you want. **Notice** that this parameter only works when Azure Table Storage Diagnostics is enabled.
-      - ``EndTime <DateTime>``: Specifies the end time of the logs you want. **Notice** that this parameter only works when Azure Table Storage Diagnostics is enabled.
-      - ``Message <String>``: Specifies a string which will be used to match the log message. Only the logs which include this string will be returned.
-  - ``-Tail``: Set this cmdlet to log streaming mode.
-    - It only works when Azure Drive Diagnostics is enabled.
-    - It cannot be used together with ``-Max``.
-  - ``-ListLogPath``: **P2** Gets the list of log paths for the website.
+    - ``StartTime <DateTime>``: Specifies the start time of the logs you want. **Notice** that this parameter only works when Azure Table Storage Diagnostics is enabled.
+    - ``EndTime <DateTime>``: Specifies the end time of the logs you want. **Notice** that this parameter only works when Azure Table Storage Diagnostics is enabled.
+    - ``Message <String>``: Specifies a string which will be used to match the log message. Only the logs which include this string will be returned.
+    - ``-Tail``: Set this cmdlet to log streaming mode.
+        - It only works when Azure Drive Diagnostics is enabled.
+        - It cannot be used together with ``-Max``.
+    - ``-ListLogPath``: **P2** Gets the list of log paths for the website.
 * __Output__
 ```
 2013-01-25T21:54:43  PID[8512] Error       sample error
