@@ -76,7 +76,7 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
     - ``-Tail``: Set this cmdlet to log streaming mode.
         - It only works when Azure Drive Diagnostics is enabled.
         - It cannot be used together with ``-Max``.
-    - ``-ListLogPath``: **P2** Gets the list of log paths for the website.
+    - ``-ListPath``: **P2** Gets the list of log paths for the website.
 * __Output__
 ```
 2013-01-25T21:54:43  PID[8512] Error       sample error
