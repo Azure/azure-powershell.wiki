@@ -1,3 +1,12 @@
+[Windows Azure PowerShell 0.6.11](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.11.msi)
+
+__2013.03.06__
+ * Windows Azure Store cmdlets
+ * Upgraded to the latest service management library and update service management version header to 2012-12-01
+ * Added ``Save-AzureVhd`` cmdlet
+ * Updated ``Add-AzureVMImage``, ``Get-AzureVMImage`` and ``Set-AzureVMImage`` cmdlets to support new attributes in service management version header 2012-12-01
+
+
 [Windows Azure PowerShell 0.6.10](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.10.msi)
 
 __2013.02.11__
