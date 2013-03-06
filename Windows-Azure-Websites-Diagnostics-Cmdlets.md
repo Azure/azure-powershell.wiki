@@ -126,20 +126,9 @@ Clear-AzureWebsiteLog [[-FilterHashtable] <Hashtable[]>] [[-Name] <String>] [-Fo
 ```
 
 * __Parameters__
-  - ``-FilterHashtable``: Uses a query in hash table format to select logs. The query contains a hash table with one or more key-value pairs. Hash table queries have the following rules:
-    - Keys and values are case-insensitive.
-    - Each key can be listed only once in each hash-table.
-    - Only support path and message string matching for Azure Drive Diagnostics
-    - Support advanced query for Azure Table Storage Diagnostics
-    - The valid key-value pairs are as follows:
-      - ``StartTime``: Specifies the start time of the logs you want.
-        - Default value is ``DateTime.now.AddDays(-1)``.
-        - This parameter only works when Azure Table Storage Diagnostics is enabled.
-      - ``EndTime``: Specifies the end time of the logs you want.
-        - Default value is ``DateTime.now``.
-        - This parameter only works when Azure Table Storage Diagnostics is enabled.
-  - ``-Name``: Specify the name of the website you want to clear the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
-  - ``-Force``: Force the cmdlet not to prompt for the operation.
+    - ``EndTime``: Specifies the end time of the logs you want to delete. This parameter only works when Azure Table Storage Diagnostics is enabled.
+    - ``-Name``: Specify the name of the website you want to clear the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
+    - ``-Force``: Force the cmdlet not to prompt for the operation.
 * __Prompt__: By default the cmdlet will prompt the user to confirm the operation.
 * __Output__
 * __Verbose__
