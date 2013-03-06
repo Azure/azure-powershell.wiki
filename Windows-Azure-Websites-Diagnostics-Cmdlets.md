@@ -90,31 +90,12 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
 ## <a href="download-azure-website-log" />Download Azure Website Log
 
 ```powershell
-Save-AzureWebsiteLog [[-Output] <String>] [[-Source] <String>] [[-FilterHashtable] <Hashtable[]>]
- [[-Name] <String>]
+Save-AzureWebsiteLog [[-Output] <String>] [[-Source] <String>] [[-Name] <String>]
 ```
 
 * __New Parameters__
   - ``-Output``: Specify where you want to put the exported logs.
   - ``-Source``: Specify which log source you want to include. Possible values for now are ``azure storage`` and ``file drive``. **Notice** that the names for the values may change.
-  - ``-FilterHashtable``: **P2** Uses a query in hash table format to select logs. The query contains a hash table with one or more key-value pairs. Hash table queries have the following rules:
-    - Keys and values are case-insensitive.
-    - Each key can be listed only once in each hash-table.
-    - Only support path and message string matching for Azure Drive Diagnostics
-    - Support advanced query for Azure Table Storage Diagnostics
-    - The valid key-value pairs are as follows:
-      - ``LogLevel <Int32[]>``: Specify the levels of the logs you want to get. You can provide a single integer or an array of integers which indicates the levels.
-        - Default is all.
-        - This parameter only works when Azure Table Storage Diagnostics is enabled.
-      - ``LogPath <String[]>``: Specify the paths of the logs you want to get.
-        - Default is **Root** which means all the paths.
-        - This parameter only works when Azure Drive Diagnostics is enabled.
-      - ``StartTime <DateTime>``: Specifies the start time of the logs you want.
-        - Default value is ``DateTime.now.AddDays(-1)``.
-        - This parameter only works when Azure Table Storage Diagnostics is enabled.
-      - ``EndTime <DateTime>``: Specifies the end time of the logs you want.
-        - Default value is ``DateTime.now``.
-        - This parameter only works when Azure Table Storage Diagnostics is enabled.
   - ``-Name``: Specify the name of the website you want to export the logs. If not provided, it will try to find the website name from cwd if it's a repo. Otherwise, it will fail.
 * __Output__
 * __Verbose__
