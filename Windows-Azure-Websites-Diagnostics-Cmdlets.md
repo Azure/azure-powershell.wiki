@@ -87,7 +87,7 @@ Get-AzureWebsiteLog -ListPath [<SwitchParameter>]
 * __Verbose__
 * __Paging__: Need to make sure this paging scenario works ``Get-AzureWebsiteLog | Out-Host -Paging``
 
-## <a href="download-azure-website-log" />Download Azure Website Log
+## <a name="download-azure-website-log" />Download Azure Website Log
 
 ```powershell
 Save-AzureWebsiteLog [[-Output] <String>] [[-Source] <String>] [[-Name] <String>]
