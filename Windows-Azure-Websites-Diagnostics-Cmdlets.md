@@ -12,7 +12,7 @@ _**To be implemented**_
 
 These cmdlets are designed in a similar pattern of ``Get-WinEvent``.
 
-## <a href="introduction-to-azure-website-diagnostics" />Introduction to Azure Website Diagnostics
+## <a name="introduction-to-azure-website-diagnostics" />Introduction to Azure Website Diagnostics
 
 Windows Azure Websites has just enabled some new diagnostics features. It allows you to write application logs in .NET and Node.js applications into 2 different locations:
 
@@ -33,7 +33,7 @@ Here we are adding a few new cmdlets to Windows Azure PowerShell to support thes
 
 **Notice** that accessing Azure Table Storage can have a billing impact. So all the cmdlets which access Azure Table Storage have some default values set up to make sure no large bill will be generated.
 
-## <a href="configure-azure-website-diagnostics-settings" />Configure Azure Website Diagnostics Settings
+## <a name="configure-azure-website-diagnostics-settings" />Configure Azure Website Diagnostics Settings
 
 ```powershell
 Set-AzureWebsite [-AzureDriveTraveEnabled [<Boolean>]] [-AzureDriveTraceLevel <Int32>]
@@ -49,7 +49,7 @@ Set-AzureWebsite [-AzureDriveTraveEnabled [<Boolean>]] [-AzureDriveTraceLevel <I
 
 The connection string of the Azure Storage account used by diagnostics can be configured via the existing ``-ConnectionStrings`` parameter.
 
-## <a href="view-azure-website-log"/>View Azure Website Log
+## <a name="view-azure-website-log"/>View Azure Website Log
 
 ```powershell
 Get-AzureWebsiteLog [[-Max] <Int64>] [[-Level] <Int32[]>] [[-StartTime] <DateTime>] [[-EndTime] <DateTime>]
@@ -100,7 +100,7 @@ Save-AzureWebsiteLog [[-Output] <String>] [[-Source] <String>] [[-Name] <String>
 * __Output__
 * __Verbose__
 
-## <a href="clear-azure-website-log" />P2: Clear Azure Website Log
+## <a name="clear-azure-website-log" />P2: Clear Azure Website Log
 
 ```powershell
 Clear-AzureWebsiteLog [[-FilterHashtable] <Hashtable[]>] [[-Name] <String>] [-Force [<SwitchParameter>]]
@@ -114,7 +114,7 @@ Clear-AzureWebsiteLog [[-FilterHashtable] <Hashtable[]>] [[-Name] <String>] [-Fo
 * __Output__
 * __Verbose__
 
-## <a href="references" />References
+## <a name="references" />References
 
 * [Get-WinEvent](http://technet.microsoft.com/library/hh849682.aspx)
 * [Get-EventLog](http://technet.microsoft.com/library/hh849834.aspx)
