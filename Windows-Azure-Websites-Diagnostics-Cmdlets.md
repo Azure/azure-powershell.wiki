@@ -36,7 +36,7 @@ Here we are adding a few new cmdlets to Windows Azure PowerShell to support thes
 ## <a name="configure-azure-website-diagnostics-settings" />Configure Azure Website Diagnostics Settings
 
 ```powershell
-Set-AzureWebsite [-AzureDriveTraveEnabled [<Boolean>]] [-AzureDriveTraceLevel <Int32>]
+Set-AzureWebsite [-AzureDriveTraceEnabled [<Boolean>]] [-AzureDriveTraceLevel <Int32>]
  [-AzureTableTraceEnabled [<Boolean>]] [-AzureTableTraceLevel <Int32>]
 ```
 * __New Parameters__
