@@ -1,7 +1,3 @@
-_**In Progress**_
-
-***
-
 ## Table of Content
 
 * [Get all the available Azure Store Add-Ons for purchasing](#get-all-the-available-azure-store-add-ons-for-purchasing)
