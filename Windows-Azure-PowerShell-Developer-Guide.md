@@ -13,11 +13,23 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 - Install [Python 2.7 x86](http://www.python.org/ftp/python/2.7.3/python-2.7.3.msi)
 - Install [Djano](https://www.djangoproject.com/download/)
 - Make sure that git.exe is in you `PATH` environment variable.
+- Set environment variable `EnableNuGetPackageRestore` to value `true`
 
 ### Running unit tests
 - Open VS 2012 cmdline in administrator mode.
 - The first time you run the tests use cmdline msbuild with /t:Full
 
+### Running scenario tests
+- In a Windows Azure storage, create a new container called `testcredentials-production`
+- upload these three files there:
+    - `default.publishsettings`: that's publish settings file used in the tests
+    - `environment.yml`: these are environment variables you want to inject
+    - `variables.yml`: these are PowerShell variables you want to inject
+- On your machine set these environment variables:
+    - AZURE_TEST_ENVIRONMENT=production
+    - AZURE_STORAGE_ACCOUNT=`<storage account name>`
+    - AZURE_STORAGE_ACCESS_KEY=`<storage account key>`
+- Run scenario tests by executing this cmd: `msbuild build.proj /t:Scenariotest`
 
 ### Enable running Windows PowerShell when debugging
 - Choose any project and set it as startup project.
