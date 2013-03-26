@@ -8,8 +8,16 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 
 <a target='_blank' title='ImageShack - Image And Video Hosting' href='http://imageshack.us/photo/my-images/197/configt.jpg/'><img src='http://img197.imageshack.us/img197/4485/configt.jpg' border='0'/>
 
+### Prerequisites
+- Install [Windows Azure SDK 1.8](http://www.windowsazure.com/en-us/develop/net/)
+- Install [Python 2.7 x86](http://www.python.org/ftp/python/2.7.3/python-2.7.3.msi)
+- Install [Djano](https://www.djangoproject.com/download/)
+- Make sure that git.exe is in you `PATH` environment variable.
+
 ### Running unit tests
-- Run build.proj with target /t:Full
+- Open VS 2012 cmdline in administrator mode.
+- The first time you run the tests use cmdline msbuild with /t:Full
+
 
 ### Enable running Windows PowerShell when debugging
 - Choose any project and set it as startup project.
