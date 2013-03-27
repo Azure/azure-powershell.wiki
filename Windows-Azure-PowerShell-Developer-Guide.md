@@ -12,7 +12,8 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 - Install [Windows Azure SDK 1.8](http://www.windowsazure.com/en-us/develop/net/)
 - Install [Python 2.7 x86](http://www.python.org/ftp/python/2.7.3/python-2.7.3.msi)
 - Install [Djano](https://www.djangoproject.com/download/)
-- Make sure that git.exe is in you `PATH` environment variable.
+- Install [Wix 3.5](http://wix.codeplex.com/downloads/get/204417)
+- Make sure that git.exe and wix bin folder are in you `PATH` environment variable.
 - Set environment variable `EnableNuGetPackageRestore` to value `true`
 
 ### Running unit tests
