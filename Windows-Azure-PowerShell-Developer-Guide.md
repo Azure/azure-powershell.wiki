@@ -17,8 +17,7 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 - Set environment variable `EnableNuGetPackageRestore` to value `true`
 
 ### Running unit tests
-- Open VS 2012 cmdline in administrator mode.
-- The first time you run the tests use cmdline msbuild with /t:Full
+- Open VS 2012 cmdline in administrator mode and click run all tests.
 
 ### Running scenario tests
 - In a Windows Azure storage, create a new container called `testcredentials-production`
