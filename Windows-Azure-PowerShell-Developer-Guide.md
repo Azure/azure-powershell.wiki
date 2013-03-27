@@ -23,7 +23,7 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 - In a Windows Azure storage, create a new container called `testcredentials-production`
 - upload these three files there:
     - `default.publishsettings`: that's publish settings file used in the tests
-    - `environment.yml`: these are environment variables you want to inject
+    - `environment.yml`: these are environment variables you want to inject (check [yml file format](http://en.wikipedia.org/wiki/YAML))
     - `variables.yml`: these are PowerShell variables you want to inject
 - On your machine set these environment variables:
     - AZURE_TEST_ENVIRONMENT=production
