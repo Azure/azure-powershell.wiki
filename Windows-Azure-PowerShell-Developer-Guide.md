@@ -44,14 +44,14 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 ```
 -NoExit -Command "Import-Module <Modules to import>"
 ```
-- For example this command loads two basic modules:
+- For example this command loads module manifest:
 ```
--NoExit -Command "Import-Module .\Microsoft.WindowsAzure.Management.CloudService.dll, .\Microsoft.WindowsAzure.Management.dll"
+-NoExit -Command "Import-Module .\Azure.psd1"
 ```
 
 It's recommended to enable verbose as it's enabled by default when using Windows Azure PowerShell shortcut
 ```
--NoExit -Command "$VerbosePreference=\"Continue\";Import-Module .\Microsoft.WindowsAzure.Management.CloudService.dll, .\Microsoft.WindowsAzure.Management.dll"
+-NoExit -Command "$VerbosePreference="Continue";Import-Module .\Azure.psd1"
 ```
 
 ## Walkthrough: Developing a new cmdlet LOTR style
