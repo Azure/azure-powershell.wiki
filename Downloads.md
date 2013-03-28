@@ -1,3 +1,28 @@
+[Windows Azure PowerShell 0.6.12.1](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.12.1.msi)
+
+__2013.03.26__
+* Hotfix release to show a friendly error message for new Azure accounts when they try to access Azure services without going to the portal first
+
+[Windows Azure PowerShell 0.6.12](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.12.msi)
+
+__2013.03.22__
+* Windows Azure Storage entity level cmdlets
+ * New-AzureStorageContext
+ * New-AzureStorageContainer
+ * Get-AzureStorageContainer
+ * Remove-AzureStorageContainer
+ * Get-AzureStorageContainerAcl
+ * Set-AzureStorageContainerAcl
+ * Get-AzureStorageBlob
+ * Get-AzureStorageBlobContent
+ * Set-AzureStorageBlobContent
+ * Remove-AzureStorageBlob
+ * Start-CopyAzureStorageBlob
+ * Stop-CopyAzureStorageBlob
+ * Get-AzureStorageBlobCopyState
+* Windows Azure Web Sites diagnostics log streaming cmdlet
+ * Get-AzureWebsitLog -Tail
+
 [Windows Azure PowerShell 0.6.11](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.11.msi)
 
 __2013.03.06__
