@@ -264,27 +264,41 @@ Copy 1.txt from container1 to container2
 
 Start-CopyAzureStorageBlob -srcblob 1.txt -srccontainer container1 -destcontainer container2 –destblob 1.txt
 
-Copy file from public URI to Azure Storage
-
-Start-CopyAzureStorageBlob -srcuri http://i.s-microsoft.com/global/ImageStore/PublishingImages/logos/hp/logo-lg-1x.png -destcontainer testcontainer -destblob mslogo.png
-
-* IaaS Samples
 Copying all disks to another subscription
 
-(({$destContext = New-AzureStorageContext –StorageAccountName name -StorageAccountKey key }))
-(({Get-AzureDisk | foreach { }))
-    (({$src = $_.MediaLink }))
-    (({$fileName = $_.DiskName + '.vhd'}))
-    (({$destContainer = 'copiedvhds/’ }))
-    (({Start-CopyAzureStorageBlob -SrcUri $source -destContainer $destContainer -destblob $fileName –destContext $destContext}))
-    (({if($_.OS -ne $null) {}))
-        (({Add-AzureDisk -DiskName $fileName -OS $.OS -MediaLocation $dest}))
-    (({}}))
-    (({else {}))
-        (({Add-AzureDisk -DiskName $fileName -OS $.OS -MediaLocation $dest}))
-    (({}}))
-(({}}))
- 
+$destContext = New-AzureStorageContext –StorageAccountName name -StorageAccountKey key 
+
+Get-AzureDisk | foreach { 
+
+    $src = $_.MediaLink 
+
+    $fileName = $_.DiskName + '.vhd'
+
+    $destContainer = 'copiedvhds/’ 
+
+    Start-CopyAzureStorageBlob -SrcUri $source -destContainer $destContainer -destblob $fileName –destContext $destContext
+
+    if($_.OS -ne $null) {
+
+        Add-AzureDisk -DiskName $fileName -OS $.OS -MediaLocation $dest
+
+    }
+
+    else {
+
+        Add-AzureDisk -DiskName $fileName -OS $.OS -MediaLocation $dest
+
+    }
+
+}
+
+
+Copy file from public URI to Azure Storage
+
+Start-CopyAzureStorageBlob -srcuri <URI of a Public File> -destcontainer testcontainer -destblob MyFile
+
+* IaaS Samples
+
 Piping output from a disk to be copied 
 
 (Get-Azuredisk -DiskName 'myosdisk').MediaLink.ToString() | Start-CopyAzureStorageBlob -Context $sourcecontext -DestContainer $destcontainer –DestContext $destcontext -DestBlob $destblobname
