@@ -7,3 +7,4 @@ Welcome to the azure-sdk-tools wiki!
 * [Windows Azure Service Bus Cmdlets](https://github.com/WindowsAzure/azure-sdk-tools/wiki/Windows-Azure-Service-Bus-Cmdlets)
 * [Windows Azure Store Cmdlets](https://github.com/WindowsAzure/azure-sdk-tools/wiki/Windows-Azure-Store-Cmdlets)
 * [Windows Azure Websites Diagnostics Cmdlets](https://github.com/WindowsAzure/azure-sdk-tools/wiki/Windows-Azure-Websites-Diagnostics-Cmdlets)
+* [Windows Azure Storage Cmdlets](https://github.com/WindowsAzure/azure-sdk-tools/wiki/Windows-Azure-Storage-Cmdlets)
