@@ -1,15 +1,17 @@
 = Windows Azure Storage Cmdlets
  
 == Why Use Storage Cmdlets
-One of the frequent requests we receive is to allow IT administrator use script to automate some most common operations against storage resource such as containers and blobs. By using Windows Azure Storage Cmdlets, we enable IT administrator to create, list or delete containers and blobs, upload or download blobs, transfer blobs across containers, storage accounts or azure subscriptions.
+One of the frequent requests we receive is to allow IT administrator use script to automate some most common operations against storage resources such as containers and blobs. By using Windows Azure Storage Cmdlets, we enable IT administrator to create, list or delete containers and blobs, upload or download blobs, transfer blobs across containers, storage accounts or azure subscriptions.
 
-== Get Started
-To use windows azure storage cmdlets you need supply the credential to access the storage resources, you can do one of the following in your local working environment
+== Get Start
+To use windows azure storage cmdlets you need supply the credential to access the storage resources, you can setup one of the following
 
 (1) Import your Azure Subscription
+
 To configure a default Windows Azure subscription, and set a default storage account please follow the instructions at Get Started with Windows Azure Cmdlets
 
 (2) Configure the environment variable AZURE_STORAGE_CONNECTION_STRING
+
 Sample of Connection String - DefaultEndpointsProtocol=https;AccountName=<MyAccountName>;AccountKey=<MyAccountKey>
 
 (3) Use New-AzureStorageContext cmdlet to supply your credential in runtime
@@ -260,15 +262,16 @@ Start-CopyAzureStorageBlob -SrcUri <String> -DestContainer <String> [-DestBlob <
 –SrcUri: specify the source URL to copy file from non-Azure repository to Azure Storage
 
 * Sample Usage 
-Copy 1.txt from container1 to container2
+((*Copy 1.txt from container1 to container2*))
 
 Start-CopyAzureStorageBlob -srcblob 1.txt -srccontainer container1 -destcontainer container2 –destblob 1.txt
 
-Copying all disks to another subscription
+((*Copying all disks to another subscription*))
 
 $destContext = New-AzureStorageContext –StorageAccountName name -StorageAccountKey key 
 
-Get-AzureDisk | foreach { 
+Get-AzureDisk | foreach 
+{ 
 
     $src = $_.MediaLink 
 
@@ -289,17 +292,15 @@ Get-AzureDisk | foreach {
         Add-AzureDisk -DiskName $fileName -OS $.OS -MediaLocation $dest
 
     }
-
 }
 
-
-Copy file from public URI to Azure Storage
+((*Copy file from public URI to Azure Storage*))
 
 Start-CopyAzureStorageBlob -srcuri <URI of a Public File> -destcontainer testcontainer -destblob MyFile
 
 * IaaS Samples
 
-Piping output from a disk to be copied 
+((*Piping output from a disk to be copied *))
 
 (Get-Azuredisk -DiskName 'myosdisk').MediaLink.ToString() | Start-CopyAzureStorageBlob -Context $sourcecontext -DestContainer $destcontainer –DestContext $destcontext -DestBlob $destblobname
 
