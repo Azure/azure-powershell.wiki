@@ -33,13 +33,21 @@ Here we are adding a few new cmdlets to Windows Azure PowerShell to support thes
 
 **Notice** that accessing Azure Table Storage can have a billing impact. So all the cmdlets which access Azure Table Storage have some default values set up to make sure no large bill will be generated.
 
-## <a name="configure-azure-website-diagnostics-settings" />Configure Azure Website Diagnostics Settings
+## <a name="enable-azure-website-diagnostics" />Enable Azure Website Diagnostics
 
 ```powershell
-Set-AzureWebsite [-AzureDriveTraceEnabled [<Boolean>]] [-AzureDriveTraceLevel <Int32>]
- [-AzureTableTraceEnabled [<Boolean>]] [-AzureTableTraceLevel <Int32>]
+Enable-AzureWebsiteDiagnostic -Type [<AzureWebsiteDiagnosticType> {Site | Application}]
+
+Enable-AzureWebsiteDiagnostic -Type Site -WebServerLogging -DetailedErrorMessages -FailedRequestTracing
+
+Enable-AzureWebsiteDiagnostic -Type Application -Output [<AzureWebsiteDiagnosticOutput> {FileSystem | StorageTable}] [-LogLevel [<AzureWebsiteDiagnosticLogLevel>{Error | Warning | Information | Verbose}]]
+
+Enable-AzureWebsiteDiagnostic -Type Application -Output FileSystem [-LogLevel [<AzureWebsiteDiagnosticLogLevel>{Error | Warning | Information | Verbose}]]
+
+Enable-AzureWebsiteDiagnostic -Type Application -Output StorageTable  [-StorageContext <AzureStorageContext>] [-LogLevel [<AzureWebsiteDiagnosticLogLevel>{Error | Warning | Information | Verbose}]]
+
 ```
-* __New Parameters__
+* __Parameters__
   - ``-AzureDriveTraceEnabled``: Determines whether writing logs to Azure Drive is enabled
   - ``-AzureDriveTraceLevel``: Sets the trace level for Azure Drive diagnostics
   - ``-AzureTableTraceEnabled``: Determines whether writing logs to Table Storage is enabled
