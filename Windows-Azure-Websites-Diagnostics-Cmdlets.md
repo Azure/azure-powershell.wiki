@@ -53,15 +53,15 @@ Enable-AzureWebsiteDiagnostic -Type Application -Output StorageTable  [-StorageC
     * ``-Type``: Specifies what kind of diagnostics to enable ``Site`` or ``Application``
 * __Dynamic Parameters__: Depends on the value of the ``-Type`` parameter, following are the dynamic parameters one can use
     * ``-Type Site``
-        *``-WebServerLogging``: Enables web server logging
-        *``-DetailedErrorMessages``: Enables detailed error messages
-        *``-FailedRequestTracing``: Enables failed request tracing
+        * ``-WebServerLogging``: Enables web server logging
+        * ``-DetailedErrorMessages``: Enables detailed error messages
+        * ``-FailedRequestTracing``: Enables failed request tracing
     * ``-Type Application``
-        *``-Output``: Specifies where to store the log. Supported values are ``FileSystem`` and ``StorageTable``
-            *``-Output FileSysten``: No further dynamic parameter
-            *``-Output StorageTable``
-                *``-StorageContext``: Specifies which storage account to store the log
-        *``-LogLevel``: Specifies the log level. Supported values are ``Error``, ``Warning``, ``Information`` and ``Verbose``. By default is ``Error``.
+        * ``-Output``: Specifies where to store the log. Supported values are ``FileSystem`` and ``StorageTable``
+            * ``-Output FileSysten``: No further dynamic parameter
+            * ``-Output StorageTable``
+                * ``-StorageContext``: Specifies which storage account to store the log
+        * ``-LogLevel``: Specifies the log level. Supported values are ``Error``, ``Warning``, ``Information`` and ``Verbose``. By default is ``Error``.
 * __Output__
 * __Verbose__
 
