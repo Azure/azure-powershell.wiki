@@ -58,7 +58,7 @@ Enable-AzureWebsiteDiagnostic -Type Application -Output StorageTable
 * __Parameters__
     * ``-Type``: Specifies what kind of diagnostics to enable ``Site`` or ``Application``
 * __Dynamic Parameters__: Depends on the value of the ``-Type`` parameter, following are the dynamic parameters one can use
-    * ``-Type Site``
+    * ``-Type Site``: If no dynamic parameter is specified, the cmdlet will enable all three.
         * ``-WebServerLogging``: Enables web server logging
         * ``-DetailedErrorMessages``: Enables detailed error messages
         * ``-FailedRequestTracing``: Enables failed request tracing
@@ -72,10 +72,12 @@ Enable-AzureWebsiteDiagnostic -Type Application -Output StorageTable
 * __Verbose__
 
 **Notice** that multiple calls to this cmdlet with different parameters won't overwrite each other. So the following 2 scripts are the same
+
 ```powershell
 # 1
 Enable-AzureWebsiteDiagnostic -Type Site -WebServerLogging
 Enable-AzureWebsiteDiagnostic -Type Site -DetailedErrorMessages
+
 # 2
 Enable-AzureWebsiteDiagnostic -Type Site -WebServerLogging -DetailedErrorMessages
 ```
@@ -91,6 +93,30 @@ Disable-AzureWebsiteDiagnostic -Type Site [-WebServerLogging [<SwitchParameter>]
  [-DetailedErrorMessages [<SwitchParameter>]] [-FailedRequestTracing [<SwitchParameter>]]
 
 Disable-AzureWebsiteDiagnostic -Type Application [-Output [<AzureWebsiteDiagnosticOutput> {FileSystem | StorageTable}]]
+```
+
+* __Parameters__
+    * ``-Type``: Specifies what kind of diagnostics to disable ``Site`` or ``Application``
+* __Dynamic Parameters__: Depends on the value of the ``-Type`` parameter, following are the dynamic parameters one can use
+    * ``-Type Site``: If no dynamic parameter is specified, the cmdlet will disable all three.
+        * ``-WebServerLogging``: Disables web server logging
+        * ``-DetailedErrorMessages``: Disables detailed error messages
+        * ``-FailedRequestTracing``: Disables failed request tracing
+    * ``-Type Application``
+        * ``-Output``: Specifies where to store the log. Supported values are ``FileSystem`` and ``StorageTable``. If not specified, the cmdlet will disable both.
+
+* __Output__
+* __Verbose__
+
+**Notice** that multiple calls to this cmdlet with different parameters won't overwrite each other. So the following 2 scripts are the same
+
+```powershell
+# 1
+Disable-AzureWebsiteDiagnostic -Type Site -WebServerLogging
+Disable-AzureWebsiteDiagnostic -Type Site -DetailedErrorMessages
+
+# 2
+Disable-AzureWebsiteDiagnostic -Type Site -WebServerLogging -DetailedErrorMessages
 ```
 
 ## <a name="view-azure-website-log"/>View Azure Website Log
