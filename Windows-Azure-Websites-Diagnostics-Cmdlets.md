@@ -42,11 +42,15 @@ Enable-AzureWebsiteDiagnostic -Type [<AzureWebsiteDiagnosticType> {Site | Applic
 
 Enable-AzureWebsiteDiagnostic -Type Site -WebServerLogging -DetailedErrorMessages -FailedRequestTracing
 
-Enable-AzureWebsiteDiagnostic -Type Application -Output [<AzureWebsiteDiagnosticOutput> {FileSystem | StorageTable}] [-LogLevel [<AzureWebsiteDiagnosticLogLevel>{Error | Warning | Information | Verbose}]]
+Enable-AzureWebsiteDiagnostic -Type Application -Output [<AzureWebsiteDiagnosticOutput> {FileSystem | StorageTable}]
+ [-LogLevel [<AzureWebsiteDiagnosticLogLevel> {Error | Warning | Information | Verbose}]]
 
-Enable-AzureWebsiteDiagnostic -Type Application -Output FileSystem [-LogLevel [<AzureWebsiteDiagnosticLogLevel>{Error | Warning | Information | Verbose}]]
+Enable-AzureWebsiteDiagnostic -Type Application -Output FileSystem
+ [-LogLevel [<AzureWebsiteDiagnosticLogLevel> {Error | Warning | Information | Verbose}]]
 
-Enable-AzureWebsiteDiagnostic -Type Application -Output StorageTable  [-StorageContext <AzureStorageContext>] [-LogLevel [<AzureWebsiteDiagnosticLogLevel>{Error | Warning | Information | Verbose}]]
+Enable-AzureWebsiteDiagnostic -Type Application -Output StorageTable
+ [-LogLevel [<AzureWebsiteDiagnosticLogLevel>{Error | Warning | Information | Verbose}]]
+ [-StorageContext <AzureStorageContext>]
 
 ```
 * __Parameters__
