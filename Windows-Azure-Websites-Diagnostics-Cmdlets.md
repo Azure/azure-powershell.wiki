@@ -35,6 +35,8 @@ Here we are adding a few new cmdlets to Windows Azure PowerShell to support thes
 
 ## <a name="enable-azure-website-diagnostics" />Enable Azure Website Diagnostics
 
+This cmdlet is used to enable site and application diangostics for Azure Website.
+
 ```powershell
 Enable-AzureWebsiteDiagnostic -Type [<AzureWebsiteDiagnosticType> {Site | Application}]
 
@@ -48,10 +50,18 @@ Enable-AzureWebsiteDiagnostic -Type Application -Output StorageTable  [-StorageC
 
 ```
 * __Parameters__
-  - ``-AzureDriveTraceEnabled``: Determines whether writing logs to Azure Drive is enabled
-  - ``-AzureDriveTraceLevel``: Sets the trace level for Azure Drive diagnostics
-  - ``-AzureTableTraceEnabled``: Determines whether writing logs to Table Storage is enabled
-  - ``-AzureTableTraceLevel``: Sets the trace level of Azure Table diagnostics
+    - ``-Type``: Specifies what kind of diagnostics to enable ``Site`` or ``Application``
+* __Dynamic Parameters__: Depends on the value of the ``-Type`` parameter, following are the dynamic parameters one can use
+    - ``-Type Site``
+        -``-WebServerLogging``: Enables web server logging
+        -``-DetailedErrorMessages``: Enables detailed error messages
+        -``-FailedRequestTracing``: Enables failed request tracing
+    - ``-Type Application``
+        -``-Output``: Specifies where to store the log. Supported values are ``FileSystem`` and ``StorageTable``
+            -``-Output FileSysten``: No further dynamic parameter
+            -``-Output StorageTable``
+                -``-StorageContext``: Specifies which storage account to store the log
+        -``-LogLevel``: Specifies the log level. Supported values are ``Error``, ``Warning``, ``Information`` and ``Verbose``. By default is ``Error``.
 * __Output__
 * __Verbose__
 
