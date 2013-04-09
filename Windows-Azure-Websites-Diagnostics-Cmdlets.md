@@ -69,7 +69,14 @@ Enable-AzureWebsiteDiagnostic -Type Application -Output StorageTable
 * __Output__
 * __Verbose__
 
-The connection string of the Azure Storage account used by diagnostics can be configured via the existing ``-ConnectionStrings`` parameter.
+**Notice** that multiple calls to this cmdlet with different parameters won't overwrite each other. So the following 2 scripts are the same
+```powershell
+#1
+Enable-AzureWebsiteDiagnostic -Type Site -WebServerLogging
+Enable-AzureWebsiteDiagnostic -Type Site -DetailedErrorMessages
+#2
+Enable-AzureWebsiteDiagnostic -Type Site -WebServerLogging -DetailedErrorMessages
+```
 
 ## <a name="view-azure-website-log"/>View Azure Website Log
 
