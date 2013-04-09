@@ -4,7 +4,8 @@ _**To be implemented**_
 
 ## Table of Content
 * [Introduction to Azure Website Diagnostics](#introduction-to-azure-website-diagnostics)
-* [Configure Azure Website Diagnostics Settings](#configure-azure-website-diagnostics-settings)
+* [Enable Azure Website Diagnostics](#enable-azure-website-diagnostics)
+* [Disable Azure Website Diagnostics](#disable-azure-website-diagnostics)
 * [View Azure Website Log](#view-azure-website-log)
 * [Download Azure Website Log](#download-azure-website-log)
 * [Clear Azure Website Log](#clear-azure-website-log)
@@ -35,12 +36,13 @@ Here we are adding a few new cmdlets to Windows Azure PowerShell to support thes
 
 ## <a name="enable-azure-website-diagnostics" />Enable Azure Website Diagnostics
 
-This cmdlet is used to enable site and application diangostics for Azure Website.
+This cmdlet is used to enable site and application diagnostics for Azure Website.
 
 ```powershell
 Enable-AzureWebsiteDiagnostic -Type [<AzureWebsiteDiagnosticType> {Site | Application}]
 
-Enable-AzureWebsiteDiagnostic -Type Site -WebServerLogging -DetailedErrorMessages -FailedRequestTracing
+Enable-AzureWebsiteDiagnostic -Type Site [-WebServerLogging [<SwitchParameter>]]
+ [-DetailedErrorMessages [<SwitchParameter>]] [-FailedRequestTracing [<SwitchParameter>]]
 
 Enable-AzureWebsiteDiagnostic -Type Application -Output [<AzureWebsiteDiagnosticOutput> {FileSystem | StorageTable}]
  [-LogLevel [<AzureWebsiteDiagnosticLogLevel> {Error | Warning | Information | Verbose}]]
@@ -51,8 +53,8 @@ Enable-AzureWebsiteDiagnostic -Type Application -Output FileSystem
 Enable-AzureWebsiteDiagnostic -Type Application -Output StorageTable
  [-LogLevel [<AzureWebsiteDiagnosticLogLevel>{Error | Warning | Information | Verbose}]]
  [-StorageContext <AzureStorageContext>]
-
 ```
+
 * __Parameters__
     * ``-Type``: Specifies what kind of diagnostics to enable ``Site`` or ``Application``
 * __Dynamic Parameters__: Depends on the value of the ``-Type`` parameter, following are the dynamic parameters one can use
@@ -71,11 +73,24 @@ Enable-AzureWebsiteDiagnostic -Type Application -Output StorageTable
 
 **Notice** that multiple calls to this cmdlet with different parameters won't overwrite each other. So the following 2 scripts are the same
 ```powershell
-#1
+# 1
 Enable-AzureWebsiteDiagnostic -Type Site -WebServerLogging
 Enable-AzureWebsiteDiagnostic -Type Site -DetailedErrorMessages
-#2
+# 2
 Enable-AzureWebsiteDiagnostic -Type Site -WebServerLogging -DetailedErrorMessages
+```
+
+## <a name="disable-azure-website-diagnostics" />Disable Azure Website Diagnostics
+
+This cmdlet is used to disable site and application diagnostics for Azure Website.
+
+```powershell
+Disable-AzureWebsiteDiagnostic -Type [<AzureWebsiteDiagnosticType> {Site | Application}]
+
+Disable-AzureWebsiteDiagnostic -Type Site [-WebServerLogging [<SwitchParameter>]]
+ [-DetailedErrorMessages [<SwitchParameter>]] [-FailedRequestTracing [<SwitchParameter>]]
+
+Disable-AzureWebsiteDiagnostic -Type Application [-Output [<AzureWebsiteDiagnosticOutput> {FileSystem | StorageTable}]]
 ```
 
 ## <a name="view-azure-website-log"/>View Azure Website Log
