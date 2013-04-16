@@ -1,7 +1,7 @@
 [Windows Azure PowerShell 0.6.13](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.13.msi)
 
 __2013.04.15__
-* Completely fixed issues with first website creatio on a new account. Now you can use PowerShell with a new account directly without the need to go to the Azure portal.
+* Completely fixed issues with first website creation on a new account. Now you can use PowerShell with a new account directly without the need to go to the Azure portal.
 * BREAKING CHANGE: New-AzureVM and New-AzureQuickVM now require an –AdminUserName parameter when creating Windows based VMs.
 * Added support for virtual machine high memory SKUs (A6 and A7).
 * Remote PowerShell is now enabled by default on Windows based VMs using https. To disable: specify the –DisableWinRMHttps parameter on New-AzureQuickVM or Add-AzureProvisioningConfig. To enable using http: specify –EnableWinRMHttp parameter (Note: http is intended for VM to VM communication and a public endpoint is not created by default).
