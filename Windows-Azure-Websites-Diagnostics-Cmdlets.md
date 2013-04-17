@@ -52,7 +52,7 @@ Enable-AzureWebsiteDiagnostic -Type Application -Output FileSystem
 
 Enable-AzureWebsiteDiagnostic -Type Application -Output StorageTable
  [-LogLevel [<AzureWebsiteDiagnosticLogLevel>{Error | Warning | Information | Verbose}]]
- [-StorageContext <AzureStorageContext>]
+ [-StorageAccountName <String>]
 ```
 
 * __Parameters__
@@ -66,7 +66,7 @@ Enable-AzureWebsiteDiagnostic -Type Application -Output StorageTable
         * ``-Output``: Specifies where to store the log. Supported values are ``FileSystem`` and ``StorageTable``
             * ``-Output FileSysten``: No further dynamic parameter
             * ``-Output StorageTable``
-                * ``-StorageContext``: Specifies which storage account to store the log
+                * ``-StorageAccountName``: Specifies which storage account to store the log. If not specified, will use the current storage account of the subscription.
         * ``-LogLevel``: Specifies the log level. Supported values are ``Error``, ``Warning``, ``Information`` and ``Verbose``. By default is ``Error``.
 * __Output__
 * __Verbose__
