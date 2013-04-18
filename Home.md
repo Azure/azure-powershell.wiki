@@ -3,6 +3,9 @@ Welcome to the azure-sdk-tools wiki!
 # Contribute to Windows Azure PowerShell
 * [Windows Azure PowerShell Developer Guide](https://github.com/WindowsAzure/azure-sdk-tools/wiki/Windows-Azure-PowerShell-Developer-Guide)
 
+# Downloads
+[Installation files for all versions](https://github.com/WindowsAzure/azure-sdk-tools/wiki/Downloads)
+
 # Cmdlets
 * [Windows Azure Storage Cmdlets](https://github.com/WindowsAzure/azure-sdk-tools/wiki/Windows-Azure-Storage-Cmdlets)
 * [Windows Azure Service Bus Cmdlets](https://github.com/WindowsAzure/azure-sdk-tools/wiki/Windows-Azure-Service-Bus-Cmdlets)
