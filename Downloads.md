@@ -1,3 +1,8 @@
+[Windows Azure PowerShell 0.6.13.1](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.13.1.msi)
+
+__2013.04.23__
+* Hotfix to make Set-AzureStorageAccount behave correctly with the -GeoReplicationEnabled parameter
+
 [Windows Azure PowerShell 0.6.13](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.13.msi)
 
 __2013.04.15__
