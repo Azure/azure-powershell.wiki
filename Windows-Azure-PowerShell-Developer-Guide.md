@@ -50,7 +50,7 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 
 It's recommended to enable verbose as it's enabled by default when using Windows Azure PowerShell shortcut
 ```
--NoExit -Command "$VerbosePreference="Continue";Import-Module .\Azure.psd1"
+-NoExit -Command "$Import-Module .\Azure.psd1;VerbosePreference='Continue'"
 ```
 
 ## Walkthrough: Developing a new cmdlet LOTR style
