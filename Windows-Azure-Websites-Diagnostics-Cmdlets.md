@@ -34,53 +34,26 @@ Here we are adding a few new cmdlets to Windows Azure PowerShell to support thes
 
 **Notice** that accessing Azure Table Storage can have a billing impact. So all the cmdlets which access Azure Table Storage have some default values set up to make sure no large bill will be generated.
 
-## <a name="enable-azure-website-diagnostics" />Enable Azure Website Diagnostics
+## <a name="enable-azure-website-diagnostics" />Enable Azure Website Application Diagnostics
 
-This cmdlet is used to enable site and application diagnostics for Azure Website.
+This cmdlet is used to enable application diagnostics for Azure Website.
 
 ```powershell
-Enable-AzureWebsiteDiagnostic -Type [<AzureWebsiteDiagnosticType> {Site | Application}]
+Enable-AzureWebsiteApplicationDiagnostic [-File] <SwitchParameter>
+  [-LogLevel <AzureWebsiteDiagnosticLogLevel> {Error | Warning | Information | Verbose}]
 
-Enable-AzureWebsiteDiagnostic -Type Site [-WebServerLogging [<SwitchParameter>]]
- [-DetailedErrorMessages [<SwitchParameter>]] [-FailedRequestTracing [<SwitchParameter>]]
-
-Enable-AzureWebsiteDiagnostic -Type Application -Output [<AzureWebsiteDiagnosticOutput> {FileSystem | StorageTable}]
- [-LogLevel [<AzureWebsiteDiagnosticLogLevel> {Error | Warning | Information | Verbose}]]
-
-Enable-AzureWebsiteDiagnostic -Type Application -Output FileSystem
- [-LogLevel] <AzureWebsiteDiagnosticLogLevel> {Error | Warning | Information | Verbose}
-
-Enable-AzureWebsiteDiagnostic -Type Application -Output StorageTable
- [-LogLevel] <AzureWebsiteDiagnosticLogLevel>{Error | Warning | Information | Verbose}
- [-StorageAccountName] <String>
+Enable-AzureWebsiteApplicationDiagnostic [-Storage] <SwitchParameter>
+  [-LogLevel <AzureWebsiteDiagnosticLogLevel> {Error | Warning | Information | Verbose}]
+  [-StorageAccountName] <String>
 ```
 
 * __Parameters__
-    * ``-Type``: Specifies what kind of diagnostics to enable ``Site`` or ``Application``
-* __Dynamic Parameters__: Depends on the value of the ``-Type`` parameter, following are the dynamic parameters one can use
-    * ``-Type Site``: If no dynamic parameter is specified, the cmdlet will enable all three.
-        * ``-WebServerLogging``: Enables web server logging
-        * ``-DetailedErrorMessages``: Enables detailed error messages
-        * ``-FailedRequestTracing``: Enables failed request tracing
-    * ``-Type Application``
-        * ``-Output``: Specifies where to store the log. Supported values are ``FileSystem`` and ``StorageTable``
-            * ``-Output FileSysten``: No further dynamic parameter
-            * ``-Output StorageTable``
-                * ``-StorageAccountName``: Specifies which storage account to store the log. If not specified, will use the current storage account of the subscription.
-        * ``-LogLevel``: Specifies the log level. Supported values are ``Error``, ``Warning``, ``Information`` and ``Verbose``.
+    * ``-File``: Specifies the output of the log is file system.
+    * ``-Storage``: Specifies the output of the log is storage table.
+    * ``-LogLevel``: Specifies the log level. Supported values are ``Error``, ``Warning``, ``Information`` and ``Verbose``.
+    * ``-StorageAccountName``: Specifies which storage account to store the log. If not specified, will use the current storage account of the subscription.
 * __Output__
 * __Verbose__
-
-**Notice** that multiple calls to this cmdlet with different parameters won't overwrite each other. So the following 2 scripts are the same
-
-```powershell
-# 1
-Enable-AzureWebsiteDiagnostic -Type Site -WebServerLogging
-Enable-AzureWebsiteDiagnostic -Type Site -DetailedErrorMessages
-
-# 2
-Enable-AzureWebsiteDiagnostic -Type Site -WebServerLogging -DetailedErrorMessages
-```
 
 ## <a name="disable-azure-website-diagnostics" />Disable Azure Website Diagnostics
 
