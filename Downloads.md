@@ -1,3 +1,17 @@
+[Windows Azure PowerShell 0.6.14](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.14.msi)
+
+__2013.05.09__
+* Windows Azure Storage Table cmdlets
+  * Get-AzureStorageTable
+  * New-AzureStorageTable
+  * Remove-AzureStorageTable
+* Windows Azure Storage Queue cmdlets
+  * Get-AzureStorageQueue
+  * New-AzureStorageQueue
+  * Remove-AzureStorageQueue
+* Fix an issue in Publish-AzureServiceProject when swapping between staging and production slot
+
+
 [Windows Azure PowerShell 0.6.13.1](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.13.1.msi)
 
 __2013.04.23__
