@@ -61,7 +61,7 @@ Enable-AzureWebsiteApplicationDiagnostic [-Storage] <SwitchParameter>
 This cmdlet is used to disable site and application diagnostics for Azure Website.
 
 ```powershell
-Disable-AzureWebsiteApplicationDiagnostic [-File] <SwitchParameter> [-Application] <SwitchParameter>
+Disable-AzureWebsiteApplicationDiagnostic [-File] <SwitchParameter> [-Storage] <SwitchParameter>
 ```
 
 * __Parameters__
