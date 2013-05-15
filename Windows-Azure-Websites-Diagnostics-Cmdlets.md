@@ -124,7 +124,7 @@ Save-AzureWebsiteLog [[-Output] <String>] [[-Source] <String>] [[-Name] <String>
 ## <a name="clear-azure-website-log" />P2: Clear Azure Website Log
 
 ```powershell
-Clear-AzureWebsiteLog [[-FilterHashtable] <Hashtable[]>] [[-Name] <String>] [-Force [<SwitchParameter>]]
+Clear-AzureWebsiteLog [[-EndTime] <DateTime>] [[-Name] <String>] [-Force [<SwitchParameter>]]
 ```
 
 * __Parameters__
