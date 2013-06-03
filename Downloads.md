@@ -2,41 +2,41 @@
 
 __2013.06.03__
 * Introduced the environment concept to support differnt Windows Azure environments
-  * Get-AzureEnvironment cmdlet to return all the out-of-box Windows Azure environments
-  * -Environment parameter in the following cmdlets to specify which environment to target
-    * Get-AzurePublishSettingsFile
-    * Show-AzurePortal
+    * Get-AzureEnvironment cmdlet to return all the out-of-box Windows Azure environments
+    * -Environment parameter in the following cmdlets to specify which environment to target
+        * Get-AzurePublishSettingsFile
+        * Show-AzurePortal
 * Windows Azure Web Site application diagnostics cmdlets
-  * Enable-AzureWebsiteApplicationDiagnostic
-  * Disable-AzureWebsiteApplicationDiagnostic
+    * Enable-AzureWebsiteApplicationDiagnostic
+    * Disable-AzureWebsiteApplicationDiagnostic
 * Stop-AzureVM
-  * Changed the behavior to deprovision the VM after stopping it
-  * -StayProvisioned parameter to keep the VM provisioned after stopping it
+    * Changed the behavior to deprovision the VM after stopping it
+    * -StayProvisioned parameter to keep the VM provisioned after stopping it
 * Windows Azure Cloud Services remote desktop extension cmdlets
-  * New-AzureServiceRemoteDesktopExtensionConfig
-  * Get-AzureServiceRemoteDesktopExtension
-  * Set-AzureServiceRemoteDesktopExtension
-  * Remove-AzureServiceRemoteDesktopExtension
+    * New-AzureServiceRemoteDesktopExtensionConfig
+    * Get-AzureServiceRemoteDesktopExtension
+    * Set-AzureServiceRemoteDesktopExtension
+    * Remove-AzureServiceRemoteDesktopExtension
 * Windows Azure Cloud Services diagnostics extension cmdlets
-  * New-AzureServiceDiagnosticsExtensionConfig
-  * Get-AzureServiceDiagnosticsExtension
-  * Set-AzureServiceDiagnosticsExtension
-  * Remove-AzureServiceDiagnosticsExtension
+    * New-AzureServiceDiagnosticsExtensionConfig
+    * Get-AzureServiceDiagnosticsExtension
+    * Set-AzureServiceDiagnosticsExtension
+    * Remove-AzureServiceDiagnosticsExtension
 * Windows Azure Virtual Machine endpoint enhancements
-  * Cmdlets to create ACL configration objects
-    * New-AzureVMAclConfig
-    * Get-AzureVMAclConfig
-    * Set-AzureVMAclConfig
-    * Remove-AzureVMAclConfig
-  * -ACL parameter to support ACL in
-    * Add-AzureEndpoint
-    * Set-AzureEndpoint
-  * -DirectServerReturn prameter in
-    * Add-AzureEndpoint
-    * Set-AzureEndpoint
-  * Set-AzureLoadBalancedEndpoint cmdlet to modify load balanced endpoints
+    * Cmdlets to create ACL configration objects
+        * New-AzureVMAclConfig
+        * Get-AzureVMAclConfig
+        * Set-AzureVMAclConfig
+        * Remove-AzureVMAclConfig
+    * -ACL parameter to support ACL in
+        * Add-AzureEndpoint
+        * Set-AzureEndpoint
+    * -DirectServerReturn prameter in
+        * Add-AzureEndpoint
+        * Set-AzureEndpoint
+    * Set-AzureLoadBalancedEndpoint cmdlet to modify load balanced endpoints
 * Bug fixes
-  * Fixed New-AzureSqlDatabaseServerContext model mismatch warning
+    * Fixed New-AzureSqlDatabaseServerContext model mismatch warning
 
 [Windows Azure PowerShell 0.6.14](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.14.msi)
 
