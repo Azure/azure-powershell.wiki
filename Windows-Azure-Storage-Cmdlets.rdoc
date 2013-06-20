@@ -349,3 +349,9 @@ $copiedBlobs = Get-AzureStorageBlob -Container container1 | Start-CopyAzureStora
 $copiedBlobs | Get-AzureStorageBlobCopyState –WaitForComplete
 
 
+== Troubleshooting
+
+Note - if you hit timeout exception while uploading or downloading file from Azure Storage by using storage cmdlets, please try set -ConcurrentTaskCount 1 in your command line and this may fix the issue.
+
+This is because we are using multithread to utilize the network bandwidth, but sometimes the network would be restricted in customer’s local environment,
+So you may see the timeout. If this works, the next step you can try is increasing this value from 1 to higher number (2,4,6,8) to stress your bandwidth and get the best result.
