@@ -2,12 +2,13 @@
 
 __2013.06.25__
 
-* Add-AzureEnvironment to add customized environment like Windows Azure Pack
-* Set-AzureEnvironment to set customized environment like Windows Azure Pack
-* Remove-AzureEnvironment to remove customized environment like Windows Azure Pack
-* Web Site cmdlets now support Windows Azure Pack
-* Service Bus cmdlets now support Windows Azure Pack
-* Added "WAPack" prefix to all the cmdlets which support Windows Azure Pack. Use "help WAPack" to see all the supported cmdlets
+* Windows Azure Pack
+    * Add-AzureEnvironment to add customized environment
+    * Set-AzureEnvironment to set customized environment
+    * Remove-AzureEnvironment to remove customized environment
+    * Web Site cmdlets support
+    * Service Bus cmdlets support
+    * Added "WAPack" prefix to all the cmdlets which support Windows Azure Pack. Use "help WAPack" to see all the supported cmdlets
 * Added -NoWinRMEndpoint parameter to New-AzureQuickVM and Add-AzureProvisioningConfig
 * Added -AllowAllAzureSerivces parameter to New-AzureSqlDatabaseServerFirewallRule
 * Many bug fixes around VM, Cloud Services and Web Site diagnositcs
