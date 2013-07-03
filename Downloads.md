@@ -1,5 +1,4 @@
-[Windows Azure PowerShell 0.6.16.1](http://az412849.vo.msecnd.net/downloads02/windowsazure-powershell.0.6.16.1.msi)
-
+[Windows Azure PowerShell 0.6.16.1](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.16.1.msi)
 __2013.06.25__
 
 * Windows Azure Pack
