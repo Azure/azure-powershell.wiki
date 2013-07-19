@@ -1,3 +1,14 @@
+[Windows Azure PowerShell 0.6.17](http://az412849.vo.msecnd.net/downloads02/windowsazure-powershell.0.6.17.msi)
+__2013.07.18__
+
+* Upgraded Windows Azure SDK dependency from 1.8 to 2.0.
+* SQL Azure database CRUD cmdlets don't require SQL auth anymore if the user owns the belonging subscription.
+* Get-AzureSqlDatabaseServerQuota cmdlet to get the quota information for a specified Windows Azure SQL Database Server.
+* SQL Azure service objective support
+  * Get-AzureSqlDatabaseServiceObjective cmdlet to a service objective for the specified Windows Azure SQL Database Server.
+  * Added -ServiceObjective parameter to Set-AzureSqlDatabase to set the service objective of the specified Windows Azure SQL database.
+* Fixed a Get-AzureWebsite local caching issue. Now Get-AzureWebsite will always return the up-to-date web site information.
+
 [Windows Azure PowerShell 0.6.16.1](http://az412849.vo.msecnd.net/downloads01/windowsazure-powershell.0.6.16.1.msi)
 __2013.06.25__
 
