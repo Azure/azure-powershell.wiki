@@ -1,4 +1,4 @@
-[Windows Azure PowerShell 0.6.17](http://az412849.vo.msecnd.net/downloads02/windowsazure-powershell.0.6.18.msi)
+[Windows Azure PowerShell 0.6.18](http://az412849.vo.msecnd.net/downloads02/windowsazure-powershell.0.6.18.msi)
 __2013.07.31__
 
 * Service Bus authorization rule cmdlets
