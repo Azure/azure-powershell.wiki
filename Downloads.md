@@ -1,3 +1,20 @@
+[Windows Azure PowerShell 0.6.19](http://az412849.vo.msecnd.net/downloads02/windowsazure-powershell.0.6.19.msi)
+__2013.08.22__
+
+* Media Services cmdlets
+  * Get-AzureMediaServicesAccount
+  * New-AzureMediaServicesAccount
+  * Remove-AzureMediaServicesAccount
+  * New-AzureMediaServicesKey
+* SQL Database Import/Export cmdlets
+  * Start-AzureSqlDatabaseImport
+  * Start-AzureSqlDatabaseExport
+  * Get-AzureSqlDatabaseImportExportStatus
+* Platform VM Image cmdlets (need to import the PIR module manually)
+  * Get-AzurePlatformVMImage
+  * Set-AzurePlatformVMImage
+  * Remove-AzurePlatformVMImage
+
 [Windows Azure PowerShell 0.6.18](http://az412849.vo.msecnd.net/downloads02/windowsazure-powershell.0.6.18.msi)
 __2013.07.31__
 
