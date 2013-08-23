@@ -1,4 +1,4 @@
-__This page will soon be replaced by the GitHub releases page at https://github.com/WindowsAzure/azure-sdk-tools/releases.__
+_This page will soon be replaced by the GitHub releases page at https://github.com/WindowsAzure/azure-sdk-tools/releases._
 
 [Windows Azure PowerShell 0.6.19](http://az412849.vo.msecnd.net/downloads02/windowsazure-powershell.0.6.19.msi)
 __2013.08.22__
