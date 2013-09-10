@@ -14,3 +14,4 @@ Welcome to the azure-sdk-tools wiki!
 
 # Related Cmdlets
 * [Windows Azure Active Directory Module for Windows PowerShell](http://technet.microsoft.com/en-us/library/jj151815.aspx)
+* [Windows Azure Backup](http://technet.microsoft.com/en-us/library/hh770400.aspx)
