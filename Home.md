@@ -13,5 +13,5 @@ Welcome to the azure-sdk-tools wiki!
 * [Windows Azure Websites Diagnostics Cmdlets](https://github.com/WindowsAzure/azure-sdk-tools/wiki/Windows-Azure-Websites-Diagnostics-Cmdlets)
 
 # Related Cmdlets
-* [Windows Azure Active Directory Module for Windows PowerShell](http://technet.microsoft.com/en-us/library/jj151815.aspx)
+* [Windows Azure Active Directory](http://technet.microsoft.com/en-us/library/jj151815.aspx)
 * [Windows Azure Backup](http://technet.microsoft.com/en-us/library/hh770400.aspx)
