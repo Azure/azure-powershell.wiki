@@ -16,3 +16,4 @@ Welcome to the azure-sdk-tools wiki!
 * [Windows Azure Active Directory](http://technet.microsoft.com/en-us/library/jj151815.aspx)
 * [Windows Azure Backup](http://technet.microsoft.com/en-us/library/hh770400.aspx)
 * [Windows Azure BizTalk](http://msdn.microsoft.com/en-us/library/windowsazure/dn232360.aspx)
+* [Windows Azure HDInsight] (http://www.microsoft.com/en-us/download/details.aspx?id=40724)
