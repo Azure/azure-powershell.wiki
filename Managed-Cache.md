@@ -40,7 +40,7 @@ New-AzureManagedCache -Name test -Location "West US" -Sku Standard -Memory 1GB
 
 ## Update an existing managed cache
 
-You can use ``Set-AzureManagedCache`` cmdlet to update an existing managed cache. You can change the sku and memory. If you decide to change the sku, all the data in the managed cache will go away. This cmdlet will prompt for confirmation. If you are doing this in automation scenario, use the ``Force`` parameter to bypass the prompt.
+You can use ``Set-AzureManagedCache`` cmdlet to update an existing managed cache. You can change the sku and memory.
 
 The following example shows how to change the memory size of an existing managed cache of to 2GB.
 
