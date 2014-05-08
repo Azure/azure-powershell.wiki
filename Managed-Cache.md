@@ -1,5 +1,5 @@
 ```powershell
-PS C:\Users\guayan> help azuremanagedcache
+PS C:\> help azuremanagedcache
 
 Name                              Category  Module  Synopsis
 ----                              --------  ------  --------
