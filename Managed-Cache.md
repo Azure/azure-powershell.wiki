@@ -1,5 +1,7 @@
 # How to use Azure PowerShell for Managed Cache
 
+First, learn how to install and download Azure PowerShell at http://azure.microsoft.com/en-us/documentation/articles/install-configure-powershell/.
+
 ## Discover the cmdlets
 
 ```powershell
