@@ -9,15 +9,15 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 <a target='_blank' title='ImageShack - Image And Video Hosting' href='http://imageshack.us/photo/my-images/197/configt.jpg/'><img src='http://img197.imageshack.us/img197/4485/configt.jpg' border='0'/>
 
 ### Prerequisites
-- Install [Windows Azure SDK 1.8](http://www.windowsazure.com/en-us/develop/net/)
+- Install [Windows Azure SDK 2.3](http://www.windowsazure.com/en-us/develop/net/)
 - Install [Python 2.7 x86](http://www.python.org/ftp/python/2.7.3/python-2.7.3.msi)
 - Install [Djano](https://www.djangoproject.com/download/)
-- Install [Wix 3.5](http://wix.codeplex.com/downloads/get/204417)
+- Install [Wix 3.8](http://wix.codeplex.com/downloads/get/204417)
 - Make sure that git.exe and wix bin folder are in you `PATH` environment variable.
 - Set environment variable `EnableNuGetPackageRestore` to value `true`
 
 ### Running unit tests
-- Open VS 2012 in **administrator mode** and run all tests except those under `Management.ScenarioTest`
+- Open VS 2012 in **administrator mode** and run all tests except those under `Commands.ScenarioTest`
 
 ### Running scenario tests
 - In a Windows Azure storage, create a new container called `testcredentials-production`
@@ -53,96 +53,16 @@ It's recommended to enable verbose as it's enabled by default when using Windows
 -NoExit -Command "Import-Module .\Azure.psd1;$verbosePreference='Continue'"
 ```
 
-## Walkthrough: Developing a new cmdlet LOTR style
-### The story
-Based on the [Lord of the Rings novel](http://en.wikipedia.org/wiki/The_Lord_of_the_Rings), [Sauron](http://en.wikipedia.org/wiki/Sauron) the creator of [rings of power](http://en.wikipedia.org/wiki/Rings_of_Power) decided to move to the cloud. So he asked one of his slaves to add these cmdletts to Windows Azure PowerShell:
-
-**Get-AzureRingOfPower**
-
-**Add-AzureRingOfPower**
-
-**Remove-AzureRingOfPower**
-
-### The REST backbone (ServiceManagement.csproj)
-
-This project holds main parts of doing REST calls with Windows Azure.
-
-**Add Operation Contracts (Contract)**
-- Under Contract folder in `ServiceManagement.csproj` add new file called `RingsOfPower.cs`
-- In this file define and implement the REST APIs Sauron asked for.
-
-**Add Data Contract (ResourceModel)**
-- Under `ResourceModel` folder create new file called `RingsOfPower.cs`
-- Add all data contracts (actual classes) that the service will return.
-
-### Windows Azure PowerShell cmdlets backbone (Management.csproj)
-
-Common pieces of code to deal with PowerShell, it contains all base cmdlets that Sauron slave need to extend to add their own cmdlets.
-
-**Extending CmdletBase.cs**
-- If you have any cmdlet that will __not__ do REST work then most probably it should extend `CmdletBase`
-
-**Extending CloudBaseCmdlet.cs**
-- This is the base cmdlet for all cloud based cmdlets. Mainly you'll extend it with type of your channel.
-
-### Rings of Power Project (Management.RingsOfPower.csproj)
-
-The rings of power management project which will contain the actual cmdlets that users are going to use.
-
-**Microsoft.WindowsAzure.Management.RingsOfPower.dll-Help.xml**
-It's essential to have XML help file, check [Microsoft.WindowsAzure.Management.CloudService.dll-Help.xml](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.CloudService/Microsoft.WindowsAzure.Management.CloudService.dll-Help.xml)
-
-**MSSharedLibKey.snk**
-Adding this public key to your project is essential for the signing process on the CI server. The key is found [here](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.CloudService/MSSharedLibKey.snk)
-
-**AssemblyInfo.cs**
-Align this file with an existing [`AssemblyInfo.cs]`(https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.CloudService/Properties/AssemblyInfo.cs)
-
-**Project Cofiguration**
-Make sure to add `ReleaseSigned` configuration to your project and make it the default configuration. Check sample of `ReleaseSigned` configuration [here](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.CloudService/Management.CloudService.csproj#L70)
-
-**Microsoft.WindowsAzure.Management.RingsOfPower.format.ps1xml (Optional)**
-The format file is optionally added when the cmdlet output will be customized. Check [this sample](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.CloudService/Microsoft.WindowsAzure.Management.CloudService.format.ps1xml) for more info.
-
-**Implementing RingOfPowerCmdletBase (Optional)**
-If there are any common code, authentication process, etc.. all that should be in this base class.
-
-**Cmdlet development guidelines**
-Any cmdlet added should make sure from the following guidelines:
-- The cmdlet verb portion in the name uses [Approved Verbs for Windows PowerShell Commands](http://msdn.microsoft.com/en-us/library/windows/desktop/ms714428%28v=vs.85%29.aspx)
-- The cmdlet name starts with `Azure` as prefix.
-- The cmdlet specifies an `OutputType` property.
-- One object is emitted to the output pipeline.
-- Any information message should be written to verbose stream.
-- The debug stream should at least have REST call (request/response) information.
-- Any warnings should be written to the warning stream.
-- If the cmdlet will emit an enumerable collection make sure to use `WriteObject` with `true` for `enumerable` parameter.
-- If the cmdlet does any operation that will result is a loss of data and non-recoverable then this operation should be surrounded with [`ShouldProcess`](http://msdn.microsoft.com/en-us/library/windows/desktop/ms568267%28v=vs.85%29.aspx) method and the cmdlet class should have the attribute [`SupportsShouldProcess`](http://msdn.microsoft.com/en-us/library/system.management.automation.cmdletcommonmetadataattribute.supportsshouldprocess%28v=vs.85%29.aspx)
-- Any cmdlet that uses `ShouldProcess` should provide `Force` parameter to enable automation.
-- Most of Remove/Set/Start/Stop/... cmdlets does not return any value and throwing an error indicates failure. If that's the case add `PassThru` parameter which forces the cmdlet to return something if passed.
-
-### Rings of Power Test Project (Management.RingsOfPower.Test.csproj)
-The test project for the new added cmdlets
-
-**MSSharedLibKey.snk**
-Adding this is will eliminate a warning in the build process.
-
-**Project Cofiguration**
-Make sure to have `ReleaseSigned` config, check [this sample](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.CloudService.Test/Management.CloudService.Test.csproj#L49)
-
-**Implementing SimpleRingsOfPowerManagement.cs (Mock Channel)**
-This mock channel will act as replacement for the real channel used in the cmdlets. Check [SimpleServiceManagement](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.CloudService.Test/Utilities/SimpleServiceManagement.cs) as an example.
-
-### Inject the cmdlets into Windows Azure PowerShell installation
-
-**Adding to Windows Azure PowerShell [Azure.psd1](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management/Azure.psd1)**
-- Update `FormatsToProcess` entry to add format file.
-- Update `NestedModules` to include cmdlets DLL.
-- Updaye `FileList` to include the help xml file.
-
-**Adding to MSI setup project**
-- Using `build.proj` in the project root folder, execute a target called `BuildRelease`
-- Make sure to have wix tools in the `PATH` env variable and then execute [`getenrate.exe`](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/setup/generate.cmd). This will add the all the output of new project into the MSI installation process.
+## Adding new Resource Manager (CSM) project
+When adding a new Resource Manager project please follow these guidelines:
+- Add new folder under ResourceManager that have your service specific name. Use the same name that would be visible on the portal and do not use generic names.
+- Under the newly created folder create the corresponding cmdlets and test project following the same naming convention in `Resource` folder projects.
+- The new code should depend on the Commands.Common* projects only and if there are other external dependencies coming from a project in old code please contact us back to sort this out.
+- The project should not have a direct dependency on the storage SDK and should rely on Commands.Common.Storage
+- The cmdlets code must follow the convenience client convention (check Test-AzureResourceGroupTemplate cmdlet src code) meaning that the cmdlet src code file should minimum required business logic and just call the convenience client.
+- The scenario tests should be added in Commands.ScenarioTest and follow same convention that Resources have.
+- Upon submitting the PR make sure to record mocks for thee scenario tests and check-in them as well.
+- No need to have C# unit tests unless there is a need for deep testing ti a specific method in a class.
 
 ## Misc
 ### Understanding piping
