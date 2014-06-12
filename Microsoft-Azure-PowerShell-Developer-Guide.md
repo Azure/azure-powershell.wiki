@@ -53,6 +53,12 @@ It's recommended to enable verbose as it's enabled by default when using Windows
 -NoExit -Command "Import-Module .\Azure.psd1;$verbosePreference='Continue'"
 ```
 
+### Adding new scenario test
+- Finish what is in section *Running scenario tests*
+- Add new environment variable called `AZURE_TEST_MODE` and set it to `Record`
+- Run the test and make sure that you got a generated *.json file that matches the test name
+- To assure that the records work fine, change `AZURE_TEST_MODE` to `Playback` and run the test which should be run mocked not live.
+
 ## Adding new Resource Manager (CSM) project
 When adding a new Resource Manager project please follow these guidelines:
 - Add new folder under ResourceManager that have your service specific name. Use the same name that would be visible on the portal and do not use generic names.
