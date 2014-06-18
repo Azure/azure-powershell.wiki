@@ -45,12 +45,12 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 ```
 - For example this command loads module manifest:
 ```
--NoExit -Command "Import-Module .\Azure.psd1"
+-NoExit -Command "Import-Module <Path to Azure.psd1>\Azure.psd1"
 ```
 
 It's recommended to enable verbose as it's enabled by default when using Windows Azure PowerShell shortcut
 ```
--NoExit -Command "Import-Module .\Azure.psd1;$verbosePreference='Continue'"
+-NoExit -Command "Import-Module <Path to Azure.psd1>\Azure.psd1;$VerbosePreference='Continue'"
 ```
 
 ### Adding new scenario test
@@ -58,6 +58,10 @@ It's recommended to enable verbose as it's enabled by default when using Windows
 - Add new environment variable called `AZURE_TEST_MODE` and set it to `Record`
 - Run the test and make sure that you got a generated *.json file that matches the test name
 - To assure that the records work fine, change `AZURE_TEST_MODE` to `Playback` and run the test which should be run mocked not live.
+
+## Preliminary Steps for adding new project (RDFE or CSM):
+- Add azure-sdk-internal (https://www.myget.org/F/azure-sdk-internal/) feed to your NuGet source
+- Change machine's PowerShell execution policy to `Unrestricted`. Make sure that this change is applied to PowerShell.exe under System32 and SysWOW64
 
 ## Adding new Resource Manager (CSM) project
 When adding a new Resource Manager project please follow these guidelines:
