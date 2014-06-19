@@ -71,7 +71,7 @@ It's recommended to enable verbose as it's enabled by default when using Windows
 - To assure that the records work fine, change `AZURE_TEST_MODE` to `Playback` and run the test which should be run mocked not live.
 
 ## Preliminary Steps for adding new project (RDFE or CSM):
-- Add azure-sdk-internal (https://www.myget.org/F/azure-sdk-internal/) feed to your NuGet source
+- Add azure-sdk-internal (https://www.myget.org/F/azure-sdk-internal/) feed to your NuGet source. Check [this link](http://docs.nuget.org/docs/start-here/managing-nuget-packages-using-the-dialog) to see how adding NuGet source
 
 ## Adding new Resource Manager (CSM) project
 When adding a new Resource Manager project please follow these guidelines:
