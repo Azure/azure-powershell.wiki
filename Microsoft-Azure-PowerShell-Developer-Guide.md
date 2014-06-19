@@ -8,10 +8,13 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 
 <a target='_blank' title='ImageShack - Image And Video Hosting' href='http://imageshack.us/photo/my-images/197/configt.jpg/'><img src='http://img197.imageshack.us/img197/4485/configt.jpg' border='0'/>
 
-### Prerequisites
+## Prerequisites
+### Change PowerShell execution policy
 Change machine's PowerShell execution policy to `Unrestricted` (see [this](http://technet.microsoft.com/en-us/library/ee176961.aspx) to know how to change it). Make sure that this change is applied to PowerShell.exe under System32 and SysWOW64:
 - C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 - C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+
+### Install Prerequisites
 Option #1, Automatically install prerequisites by executing tools\Build.ps1
 Option #2, or do it manually by installing these:
 - Install [Windows Azure SDK 2.3](http://www.windowsazure.com/en-us/develop/net/)
@@ -20,6 +23,9 @@ Option #2, or do it manually by installing these:
 - Install [Wix 3.8](http://wix.codeplex.com/downloads/get/762937)
 - Make sure that git.exe and wix bin folder are in you `PATH` environment variable.
 - Set environment variable `EnableNuGetPackageRestore` to value `true`
+
+### Build the solution
+- Execute tools\Build.ps1
 
 ### Running unit tests
 - Execute tools\RunCheckInTests.ps1
