@@ -9,15 +9,20 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 <a target='_blank' title='ImageShack - Image And Video Hosting' href='http://imageshack.us/photo/my-images/197/configt.jpg/'><img src='http://img197.imageshack.us/img197/4485/configt.jpg' border='0'/>
 
 ### Prerequisites
+Change machine's PowerShell execution policy to `Unrestricted` (see [this](http://technet.microsoft.com/en-us/library/ee176961.aspx) to know how to change it). Make sure that this change is applied to PowerShell.exe under System32 and SysWOW64:
+- C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+- C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+Option #1, Automatically install prerequisites by executing tools\Build.ps1
+Option #2, or do it manually by installing these:
 - Install [Windows Azure SDK 2.3](http://www.windowsazure.com/en-us/develop/net/)
 - Install [Python 2.7 x86](http://www.python.org/ftp/python/2.7.3/python-2.7.3.msi)
-- Install [Djano](https://www.djangoproject.com/download/)
-- Install [Wix 3.8](http://wix.codeplex.com/downloads/get/204417)
+- Install [Django](https://www.djangoproject.com/download/)
+- Install [Wix 3.8](http://wix.codeplex.com/downloads/get/762937)
 - Make sure that git.exe and wix bin folder are in you `PATH` environment variable.
 - Set environment variable `EnableNuGetPackageRestore` to value `true`
 
 ### Running unit tests
-- Open VS 2012 in **administrator mode** and run all tests except those under `Commands.ScenarioTest`
+- Execute tools\RunCheckInTests.ps1
 
 ### Running scenario tests
 - In a Windows Azure storage, create a new container called `testcredentials-production`
@@ -35,7 +40,7 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 - Choose any project and set it as startup project.
 - Open this project properties.
 - Go to Debug tab.
-- Under **Start Action** pick _Start external program_ and type Windows PowerShell directory (i.e. `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`)
+- Under **Start Action** pick _Start external program_ and type Windows PowerShell directory (i.e. `C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe`)
 
 ### Importing modules automatically when start debugging
 - Assuming the Debug page is opened, go to **Start Options**
@@ -61,7 +66,6 @@ It's recommended to enable verbose as it's enabled by default when using Windows
 
 ## Preliminary Steps for adding new project (RDFE or CSM):
 - Add azure-sdk-internal (https://www.myget.org/F/azure-sdk-internal/) feed to your NuGet source
-- Change machine's PowerShell execution policy to `Unrestricted`. Make sure that this change is applied to PowerShell.exe under System32 and SysWOW64
 
 ## Adding new Resource Manager (CSM) project
 When adding a new Resource Manager project please follow these guidelines:
