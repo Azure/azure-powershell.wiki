@@ -73,6 +73,17 @@ It's recommended to enable verbose as it's enabled by default when using Windows
 ## Preliminary Steps for adding new project (RDFE or CSM):
 - Add azure-sdk-internal (https://www.myget.org/F/azure-sdk-internal/) feed to your NuGet source. Check [this link](http://docs.nuget.org/docs/start-here/managing-nuget-packages-using-the-dialog) to see how adding NuGet source
 
+## Adding new Service Management (RDFE) project
+When adding a new Service Management project please follow these guidelines:
+- Add new folder under ServiceManagement that have your service specific name. Use the same name that would be visible on the portal and do not use generic names.
+- Under the newly created folder create the corresponding cmdlets and test project following the same naming convention in `ManagedCache` folder projects.
+- The new code should depend on the Commands.Common* projects only and if there are other external dependencies coming from a project in old code please contact us back to sort this out.
+- The project should not have a direct dependency on the storage SDK and should rely on Commands.Common.Storage
+- The cmdlets code must follow the convenience client convention (check Test-AzureResourceGroupTemplate cmdlet src code) meaning that the cmdlet src code file should minimum required business logic and just call the convenience client.
+- The scenario tests should be added in Commands.ScenarioTest and follow same convention that Resources have.
+- Upon submitting the PR make sure to record mocks for thee scenario tests and check-in them as well.
+- No need to have C# unit tests unless there is a need for deep testing ti a specific method in a class.
+
 ## Adding new Resource Manager (CSM) project
 When adding a new Resource Manager project please follow these guidelines:
 - Add new folder under ResourceManager that have your service specific name. Use the same name that would be visible on the portal and do not use generic names.
