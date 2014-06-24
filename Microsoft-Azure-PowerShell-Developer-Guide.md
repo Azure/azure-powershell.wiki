@@ -140,7 +140,9 @@ For more information on piping, see the following links:
 * About about piping and the pipeline : http://technet.microsoft.com/en-us/library/ee176927.aspx
 * Piping in cmdlets: http://msdn.microsoft.com/en-us/library/cc303698.aspx 
 
-We'd also recommend looking at our existing cmdlets such as the ones mentioned above.
-
-* [GetAzureWebsite.cs](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.WebSites/Cmdlets/GetAzureWebSite.cs)
-* [RemoveAzureWebsite.cs](https://github.com/WindowsAzure/azure-sdk-tools/blob/master/WindowsAzurePowershell/src/Management.WebSites/Cmdlets/RemoveAzureWebSite.cs)
+#### Getting a MAML generated lib used in Azure PowerShell
+- Create/Update specs project in the specs repo and send pull request
+- Wait until it gets merged and then publish it using [this job](http://azuresdkci.cloudapp.net/view/3-Hydra/job/publish-hydra-specs-pr/build?delay=0sec). Note that you need to provide your package name
+- Update the corresponding MAML lib and send pull request to [.NET SDK repo](https://github.com/Azure/azure-sdk-for-net)
+- Wait until it gets merged and then publish the MAML package using [this job](http://azuresdkci.cloudapp.net/view/2-MAML/job/publish-azure-sdk-for-net/build?delay=0sec). Make sure that when you publish it's safe for other MAML libs
+- Now you can use the published lib in Azure PowerShell by consuming it as NuGet package
