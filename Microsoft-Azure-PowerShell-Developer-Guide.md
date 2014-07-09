@@ -14,6 +14,7 @@ Change machine's PowerShell execution policy to `Unrestricted` (see [this](http:
 
 ### Install Prerequisites
 Option #1, Automatically install prerequisites by executing tools\Build.ps1
+
 Option #2, or do it manually by installing these:
 - Install [Windows Azure SDK 2.3](http://www.windowsazure.com/en-us/develop/net/)
 - Install [Python 2.7 x86](http://www.python.org/ftp/python/2.7.3/python-2.7.3.msi)
