@@ -116,8 +116,8 @@ It's recommended to enable verbose as it's enabled by default when using Windows
   ```
 See https://github.com/Azure/azure-sdk-tools/blob/dev/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests/ResourcesTestsBase.cs for an example of the above setup.
 
-#### Record tests
-- Finish what is in section *Running scenario tests*
+#### Recording tests
+- Finish what is in section [Running scenario tests](#running-scenario-tests)
 - Add new environment variable called `AZURE_TEST_MODE` and set it to `Record`
 - Run the test and make sure that you got a generated *.json file that matches the test name
 - To assure that the records work fine, change `AZURE_TEST_MODE` to `Playback` and run the test which should be run mocked not live.
