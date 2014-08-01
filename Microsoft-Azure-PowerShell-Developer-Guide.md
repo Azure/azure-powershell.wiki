@@ -119,7 +119,8 @@ See https://github.com/Azure/azure-sdk-tools/blob/dev/src/ResourceManager/Resour
 #### Recording tests
 - Finish what is in section [Running scenario tests](#running-scenario-tests)
 - Add new environment variable called `AZURE_TEST_MODE` and set it to `Record`
-- Run the test and make sure that you got a generated *.json file that matches the test name
+- Run the test and make sure that you got a generated *.json file that matches the test name in the bin folder under *SessionRecords* folder
+- Copy *SessionRecords* folder inside the test project and add all *.json files in Visual Studio setting "Copy to Output Directory" property to "Copy if newer"
 - To assure that the records work fine, change `AZURE_TEST_MODE` to `Playback` and run the test which should be run mocked not live.
 
 ## Preliminary Steps for adding new project (RDFE or CSM):
