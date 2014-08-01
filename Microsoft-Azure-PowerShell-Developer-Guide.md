@@ -64,6 +64,35 @@ It's recommended to enable verbose as it's enabled by default when using Windows
 ```
 
 ### Adding new scenario test
+#### Configuring scenario test code
+- Create a new class in either Commands.ScenarioTests or Commands.XXXX.Test (where XXX is the name of the resource provider)
+  - If setting up a new project add reference to Commands.ScenarioTests.Common
+  - If setting up a new project set post build event to `xcopy "$(SolutionDir)Package\$(ConfigurationName)\*.*" $(TargetDir) /Y /E`
+  - Add reference to any project that will be tested
+- Create a ps1 file in the same folder that contains actual tests ([see sample](https://github.com/Azure/azure-sdk-tools/tree/dev/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests))
+- Set each test to do the following:
+  ```csharp
+            using (UndoContext context = UndoContext.Current)
+            {
+                // Configure recordings
+                context.Start(TestUtilities.GetCallingClass(), TestUtilities.GetCurrentMethodName());
+
+                // See explanation below
+                SetupManagementClients();
+
+                // Specify either ResourceManager or ServiceManagement mode
+                helper.SetupEnvironment(AzureModule.AzureResourceManager);
+
+                // Add all ps1 files used in the test
+                helper.SetupModules(AzureModule.AzureResourceManager, "ScenarioTests\\Common.ps1",
+                    "ScenarioTests\\" + this.GetType().Name + ".ps1");
+
+                // Run actual test
+                helper.RunPowerShellTest(scripts);
+            }
+```
+
+#### Record tests
 - Finish what is in section *Running scenario tests*
 - Add new environment variable called `AZURE_TEST_MODE` and set it to `Record`
 - Run the test and make sure that you got a generated *.json file that matches the test name
