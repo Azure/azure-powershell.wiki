@@ -70,8 +70,10 @@ It's recommended to enable verbose as it's enabled by default when using Windows
   - If setting up a new project set post build event to `xcopy "$(SolutionDir)Package\$(ConfigurationName)\*.*" $(TargetDir) /Y /E`
   - Add reference to any project that will be tested
 - Create a ps1 file in the same folder that contains actual tests ([see sample](https://github.com/Azure/azure-sdk-tools/tree/dev/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests))
+- Add a private variable `EnvironmentSetupHelper helper` to the test class
 - Set each test to do the following:
   ```csharp
+            // Enable undo functionality as well as mock recording
             using (UndoContext context = UndoContext.Current)
             {
                 // Configure recordings
@@ -91,6 +93,17 @@ It's recommended to enable verbose as it's enabled by default when using Windows
                 helper.RunPowerShellTest(scripts);
             }
 ```
+- Add `SetupManagementClients()` method that creates instances of clients used in the actual test and adds them to the helper
+```csharp
+    // Create clients via TestBase.GetServiceClient to setup mocking
+    var client1 = TestBase.GetServiceClient<ResourceManagementClient>(new CSMTestEnvironmentFactory());
+    var client2 = TestBase.GetServiceClient<XXXX>(new RDFETestEnvironmentFactory());
+
+    helper.SetupManagementClients(client1, client2);
+    // Alternatively call helper.SetupSomeOfManagementClients(...) if not all clients can be pre-initialized
+    // Any client not passed in to this method will not be recorded
+```
+See https://github.com/Azure/azure-sdk-tools/blob/dev/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests/ResourcesTestsBase.cs for an example of the above setup.
 
 #### Record tests
 - Finish what is in section *Running scenario tests*
