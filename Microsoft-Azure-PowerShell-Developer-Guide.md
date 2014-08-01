@@ -82,7 +82,7 @@ It's recommended to enable verbose as it's enabled by default when using Windows
   - Use `Assert-Exists path` to verify that the file exists
   - Use `Assert-AreEqualArray a1 a2` to compare arrays
 - Add a private variable `EnvironmentSetupHelper helper` to the test class
-- Set each test to do the following:
+- Set each test as an XUnit test that does the following:
   ```csharp
             // Enable undo functionality as well as mock recording
             using (UndoContext context = UndoContext.Current)
