@@ -92,9 +92,9 @@ It's recommended to enable verbose as it's enabled by default when using Windows
                 // Run actual test
                 helper.RunPowerShellTest(scripts);
             }
-```
+  ```
 - Add `SetupManagementClients()` method that creates instances of clients used in the actual test and adds them to the helper
-```csharp
+  ```csharp
     // Create clients via TestBase.GetServiceClient to setup mocking
     var client1 = TestBase.GetServiceClient<ResourceManagementClient>(new CSMTestEnvironmentFactory());
     var client2 = TestBase.GetServiceClient<XXXX>(new RDFETestEnvironmentFactory());
@@ -102,7 +102,7 @@ It's recommended to enable verbose as it's enabled by default when using Windows
     helper.SetupManagementClients(client1, client2);
     // Alternatively call helper.SetupSomeOfManagementClients(...) if not all clients can be pre-initialized
     // Any client not passed in to this method will not be recorded
-```
+  ```
 See https://github.com/Azure/azure-sdk-tools/blob/dev/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests/ResourcesTestsBase.cs for an example of the above setup.
 
 #### Record tests
