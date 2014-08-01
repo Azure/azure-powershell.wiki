@@ -70,12 +70,14 @@ It's recommended to enable verbose as it's enabled by default when using Windows
   - If setting up a new project set post build event to `xcopy "$(SolutionDir)Package\$(ConfigurationName)\*.*" $(TargetDir) /Y /E`
   - Add reference to any project that will be tested
 - Create a ps1 file in the same folder that contains actual tests ([see sample](https://github.com/Azure/azure-sdk-tools/tree/dev/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests))
-  - Use `Assert-AreEqual x y` to compare values
+  - Use `Assert-AreEqual x y` to verify that values are the same
+  - Use `Assert-AreNotEqual x y` to verify that values are not the same
   - Use `Assert-Throws scriptblock message` to verify exception is being thrown
   - Use `Assert-ThrowsContains scriptblock substring` to verify exception is being thrown and contains a substring
   - Use `Assert-Env env[]` to verify environment variables 
   - Use `Assert-True scriptblock` to verify that a script block returns true
   - Use `Assert-False scriptblock` to verify that a script block returns false
+  - Use `Assert-Null object` to verify that the object is null
   - Use `Assert-NotNull object` to verify that the object is not null
   - Use `Assert-Exists path` to verify that the file exists
   - Use `Assert-AreEqualArray a1 a2` to compare arrays
