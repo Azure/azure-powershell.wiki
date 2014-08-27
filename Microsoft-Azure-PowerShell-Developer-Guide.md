@@ -29,18 +29,6 @@ Option #2, or do it manually by installing these:
 ### Running unit tests
 - Execute tools\RunCheckInTests.ps1
 
-### Running scenario tests
-- In a Windows Azure storage, create a new container called `testcredentials-production`
-- upload these three files there:
-    - `default.publishsettings`: that's publish settings file used in the tests
-    - `environment.yml`: these are environment variables you want to inject (check [yml file format](http://en.wikipedia.org/wiki/YAML))
-    - `variables.yml`: these are PowerShell variables you want to inject
-- On your machine set these environment variables:
-    - AZURE_TEST_ENVIRONMENT=production
-    - AZURE_STORAGE_ACCOUNT=`<storage account name>`
-    - AZURE_STORAGE_ACCESS_KEY=`<storage account key>`
-- Run scenario tests by executing this cmd: `msbuild build.proj /t:Scenariotest`
-
 ### Enable running Windows PowerShell when debugging
 - Choose any project and set it as startup project.
 - Open this project properties.
@@ -116,7 +104,25 @@ It's recommended to enable verbose as it's enabled by default when using Windows
   ```
 See https://github.com/Azure/azure-sdk-tools/blob/dev/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests/ResourcesTestsBase.cs for an example of the above setup.
 
-#### Recording tests
+#### Setup for scenario tests
+##### Using AD (works for CSM and RDFE)
+- Set `TEST_CSM_ORGID_AUTHENTICATION` environment variable for CSM testing
+- Set `TEST_ORGID_AUTHENTICATION` environment variable for RDFE testing
+- Execute `tools\SetupHttpRecordEnv.ps1` to know how the environment variable contents are expected to be.
+
+##### Using Certificate (works for RDFE only)
+- In a Windows Azure storage, create a new container called `testcredentials-production`
+- upload these three files there:
+    - `default.publishsettings`: that's publish settings file used in the tests
+    - `environment.yml`: these are environment variables you want to inject (check [yml file format](http://en.wikipedia.org/wiki/YAML))
+    - `variables.yml`: these are PowerShell variables you want to inject
+- On your machine set these environment variables:
+    - AZURE_TEST_ENVIRONMENT=production
+    - AZURE_STORAGE_ACCOUNT=`<storage account name>`
+    - AZURE_STORAGE_ACCESS_KEY=`<storage account key>`
+- Run scenario tests by executing this cmd: `msbuild build.proj /t:Scenariotest`
+
+#### Recording/Running tests
 - Finish what is in section [Running scenario tests](#running-scenario-tests)
 - Execute `tools\SetupHttpRecordEnv.ps1`
 - Run the test and make sure that you got a generated *.json file that matches the test name in the bin folder under *SessionRecords* folder
