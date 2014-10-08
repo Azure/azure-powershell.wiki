@@ -122,6 +122,13 @@ See https://github.com/Azure/azure-sdk-tools/blob/dev/src/ResourceManager/Resour
     - AZURE_STORAGE_ACCESS_KEY=`<storage account key>`
 - Run scenario tests by executing this cmd: `msbuild build.proj /t:Scenariotest`
 
+#### AD Scenario Tests
+Create this environment variables for the AD scenario tests:
+ - `AZURE_LIVEID=UserId=<user@hotmail.com>;Password=<Password>`
+ - `AZURE_ORGID_FPO=UserId=<user@orgid.com>;Password=<Password>`
+ - `AZURE_ORGID_ONE_TENANT_ONE_SUBSCRIPTION=UserId=<user@orgid.com>;Password=<Password>;SubscriptionId=<SubscriptionId>;AADAuthEndpoint=https://login.windows.net/
+ - `AZURE_SERVICE_PRINCIPAL=UserId=<UserGuid>;Password=<password>;AADTenant=<TenantGuid>;SubscriptionId=<SubscriptionId>`
+
 #### Recording/Running tests
 - Finish what is in section [Running scenario tests](#running-scenario-tests)
 - Execute `tools\SetupHttpRecordEnv.ps1`
