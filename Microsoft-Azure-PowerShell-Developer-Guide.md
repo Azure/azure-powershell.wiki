@@ -126,7 +126,7 @@ See https://github.com/Azure/azure-sdk-tools/blob/dev/src/ResourceManager/Resour
 Create this environment variables for the AD scenario tests:
  - `AZURE_LIVEID=UserId=<user@hotmail.com>;Password=<Password>`
  - `AZURE_ORGID_FPO=UserId=<user@orgid.com>;Password=<Password>`
- - `AZURE_ORGID_ONE_TENANT_ONE_SUBSCRIPTION=UserId=<user@orgid.com>;Password=<Password>;SubscriptionId=<SubscriptionId>;AADAuthEndpoint=https://login.windows.net/
+ - `AZURE_ORGID_ONE_TENANT_ONE_SUBSCRIPTION=UserId=<user@orgid.com>;Password=<Password>;SubscriptionId=<SubscriptionId>;AADAuthEndpoint=https://login.windows.net/`
  - `AZURE_SERVICE_PRINCIPAL=UserId=<UserGuid>;Password=<password>;AADTenant=<TenantGuid>;SubscriptionId=<SubscriptionId>`
 
 #### Recording/Running tests
