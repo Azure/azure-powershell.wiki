@@ -124,10 +124,10 @@ See https://github.com/Azure/azure-sdk-tools/blob/dev/src/ResourceManager/Resour
 
 #### AD Scenario Tests
 Create these environment variables for the AD scenario tests:
- - `AZURE_LIVEID=UserId=<user@hotmail.com>;Password=<Password>`
- - `AZURE_ORGID_FPO=UserId=<user@orgid.com>;Password=<Password>`
- - `AZURE_ORGID_ONE_TENANT_ONE_SUBSCRIPTION=UserId=<user@orgid.com>;Password=<Password>;SubscriptionId=<SubscriptionId>;AADAuthEndpoint=https://login.windows.net/`
- - `AZURE_SERVICE_PRINCIPAL=UserId=<UserGuid>;Password=<password>;AADTenant=<TenantGuid>;SubscriptionId=<SubscriptionId>`
+ - AZURE_LIVEID should be a UserId and Password for a valid liveid account. `AZURE_LIVEID=UserId=<user@hotmail.com>;Password=<Password>`
+ - AZURE_ORGID_FPO should be an orgid and password for an account that does not have any subscriptions or role assignments associated with it. It is supposed to be a foreign principal in your current tenant. `AZURE_ORGID_FPO=UserId=<user@orgid.com>;Password=<Password>`
+ - AZURE_ORGID_ONE_TENANT_ONE_SUBSCRIPTION should be an account that is in a single tenant and has access to the subscription managed by that AD tenant. `AZURE_ORGID_ONE_TENANT_ONE_SUBSCRIPTION=UserId=<user@orgid.com>;Password=<Password>;SubscriptionId=<SubscriptionId>;AADAuthEndpoint=https://login.windows.net/`
+ - AZURE_SERVICE_PRINCPAL should be a service principal – an application defined in the subscription’s tenant – that has management access to the subscription (or at least to a resource group in the tenant). `AZURE_SERVICE_PRINCIPAL=UserId=<UserGuid>;Password=<password>;AADTenant=<TenantGuid>;SubscriptionId=<SubscriptionId>`
 
 #### Recording/Running tests
 - Finish what is in section [Running scenario tests](#running-scenario-tests)
