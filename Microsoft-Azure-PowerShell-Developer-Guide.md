@@ -16,7 +16,7 @@ Change machine's PowerShell execution policy to `Unrestricted` (see [this](http:
 Option #1, Automatically install prerequisites by executing tools\Build.ps1
 
 Option #2, or do it manually by installing these:
-- Install [Windows Azure SDK 2.3](http://www.windowsazure.com/en-us/develop/net/)
+- Install [Windows Azure SDK](http://www.windowsazure.com/en-us/develop/net/)
 - Install [Python 2.7 x86](http://www.python.org/ftp/python/2.7.3/python-2.7.3.msi)
 - Install [Django](https://www.djangoproject.com/download/)
 - Install [Wix 3.8](http://wix.codeplex.com/downloads/get/762937)
