@@ -1,13 +1,13 @@
 Welcome to the azure-powershell wiki!
 
 # Contribute to Microsoft Azure PowerShell
-* [Microsoft Azure PowerShell Developer Guide](https://github.com/Azure/azure-sdk-tools/wiki/Microsoft-Azure-PowerShell-Developer-Guide)
+* [Microsoft Azure PowerShell Developer Guide](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-PowerShell-Developer-Guide)
 
 # Cmdlets
-* [Microsoft Azure Storage Cmdlets](https://github.com/Azure/azure-sdk-tools/wiki/Microsoft-Azure-Storage-Cmdlets)
-* [Microsoft Azure Service Bus Cmdlets](https://github.com/Azure/azure-sdk-tools/wiki/Microsoft-Azure-Service-Bus-Cmdlets)
-* [Microsoft Azure Store Cmdlets](https://github.com/Azure/azure-sdk-tools/wiki/Microsoft-Azure-Store-Cmdlets)
-* [Microsoft Azure Websites Diagnostics Cmdlets](https://github.com/Azure/azure-sdk-tools/wiki/Microsoft-Azure-Websites-Diagnostics-Cmdlets)
+* [Microsoft Azure Storage Cmdlets](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-Storage-Cmdlets)
+* [Microsoft Azure Service Bus Cmdlets](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-Service-Bus-Cmdlets)
+* [Microsoft Azure Store Cmdlets](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-Store-Cmdlets)
+* [Microsoft Azure Websites Diagnostics Cmdlets](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-Websites-Diagnostics-Cmdlets)
 
 # Related Cmdlets
 * [Microsoft Azure Active Directory](http://technet.microsoft.com/en-us/library/jj151815.aspx)

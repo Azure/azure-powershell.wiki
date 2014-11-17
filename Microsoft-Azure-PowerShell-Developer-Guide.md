@@ -57,7 +57,7 @@ It's recommended to enable verbose as it's enabled by default when using Windows
   - If setting up a new project add reference to Commands.ScenarioTests.Common
   - If setting up a new project set post build event to `xcopy "$(SolutionDir)Package\$(ConfigurationName)\*.*" $(TargetDir) /Y /E`
   - Add reference to any project that will be tested
-- Create a ps1 file in the same folder that contains actual tests ([see sample](https://github.com/Azure/azure-sdk-tools/tree/dev/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests))
+- Create a ps1 file in the same folder that contains actual tests ([see sample](https://github.com/Azure/azure-powershell/tree/dev/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests))
   - Use `Assert-AreEqual x y` to verify that values are the same
   - Use `Assert-AreNotEqual x y` to verify that values are not the same
   - Use `Assert-Throws scriptblock message` to verify exception is being thrown
@@ -102,7 +102,7 @@ It's recommended to enable verbose as it's enabled by default when using Windows
     // Alternatively call helper.SetupSomeOfManagementClients(...) if not all clients can be pre-initialized
     // Any client not passed in to this method will not be recorded
   ```
-See https://github.com/Azure/azure-sdk-tools/blob/dev/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests/ResourcesTestsBase.cs for an example of the above setup.
+See https://github.com/Azure/azure-powershell/blob/dev/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests/ResourcesTestsBase.cs for an example of the above setup.
 
 #### Setup for scenario tests
 ##### Using AD (works for CSM and RDFE)
