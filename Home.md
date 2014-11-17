@@ -1,4 +1,4 @@
-Welcome to the azure-sdk-tools wiki!
+Welcome to the azure-powershell wiki!
 
 # Contribute to Microsoft Azure PowerShell
 * [Microsoft Azure PowerShell Developer Guide](https://github.com/Azure/azure-sdk-tools/wiki/Microsoft-Azure-PowerShell-Developer-Guide)
