@@ -5,7 +5,6 @@
 * [New cmdlets](#new-cmdlets)
     * P1 [``New-AzureProfile``](#new-azureprofile)
     * P2 [``Save-AzureProfile``](#save-azureprofile)
-    * P2 [``Load-AzureProfile``](#load-azureprofile)
 
 ## Change existing cmdlets
 
@@ -49,8 +48,10 @@ New-AzureProfile [[-Environment] <AzureEnvironment>] [-SubscriptionId] <Guid> [[
 New-AzureProfile [[-Environment] <AzureEnvironment>] [-SubscriptionId] <Guid> [[-StorageAccount] <String>] [-Credential] <PSCredential> [-Tenant] <Guid> # Use service principal
 
 # Parameter Set: Property Bag
-New-AzureProfile [-Properties Hashtable]
+New-AzureProfile [-Properties] <Hashtable>
 
+# Parameter Set: File
+New-AzureProfile [-Path] <String>  [[-Source] IDataStore]
 ```
 
 **Parameters**
@@ -64,6 +65,8 @@ New-AzureProfile [-Properties Hashtable]
 | ``Credential`` | PSCredential | Yes | N/A | the PSCredential object with user name and password. |
 | ``Tenant`` | Guid | Yes | N/A | The tenant id for the service principal. |
 | ``Properties`` | Hashtable | Yes | N/A | The property bag for the profile properties. The key names are same as the cmdlet other parameters. |
+| ``Path`` | String | Yes | None | The path to load profile file from. |
+| ``Source`` | IDataStore | No | Disk Store | The data store object. |
 
 **Output**
 
@@ -75,12 +78,13 @@ AzureProfile object.
 New-AzureProfile -SubscriptionId 058DE55E-28E0-49E7-8CF2-6701D4A88EF5 -Environment AzureChinaCloud -StorageAccount myStorage -Certificate $cert
 New-AzureProfile -SubscriptionId 058DE55E-28E0-49E7-8CF2-6701D4A88EF5 -Environment AzureChinaCloud -StorageAccount myStorage Credential $(Get-Credential)
 New-AzureProfile -SubscriptionId 058DE55E-28E0-49E7-8CF2-6701D4A88EF5 -Environment AzureChinaCloud -StorageAccount myStorage Credential $(Get-Credential) -Tenant 0BD8B108-B47E-4476-A6D7-EC0FCAB0973E
+$profile = New-AzureProfile -Path C:\azureProfile.json
 ```
 ### Save-AzureProfile
 
 ```powershell
 # Parameter Set: Disk
-Save-AzureProfile [[-Path] <String>] [[-Source] <IDataStore>] [[-PassThru] SwitchParameter]
+Save-AzureProfile [-Profile] <AzureProfile> [[-Path] <String>] [[-Source] <IDataStore>] [[-PassThru] SwitchParameter]
 
 ```
 
@@ -88,6 +92,7 @@ Save-AzureProfile [[-Path] <String>] [[-Source] <IDataStore>] [[-PassThru] Switc
 
 | Name | Type | Required | Default Value | Description |
 | ------------- | ------------- | ----------- | ------------- | ----------- |
+| ``Profile`` | AzureProfile | No | N/A | The azure profile object to save. |
 | ``Path`` | String | No | Default Azure PowerShell profile | The path to save profile file. |
 | ``Source`` | IDataStore | No | Disk Store | The data store object. |
 | ``PassThru`` | SwitchParameter | No | false | If specified the profie object is displayed. |
@@ -101,31 +106,5 @@ AzureProfile object.
 ```powershell
 Save-AzureProfile
 
-Save-AzureProfile -Path C:\azureProfile.json
-```
-### Load-AzureProfile
-
-```powershell
-# Parameter Set: Disk
-Load-AzureProfile [-Path] <String> [[-Source] <IDataStore>]
-
-```
-
-**Parameters**
-
-| Name | Type | Required | Default Value | Description |
-| ------------- | ------------- | ----------- | ------------- | ----------- |
-| ``Path`` | String | Yes | None | The path to load profile file from. |
-| ``Source`` | IDataStore | No | Disk Store | The data store object. |
-
-
-**Output**
-
-AzureProfile object.
-
-**Examples**
-
-```powershell
-
-$profile = Load-AzureProfile -Path C:\azureProfile.json
+Save-AzureProfile -Profile $profile -Path C:\azureProfile.json
 ```
