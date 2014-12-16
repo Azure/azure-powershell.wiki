@@ -92,7 +92,7 @@ Save-AzureProfile [-Profile] <AzureProfile> [[-Path] <String>] [[-Source] <IData
 
 | Name | Type | Required | Default Value | Description |
 | ------------- | ------------- | ----------- | ------------- | ----------- |
-| ``Profile`` | AzureProfile | No | N/A | The azure profile object to save. |
+| ``Profile`` | AzureProfile | Yes | N/A | The azure profile object to save. |
 | ``Path`` | String | No | Default Azure PowerShell profile | The path to save profile file. |
 | ``Source`` | IDataStore | No | Disk Store | The data store object. |
 | ``PassThru`` | SwitchParameter | No | false | If specified the profie object is displayed. |
@@ -104,7 +104,5 @@ AzureProfile object.
 **Examples**
 
 ```powershell
-Save-AzureProfile
-
 Save-AzureProfile -Profile $profile -Path C:\azureProfile.json
 ```
