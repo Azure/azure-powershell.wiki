@@ -27,7 +27,40 @@ Option #2, or do it manually by installing these:
 - Execute tools\Build.ps1
 
 ### Running unit tests
+- Read the next section to setup environment variables required to run scenario tests.
 - Execute tools\RunCheckInTests.ps1
+
+#### Setup for scenario tests
+##### Using AD (works for CSM and RDFE)
+- Set `TEST_CSM_ORGID_AUTHENTICATION` environment variable for CSM testing
+- Set `TEST_ORGID_AUTHENTICATION` environment variable for RDFE testing
+- Execute `tools\SetupHttpRecordEnv.ps1` to know how the environment variable contents are expected to be.
+
+##### Using Certificate (works for RDFE only)
+- In a Windows Azure storage, create a new container called `testcredentials-production`
+- upload these three files there:
+    - `default.publishsettings`: that's publish settings file used in the tests
+    - `environment.yml`: these are environment variables you want to inject (check [yml file format](http://en.wikipedia.org/wiki/YAML))
+    - `variables.yml`: these are PowerShell variables you want to inject
+- On your machine set these environment variables:
+    - AZURE_TEST_ENVIRONMENT=production
+    - AZURE_STORAGE_ACCOUNT=`<storage account name>`
+    - AZURE_STORAGE_ACCESS_KEY=`<storage account key>`
+- Run scenario tests by executing this cmd: `msbuild build.proj /t:Scenariotest`
+
+#### AD Scenario Tests
+Create these environment variables for the AD scenario tests:
+ - AZURE_LIVEID should be a UserId and Password for a valid liveid account. `AZURE_LIVEID=UserId=<user@hotmail.com>;Password=<Password>`
+ - AZURE_ORGID_FPO should be an orgid and password for an account that does not have any subscriptions or role assignments associated with it. It is supposed to be a foreign principal in your current tenant. `AZURE_ORGID_FPO=UserId=<user@orgid.com>;Password=<Password>`
+ - AZURE_ORGID_ONE_TENANT_ONE_SUBSCRIPTION should be an account that is in a single tenant and has access to the subscription managed by that AD tenant. `AZURE_ORGID_ONE_TENANT_ONE_SUBSCRIPTION=UserId=<user@orgid.com>;Password=<Password>;SubscriptionId=<SubscriptionId>;AADAuthEndpoint=https://login.windows.net/`
+ - AZURE_SERVICE_PRINCPAL should be a service principal – an application defined in the subscription’s tenant – that has management access to the subscription (or at least to a resource group in the tenant). `AZURE_SERVICE_PRINCIPAL=UserId=<UserGuid>;Password=<password>;AADTenant=<TenantGuid>;SubscriptionId=<SubscriptionId>`
+
+#### Recording/Running tests
+- Finish what is in section [Running scenario tests](#running-scenario-tests)
+- Execute `tools\SetupHttpRecordEnv.ps1`
+- Run the test and make sure that you got a generated *.json file that matches the test name in the bin folder under *SessionRecords* folder
+- Copy *SessionRecords* folder inside the test project and add all *.json files in Visual Studio setting "Copy to Output Directory" property to "Copy if newer"
+- To assure that the records work fine, change `AZURE_TEST_MODE` to `Playback` and run the test which should be run mocked not live.
 
 ### Enable running Windows PowerShell when debugging
 - Choose any project and set it as startup project.
@@ -103,38 +136,6 @@ It's recommended to enable verbose as it's enabled by default when using Windows
     // Any client not passed in to this method will not be recorded
   ```
 See https://github.com/Azure/azure-powershell/blob/dev/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests/ResourcesTestsBase.cs for an example of the above setup.
-
-#### Setup for scenario tests
-##### Using AD (works for CSM and RDFE)
-- Set `TEST_CSM_ORGID_AUTHENTICATION` environment variable for CSM testing
-- Set `TEST_ORGID_AUTHENTICATION` environment variable for RDFE testing
-- Execute `tools\SetupHttpRecordEnv.ps1` to know how the environment variable contents are expected to be.
-
-##### Using Certificate (works for RDFE only)
-- In a Windows Azure storage, create a new container called `testcredentials-production`
-- upload these three files there:
-    - `default.publishsettings`: that's publish settings file used in the tests
-    - `environment.yml`: these are environment variables you want to inject (check [yml file format](http://en.wikipedia.org/wiki/YAML))
-    - `variables.yml`: these are PowerShell variables you want to inject
-- On your machine set these environment variables:
-    - AZURE_TEST_ENVIRONMENT=production
-    - AZURE_STORAGE_ACCOUNT=`<storage account name>`
-    - AZURE_STORAGE_ACCESS_KEY=`<storage account key>`
-- Run scenario tests by executing this cmd: `msbuild build.proj /t:Scenariotest`
-
-#### AD Scenario Tests
-Create these environment variables for the AD scenario tests:
- - AZURE_LIVEID should be a UserId and Password for a valid liveid account. `AZURE_LIVEID=UserId=<user@hotmail.com>;Password=<Password>`
- - AZURE_ORGID_FPO should be an orgid and password for an account that does not have any subscriptions or role assignments associated with it. It is supposed to be a foreign principal in your current tenant. `AZURE_ORGID_FPO=UserId=<user@orgid.com>;Password=<Password>`
- - AZURE_ORGID_ONE_TENANT_ONE_SUBSCRIPTION should be an account that is in a single tenant and has access to the subscription managed by that AD tenant. `AZURE_ORGID_ONE_TENANT_ONE_SUBSCRIPTION=UserId=<user@orgid.com>;Password=<Password>;SubscriptionId=<SubscriptionId>;AADAuthEndpoint=https://login.windows.net/`
- - AZURE_SERVICE_PRINCPAL should be a service principal – an application defined in the subscription’s tenant – that has management access to the subscription (or at least to a resource group in the tenant). `AZURE_SERVICE_PRINCIPAL=UserId=<UserGuid>;Password=<password>;AADTenant=<TenantGuid>;SubscriptionId=<SubscriptionId>`
-
-#### Recording/Running tests
-- Finish what is in section [Running scenario tests](#running-scenario-tests)
-- Execute `tools\SetupHttpRecordEnv.ps1`
-- Run the test and make sure that you got a generated *.json file that matches the test name in the bin folder under *SessionRecords* folder
-- Copy *SessionRecords* folder inside the test project and add all *.json files in Visual Studio setting "Copy to Output Directory" property to "Copy if newer"
-- To assure that the records work fine, change `AZURE_TEST_MODE` to `Playback` and run the test which should be run mocked not live.
 
 ## Preliminary Steps for adding new project (RDFE or CSM):
 - Add azure-sdk-internal (https://www.myget.org/F/azure-sdk-internal/) feed to your NuGet source. Check [this link](http://docs.nuget.org/docs/start-here/managing-nuget-packages-using-the-dialog) to see how adding NuGet source
