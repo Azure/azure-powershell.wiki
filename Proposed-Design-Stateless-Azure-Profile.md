@@ -5,6 +5,7 @@
 * [New cmdlets](#new-cmdlets)
     * P1 [``New-AzureProfile``](#new-azureprofile)
     * P2 [``Save-AzureProfile``](#save-azureprofile)
+    * P3 [``Select-AzureProfile``](#select-azureprofile)
 
 ## Change existing cmdlets
 
@@ -105,4 +106,31 @@ AzureProfile object.
 
 ```powershell
 Save-AzureProfile -Profile $profile -Path C:\azureProfile.json
+```
+
+### Select-AzureProfile
+
+```powershell
+
+Select-AzureProfile [-Profile] <AzureProfile>
+
+```
+
+**Parameters**
+
+| Name | Type | Required | Default Value | Description |
+| ------------- | ------------- | ----------- | ------------- | ----------- |
+| ``Profile`` | AzureProfile | Yes | N/A | The azure profile object to save. |
+
+**Note**
+Update Select-AzureSubscription deprecating -Current and -Default
+
+**Output**
+
+AzureProfile object.
+
+**Examples**
+
+```powershell
+Select-AzureProfile -Profile $profile 
 ```
