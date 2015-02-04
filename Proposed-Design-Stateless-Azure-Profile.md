@@ -48,6 +48,9 @@ New-AzureProfile [[-Environment] <AzureEnvironment>] [-SubscriptionId] <Guid> [[
 New-AzureProfile [[-Environment] <AzureEnvironment>] [-SubscriptionId] <Guid> [[-StorageAccount] <String>] [-Credential] <PSCredential> # Use user principal
 New-AzureProfile [[-Environment] <AzureEnvironment>] [-SubscriptionId] <Guid> [[-StorageAccount] <String>] [-Credential] <PSCredential> [-Tenant] <Guid> # Use service principal
 
+# Parameter Set: Token
+New-AzureProfile [[-Environment] <AzureEnvironment>] [-SubscriptionId] <Guid> [[-StorageAccount] <String>] [-AccessToken] <String>
+
 # Parameter Set: Property Bag
 New-AzureProfile [-Properties] <Hashtable>
 
@@ -68,6 +71,7 @@ New-AzureProfile [-Path] <String>  [[-Source] IDataStore]
 | ``Properties`` | Hashtable | Yes | N/A | The property bag for the profile properties. The key names are same as the cmdlet other parameters. |
 | ``Path`` | String | Yes | None | The path to load profile file from. |
 | ``Source`` | IDataStore | No | Disk Store | The data store object. |
+| ``AccessToken`` | String | Yes | N/A | JWT token. |
 
 **Output**
 
