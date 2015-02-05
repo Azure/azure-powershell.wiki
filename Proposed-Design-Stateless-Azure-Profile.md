@@ -49,7 +49,7 @@ New-AzureProfile [[-Environment] <AzureEnvironment>] [-SubscriptionId] <Guid> [[
 New-AzureProfile [[-Environment] <AzureEnvironment>] [-SubscriptionId] <Guid> [[-StorageAccount] <String>] [-Credential] <PSCredential> [-Tenant] <Guid> # Use service principal
 
 # Parameter Set: Token
-New-AzureProfile [[-Environment] <AzureEnvironment>] [-SubscriptionId] <Guid> [[-StorageAccount] <String>] [-AccessToken] <String>
+New-AzureProfile [[-Environment] <AzureEnvironment>] [-SubscriptionId] <Guid> [[-StorageAccount] <String>] [-AccountId] <String> [-AccessToken] <String>
 
 # Parameter Set: Property Bag
 New-AzureProfile [-Properties] <Hashtable>
@@ -72,6 +72,7 @@ New-AzureProfile [-Path] <String>  [[-Source] IDataStore]
 | ``Path`` | String | Yes | None | The path to load profile file from. |
 | ``Source`` | IDataStore | No | Disk Store | The data store object. |
 | ``AccessToken`` | String | Yes | N/A | JWT token. |
+| ``AccountId`` | String | Yes | N/A | The unique identifier for the access token. |
 
 **Output**
 
