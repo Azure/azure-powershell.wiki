@@ -42,20 +42,20 @@ New-AzureResourceGroup <Other cmdlet parameters> -Profile $profile
 
 ```powershell
 # Parameter Set: Certificate
-New-AzureProfile [[-Environment] <AzureEnvironment>] [-SubscriptionId] <Guid> [[-StorageAccount] <String>] [-Certificate] <X509Certificate>
+New-AzureProfile [-Environment <AzureEnvironment>] [-SubscriptionId] <Guid> [-StorageAccount <String>] [-Certificate] <X509Certificate>
 
 # Parameter Set: PSCredential
-New-AzureProfile [[-Environment] <AzureEnvironment>] [-SubscriptionId] <Guid> [[-StorageAccount] <String>] [-Credential] <PSCredential> # Use user principal
-New-AzureProfile [[-Environment] <AzureEnvironment>] [-SubscriptionId] <Guid> [[-StorageAccount] <String>] [-Credential] <PSCredential> [-Tenant] <Guid> # Use service principal
+New-AzureProfile [-Environment <AzureEnvironment>] [-SubscriptionId] <Guid> [-StorageAccount <String>] [-Credential] <PSCredential> # Use user principal
+New-AzureProfile [-Environment <AzureEnvironment>] [-SubscriptionId] <Guid> [-StorageAccount <String>] [-Credential] <PSCredential> [-Tenant] <Guid> -ServicePrincipal# Use service principal
 
 # Parameter Set: Token
-New-AzureProfile [[-Environment] <AzureEnvironment>] [-SubscriptionId] <Guid> [[-StorageAccount] <String>] [-AccountId] <String> [-AccessToken] <String>
+New-AzureProfile [-Environment <AzureEnvironment>] [-SubscriptionId] <Guid> [-StorageAccount <String>] [-AccountId] <String> [-AccessToken] <String>
 
 # Parameter Set: Property Bag
 New-AzureProfile [-Properties] <Hashtable>
 
 # Parameter Set: File
-New-AzureProfile [-Path] <String>  [[-Source] IDataStore]
+New-AzureProfile [-Path] <String>  [-Source IDataStore]
 ```
 
 **Parameters**
