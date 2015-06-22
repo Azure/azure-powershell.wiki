@@ -26,7 +26,7 @@ Option #2, or do it manually by installing these:
 ### Build the solution
 - Execute tools\Build.ps1
 
-### Running unit tests
+### Run unit tests
 - Read the next section to setup environment variables required to run scenario tests.
 - Execute tools\RunCheckInTests.ps1
 
@@ -37,7 +37,7 @@ Option #2, or do it manually by installing these:
 - Execute `tools\SetupHttpRecordEnv.ps1` to know how the environment variable contents are expected to be.
 
 ##### Using Certificate (works for RDFE only)
-- In a Windows Azure storage, create a new container called `testcredentials-production`
+- In a Azure Storage, create a new container called `testcredentials-production`
 - upload these three files there:
     - `default.publishsettings`: that's publish settings file used in the tests
     - `environment.yml`: these are environment variables you want to inject (check [yml file format](http://en.wikipedia.org/wiki/YAML))
@@ -79,7 +79,7 @@ Create these environment variables for the AD scenario tests:
 -NoExit -Command "Import-Module <Path to Azure.psd1>\Azure.psd1"
 ```
 
-It's recommended to enable verbose as it's enabled by default when using Windows Azure PowerShell shortcut
+It's recommended to enable verbose as it's enabled by default when using Azure PowerShell shortcut
 ```
 -NoExit -Command "Import-Module <Path to Azure.psd1>\Azure.psd1;$VerbosePreference='Continue'"
 ```
