@@ -30,13 +30,40 @@ Option #2, or do it manually by installing these:
 - Read the next section to setup environment variables required to run scenario tests.
 - Execute tools\RunCheckInTests.ps1
 
+## Preliminary Steps for adding new project (Service Manager or Resource Manager):
+- Add azure-sdk-internal (https://www.myget.org/F/azure-sdk-internal/) feed to your NuGet source. Check [this link](http://docs.nuget.org/docs/start-here/managing-nuget-packages-using-the-dialog) to see how adding NuGet source
+
+## Adding a new project
+- Add the [Service Management](#Adding-new-Service-Management-(RDFE)-project) or [Resource Management](#Adding-new-Resource-Manager-(CSM)-project) project
+- The new code should depend on the Commands.Common* projects only and if there are other external dependencies coming from a project in old code please contact us back to sort this out.
+- The project should not have a direct dependency on the storage SDK and should rely on Commands.Common.Storage
+- The cmdlets code must follow the convenience client convention (check Test-AzureResourceGroupTemplate cmdlet src code) meaning that the cmdlet src code file should minimum required business logic and just call the convenience client.
+- The scenario tests should be added in Commands.ScenarioTest and follow same convention that Resources have.
+- No need to have C# unit tests unless there is a need for deep testing a specific method in a class.
+- Upon submitting the PR 
+-- Make sure to record mocks for thee scenario tests and check-in them as well.
+-- Update the installer to include your files (use the BuildInstaller script in the Tools folder)
+-- Include the dll help file.  [CmdLet Help Doc](https://github.com/Azure/adx-documentation-pr/blob/master/CLIs/PowerShell/Tools/cmdlet-help-doc-editor.md)
+-- Update Changelog.txt in the root to include the change that was made
+
+## Adding new Service Management (RDFE) project
+When adding a new Service Management project please follow these guidelines:
+- Add new folder under ServiceManagement that have your service specific name. Use the same name that would be visible on the portal and do not use generic names.
+- Under the newly created folder create the corresponding cmdlets and test project following the same naming convention in `ManagedCache` folder projects.
+
+## Adding new Resource Manager (CSM) project
+When adding a new Resource Manager project please follow these guidelines:
+- Add new folder under ResourceManager that have your service specific name. Use the same name that would be visible on the portal and do not use generic names.
+- Under the newly created folder create the corresponding cmdlets and test project following the same naming convention in `Resource` folder projects.
+
 #### Setup for scenario tests
-##### Using AD (works for CSM and RDFE)
-- Set `TEST_CSM_ORGID_AUTHENTICATION` environment variable for CSM testing
-- Set `TEST_ORGID_AUTHENTICATION` environment variable for RDFE testing
+##### Using AD (works for Resource Manager and Service Manager)
+- Set `TEST_CSM_ORGID_AUTHENTICATION` environment variable for Resource Manager testing
+- Set `TEST_ORGID_AUTHENTICATION` environment variable for Service Manager testing
+- Both environment variables need to be set for the test framework to have success
 - Execute `tools\SetupHttpRecordEnv.ps1` to know how the environment variable contents are expected to be.
 
-##### Using Certificate (works for RDFE only)
+##### Using Certificate (works for Service Manager only)
 - In a Azure Storage, create a new container called `testcredentials-production`
 - upload these three files there:
     - `default.publishsettings`: that's publish settings file used in the tests
@@ -56,7 +83,6 @@ Create these environment variables for the AD scenario tests:
  - AZURE_SERVICE_PRINCPAL should be a service principal – an application defined in the subscription’s tenant – that has management access to the subscription (or at least to a resource group in the tenant). `AZURE_SERVICE_PRINCIPAL=UserId=<UserGuid>;Password=<password>;AADTenant=<TenantGuid>;SubscriptionId=<SubscriptionId>`
 
 #### Recording/Running tests
-- Finish what is in section [Running scenario tests](#running-scenario-tests)
 - Execute `tools\SetupHttpRecordEnv.ps1`
 - Run the test and make sure that you got a generated *.json file that matches the test name in the bin folder under *SessionRecords* folder
 - Copy *SessionRecords* folder inside the test project and add all *.json files in Visual Studio setting "Copy to Output Directory" property to "Copy if newer"
@@ -135,32 +161,6 @@ It's recommended to enable verbose as it's enabled by default when using Azure P
     // Alternatively call helper.SetupSomeOfManagementClients(...) if not all clients can be pre-initialized
     // Any client not passed in to this method will not be recorded
   ```
-See https://github.com/Azure/azure-powershell/blob/dev/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests/ResourcesTestsBase.cs for an example of the above setup.
-
-## Preliminary Steps for adding new project (RDFE or CSM):
-- Add azure-sdk-internal (https://www.myget.org/F/azure-sdk-internal/) feed to your NuGet source. Check [this link](http://docs.nuget.org/docs/start-here/managing-nuget-packages-using-the-dialog) to see how adding NuGet source
-
-## Adding new Service Management (RDFE) project
-When adding a new Service Management project please follow these guidelines:
-- Add new folder under ServiceManagement that have your service specific name. Use the same name that would be visible on the portal and do not use generic names.
-- Under the newly created folder create the corresponding cmdlets and test project following the same naming convention in `ManagedCache` folder projects.
-- The new code should depend on the Commands.Common* projects only and if there are other external dependencies coming from a project in old code please contact us back to sort this out.
-- The project should not have a direct dependency on the storage SDK and should rely on Commands.Common.Storage
-- The cmdlets code must follow the convenience client convention (check Test-AzureResourceGroupTemplate cmdlet src code) meaning that the cmdlet src code file should minimum required business logic and just call the convenience client.
-- The scenario tests should be added in Commands.ScenarioTest and follow same convention that Resources have.
-- Upon submitting the PR make sure to record mocks for thee scenario tests and check-in them as well.
-- No need to have C# unit tests unless there is a need for deep testing ti a specific method in a class.
-
-## Adding new Resource Manager (CSM) project
-When adding a new Resource Manager project please follow these guidelines:
-- Add new folder under ResourceManager that have your service specific name. Use the same name that would be visible on the portal and do not use generic names.
-- Under the newly created folder create the corresponding cmdlets and test project following the same naming convention in `Resource` folder projects.
-- The new code should depend on the Commands.Common* projects only and if there are other external dependencies coming from a project in old code please contact us back to sort this out.
-- The project should not have a direct dependency on the storage SDK and should rely on Commands.Common.Storage
-- The cmdlets code must follow the convenience client convention (check Test-AzureResourceGroupTemplate cmdlet src code) meaning that the cmdlet src code file should minimum required business logic and just call the convenience client.
-- The scenario tests should be added in Commands.ScenarioTest and follow same convention that Resources have.
-- Upon submitting the PR make sure to record mocks for thee scenario tests and check-in them as well.
-- No need to have C# unit tests unless there is a need for deep testing ti a specific method in a class.
 
 ## Misc
 ### Understanding piping
