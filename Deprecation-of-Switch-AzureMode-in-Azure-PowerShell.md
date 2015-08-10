@@ -1,10 +1,10 @@
 ## Executive Summary
 ### What is Changing:
-Azure PowerShell team is removing Switch-AzureMode, which will be a breaking change to create a solid foundation for the future of Azure PowerShell. The changes are as follows and are targeted for release on 9/25/2015.
+Azure PowerShell team is removing [Switch-AzureMode](https://msdn.microsoft.com/en-us/library/Dn722470.aspx), which will be a breaking change to create a solid foundation for the future of Azure PowerShell. The changes are as follows and are targeted for release on 9/25/2015.
 - Remove Switch-AzureMode remove modal behavior from Azure PowerShell
 - Decompose AzureResourceManager module into component modules by service and functionality (management vs data plane by service)
 - Rename cmdlets in AzureResourceManager module from [Verb]-Azure[Noun] to [Verb]-AzureRM[Noun]
-- Distribute Azure and AzureResourceManager modules via PowerShell Gallery
+- Distribute Azure and AzureResourceManager modules via [PowerShell Gallery](https://www.powershellgallery.com/)
 - Adding automated documentation submission to content team for publication (MSDN) upon release for all modules
 
 ### Why it is Changing:
