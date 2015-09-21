@@ -1,6 +1,6 @@
 ## Executive Summary
 ### What is Changing:
-Azure PowerShell team is removing [Switch-AzureMode](https://msdn.microsoft.com/en-us/library/Dn722470.aspx), which will be a breaking change to create a solid foundation for the future of Azure PowerShell. The changes are as follows and are targeted for release on 9/25/2015.
+Azure PowerShell team is removing [Switch-AzureMode](https://msdn.microsoft.com/en-us/library/Dn722470.aspx), which will be a breaking change to create a solid foundation for the future of Azure PowerShell. The changes are as follows and are targeted for release on 10/01/2015.
 - Remove Switch-AzureMode remove modal behavior from Azure PowerShell
 - Decompose AzureResourceManager module into component modules by service and functionality (management vs data plane by service)
 - Rename cmdlets in AzureResourceManager module from [Verb]-Azure[Noun] to [Verb]-AzureRM[Noun]
@@ -16,7 +16,7 @@ Azure PowerShell has received strong criticism for its modal / stateful behavior
 - Scripts can run unchanged in Azure Automation.
 - Documentation will be up-to-date with each release.
 - Breaking change for all users currently targeting Azure Resource Manager.
-- Content on Azure.com, MSDN and others needs updated prior to 9/25/2015.
+- Content on Azure.com, MSDN and others needs updated prior to 10/01/2015.
 
 ## What Is Switch-AzureMode And Why Are We Deprecating It?
 
