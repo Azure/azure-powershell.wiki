@@ -217,4 +217,4 @@ For more information on piping, see the following links:
 #### Publish to PowerShell gallery
 - To publish cmdlets module to official gallery, use [powershell-publish](http://azuresdkci.cloudapp.net/view/1-AzurePowerShell/job/powershell-publish/)
 - To publish cmdlets module to test gallery site, use [powershell-publish-test](http://azuresdkci.cloudapp.net/view/1-AzurePowerShell/job/powershell-publish-test/)
-- To create signed module package. w/o publish use [powershell-sign](http://azuresdkci.cloudapp.net/view/1-AzurePowerShell/job/powershell-publish-test/)
+- To create signed module package. w/o publish use [powershell-sign](http://azuresdkci.cloudapp.net/view/1-AzurePowerShell/job/powershell-sign/)
