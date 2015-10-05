@@ -3,7 +3,7 @@
 Azure PowerShell team is removing [Switch-AzureMode](https://msdn.microsoft.com/en-us/library/Dn722470.aspx), which will be a breaking change to create a solid foundation for the future of Azure PowerShell. The changes are as follows and are targeted for release on Oct. 8th of 2015.
 - Remove Switch-AzureMode remove modal behavior from Azure PowerShell
 - Decompose AzureResourceManager module into component modules by service and functionality (management vs data plane by service)
-- Rename cmdlets in AzureResourceManager module from [Verb]-Azure[Noun] to [Verb]-AzureRM[Noun]
+- Rename cmdlets in AzureResourceManager module from [Verb]-Azure[Noun] to [Verb]-AzureRm[Noun]
 - Distribute Azure and AzureResourceManager modules via [PowerShell Gallery](https://www.powershellgallery.com/)
 - Adding automated documentation submission to content team for publication (MSDN) upon release for all modules
 
@@ -47,14 +47,14 @@ With the deprecation of Switch-AzureMode, the following changes are proposed.
 - **Module Decomposition**
  - AzureResourceManager module will be broken up into component modules by service and function (management vs. data plane)
  - Management Examples:
-    - AzureRMCompute (contains compute mgmt. cmdlets)
-    - AzureRMStorage (contains storage mgmt. cmdlets)
+    - AzureRM.Compute (contains compute mgmt. cmdlets)
+    - AzureRM.Storage (contains storage mgmt. cmdlets)
  - Data Plane Example:
-    - AzureStorage (contains cmdlets for accessing storage)
+    - Azure.Storage (contains cmdlets for accessing storage)
 - **Cmdlet Rename**
- - All cmdlets under Azure Resource Management modules will be renamed to fit the following format: [Verb]-AzureRM[Noun]
+ - All cmdlets under Azure Resource Management modules will be renamed to fit the following format: [Verb]-AzureRm[Noun]
  - Example:
-    - New-AzureVm becomes New-AzureRMVm
+    - New-AzureVm becomes New-AzureRmVm
 - **Distribution Improvements**
  - PowerShell Gallery and WebPI will be used to distribute Azure PowerShell and all of its component modules.
  - This will enable quicker, independent releases much like the way Azure SDK for .Net is able to release individual NuGet packages rather than one large installer.
@@ -75,7 +75,7 @@ These changes will affect a large number of users and have the potential to brea
 
 via [@MattAllison in #428](https://github.com/Azure/azure-powershell/issues/428#issuecomment-112912219)
 
-> I agree. Moving the arm cmdlets to the "AzureRM"-prefix will cause the least amount of disruption of current scripts. I would move quickly tho, as some customers have no doubt already started using arm cmdlets.
+> I agree. Moving the arm cmdlets to the "AzureRm"-prefix will cause the least amount of disruption of current scripts. I would move quickly tho, as some customers have no doubt already started using arm cmdlets.
 
 via [@trondhindenes in #428](https://github.com/Azure/azure-powershell/issues/428#issuecomment-120829048)
 
@@ -89,7 +89,7 @@ via [@doctordns in #428](https://github.com/Azure/azure-powershell/issues/428#is
 
 The Switch-AzureMode method of Azure (ASM) and Azure Resource Manager (ARM) module use did not work in Azure’s Automation service, leading to a lack of ARM adoption in the service. The Azure PowerShell changes proposed above, along with proposed changes to Azure Automation, will make use of ASM and ARM cmdlets side by side in Azure Automation much simpler. The following change to Azure Automation is proposed:
 
-- Azure Automation will ship out of the box the new ARM-management and data-plane modules discussed above (AzureRMCompute, AzureRMStorage, AzureStorage, etc). Since the ARM-management modules use new cmdlet names (ex: “New-AzureRMVm”), they should not conflict with the Azure (ASM) cmdlets already shipping in the service.
+- Azure Automation will ship out of the box the new ARM-management and data-plane modules discussed above (AzureRM.Compute, AzureRM.Storage, Azure.Storage, etc). Since the ARM-management modules use new cmdlet names (ex: “New-AzureRmVm”), they should not conflict with the Azure (ASM) cmdlets already shipping in the service.
 
 ## The Timeline For These Changes
 
