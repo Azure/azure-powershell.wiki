@@ -16,15 +16,12 @@ Change machine's PowerShell execution policy to `Unrestricted` (see [this](http:
 Option #1, Automatically install prerequisites by executing tools\Build.ps1
 
 Option #2, or do it manually by installing these:
-- Install [Windows Azure SDK](http://www.windowsazure.com/en-us/develop/net/)
-- Install [Python 2.7 x86](http://www.python.org/ftp/python/2.7.3/python-2.7.3.msi)
-- Install [Django](https://www.djangoproject.com/download/)
 - Install [Wix 3.8](http://wix.codeplex.com/downloads/get/762937)
 - Make sure that git.exe and wix bin folder are in you `PATH` environment variable.
 - Set environment variable `EnableNuGetPackageRestore` to value `true`
 
 ### Build the solution
-- Execute tools\Build.ps1
+- msbuild build.proj
 
 ### Run unit tests
 - Read the next section to setup environment variables required to run scenario tests.
@@ -41,10 +38,10 @@ Option #2, or do it manually by installing these:
 - The scenario tests should be added in Commands.ScenarioTest and follow same convention that Resources have.
 - No need to have C# unit tests unless there is a need for deep testing a specific method in a class.
 - Upon submitting the PR 
--- Make sure to record mocks for thee scenario tests and check-in them as well.
--- Update the installer to include your files (use the BuildInstaller script in the Tools folder)
--- Include the dll help file.  [CmdLet Help Doc](https://github.com/Azure/adx-documentation-pr/blob/master/CLIs/PowerShell/Tools/cmdlet-help-doc-editor.md)
--- Update Changelog.txt in the root to include the change that was made
+  - Make sure to record mocks for the scenario tests and check them in as well.
+  - Update the installer to include your files [see instructions](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-PowerShell-Developer-Guide/_edit#updating-the-installer).
+  - Include the dll help file.  [CmdLet Help Doc](https://github.com/Azure/adx-documentation-pr/blob/master/CLIs/PowerShell/Tools/cmdlet-help-doc-editor.md)
+  - Update Changelog.txt in the root to include the change that was made
 
 ## Adding new Service Management (RDFE) project
 When adding a new Service Management project please follow these guidelines:
@@ -55,6 +52,26 @@ When adding a new Service Management project please follow these guidelines:
 When adding a new Resource Manager project please follow these guidelines:
 - Add new folder under ResourceManager that have your service specific name. Use the same name that would be visible on the portal and do not use generic names.
 - Under the newly created folder create the corresponding cmdlets and test project following the same naming convention in `Resource` folder projects.
+
+## Updating the installer
+- The installer should be updated whenever new files are added or file paths are changed.
+- To regenerate the installer wxi file, follow these steps:
+  - Ensure that the Wix tools bin folder (and heat.exe) are on the path
+  - set the environment variable ```AzurePSRoot``` to the path to your local clone of azure-powershell:
+```
+> set AzurePSRoot=c:\repo\azure-powershell
+```
+  - build the cmdlets.  
+```
+> msbuild build.proj
+```
+   This builds both the cmdlets and the installer - if your changes have removed or renamed files previously contained in the installer, the installer build may fail. In this case, you can ignore installer build failures.
+  - generate the new wxi file using the ```generate.ps1``` powershell script 
+```
+> powershell .\tools\installer\generate.ps1 <BUILDCONFIG>
+```
+   where ```BuildConfig``` is ```DEBUG``` or ```RELEASE```, depending on which build configuration you are using.
+  - verify that the changes look correct using ```git diff```.  Often unintended changes will happen if your repository is not clean.  If this occurs, revert the wxi file change, commit all other changes and use ```git clean -xdf``` to wipe out all untracked filesfrom your git clone
 
 #### Setup for scenario tests
 ##### Using AD (works for Resource Manager and Service Manager)
