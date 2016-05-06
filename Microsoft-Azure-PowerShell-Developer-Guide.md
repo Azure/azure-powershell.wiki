@@ -53,6 +53,9 @@ When adding a new Resource Manager project please follow these guidelines:
 - Add new folder under ResourceManager that have your service specific name. Use the same name that would be visible on the portal and do not use generic names.
 - Under the newly created folder create the corresponding cmdlets and test project following the same naming convention in `Resource` folder projects.
 
+## [Adding help content] (https://github.com/Azure/adx-documentation-pr/blob/master/clis/powershell/tools/cmdlet-help-doc-editor.md)
+This content is available for Microsoft employees only. 
+
 ## Updating the installer
 - The installer should be updated whenever new files are added or file paths are changed.
 - To regenerate the installer wxi file, follow these steps:
