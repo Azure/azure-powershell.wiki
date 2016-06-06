@@ -40,7 +40,7 @@ Option #2, or do it manually by installing these:
 - Upon submitting the PR 
   - Make sure to record mocks for the scenario tests and check them in as well.
   - Update the installer to include your files [see instructions](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-PowerShell-Developer-Guide/_edit#updating-the-installer).
-  - Include the dll help file.  [CmdLet Help Doc](https://github.com/Azure/adx-documentation-pr/blob/master/CLIs/PowerShell/Tools/cmdlet-help-doc-editor.md)
+  - Include the dll help file.  [CmdLet Help Doc](https://github.com/Azure/adx-documentation-pr/blob/master/clis/powershell/tools/cmdlet-help-doc-editor.md)
   - Update Changelog.txt in the root to include the change that was made
 
 ## Adding new Service Management (RDFE) project
