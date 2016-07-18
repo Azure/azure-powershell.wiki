@@ -26,7 +26,7 @@ Option #2, or do it manually by installing these:
 - Execute tools\RunCheckInTests.ps1
 
 ## Adding a new project
-- Add the [Service Management](#Adding-new-Service-Management-(RDFE)-project) or [Resource Management](#Adding-new-Resource-Manager-(CSM)-project) project
+- Add the [Service Management](#Adding-new-Service-Management-(RDFE)-project) or [Resource Management](#adding-new-resource-manager-csm-project) project
 - The new code should depend on the Commands.Common* projects only and if there are other external dependencies coming from a project in old code please contact us back to sort this out.
 - The project should not have a direct dependency on the storage SDK and should rely on Commands.Common.Storage
 - The cmdlets code must follow the convenience client convention (check Test-AzureResourceGroupTemplate cmdlet src code) meaning that the cmdlet src code file should minimum required business logic and just call the convenience client.
