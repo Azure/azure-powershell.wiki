@@ -3,8 +3,7 @@ A normal git geek can [clone](http://gitref.org/creating/) the repo.
 
 ## Configuring Visual Studio
 ### Development Environment
-- You need to have this environment variable setup `EnableNuGetPackageRestore=true`
-- Use Visual Studio 2013 (never use 2012 as the build may fail)
+- You can use Visual Studio 2015, 2013 (never use 2012 as the build may fail)
 
 ## Prerequisites
 ### Change PowerShell execution policy
@@ -18,7 +17,6 @@ Option #1, Automatically install prerequisites by executing tools\Build.ps1
 Option #2, or do it manually by installing these:
 - Install [Wix 3.8](http://wix.codeplex.com/downloads/get/762937)
 - Make sure that git.exe and wix bin folder are in you `PATH` environment variable.
-- Set environment variable `EnableNuGetPackageRestore` to value `true`
 
 ### Build the solution
 - msbuild build.proj
