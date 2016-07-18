@@ -25,9 +25,6 @@ Option #2, or do it manually by installing these:
 - Read the next section to setup environment variables required to run scenario tests.
 - Execute tools\RunCheckInTests.ps1
 
-## Preliminary Steps for adding new project (Service Manager or Resource Manager):
-- Add azure-sdk-internal (https://www.myget.org/F/azure-sdk-internal/) feed to your NuGet source. Check [this link](http://docs.nuget.org/docs/start-here/managing-nuget-packages-using-the-dialog) to see how adding NuGet source
-
 ## Adding a new project
 - Add the [Service Management](#Adding-new-Service-Management-(RDFE)-project) or [Resource Management](#Adding-new-Resource-Manager-(CSM)-project) project
 - The new code should depend on the Commands.Common* projects only and if there are other external dependencies coming from a project in old code please contact us back to sort this out.
