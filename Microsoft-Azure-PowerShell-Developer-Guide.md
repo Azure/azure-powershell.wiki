@@ -12,36 +12,31 @@ Change machine's PowerShell execution policy to `Unrestricted` (see [this](http:
 - C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
 
 ### Install Prerequisites
-Option #1, Automatically install prerequisites by executing tools\Build.ps1
-
-Option #2, or do it manually by installing these:
 - Install [Wix 3.8](http://wix.codeplex.com/downloads/get/762937)
 - Make sure that git.exe and wix bin folder are in you `PATH` environment variable.
 
 ### Build the solution
-- msbuild build.proj
+Option #1, 
+- Run tools\Build.ps1
+Option #2,
+- Manually set all the environment variables 
+- Run msbuild build.proj
 
 ### Run unit tests
-- Read the next section to setup environment variables required to run scenario tests.
 - Execute tools\RunCheckInTests.ps1
 
 ## Adding a new project
-- Add the [Service Management](#adding-new-service-management-rdfe-project) or [Resource Management](#adding-new-resource-manager-csm-project) project
+- Add the [Resource Management](#adding-new-resource-manager-csm-project) project
 - The new code should depend on the Commands.Common* projects only and if there are other external dependencies coming from a project in old code please contact us back to sort this out.
 - The project should not have a direct dependency on the storage SDK and should rely on Commands.Common.Storage
-- The cmdlets code must follow the convenience client convention (check Test-AzureResourceGroupTemplate cmdlet src code) meaning that the cmdlet src code file should minimum required business logic and just call the convenience client.
+- The cmdlets code must follow the convenience client convention (check Test-AzureResourceGroupTemplate cmdlet src code) meaning that the cmdlet src code file should have minimum required business logic and just call the convenience client.
 - The scenario tests should be added in Commands.ScenarioTest and follow same convention that Resources have.
 - No need to have C# unit tests unless there is a need for deep testing a specific method in a class.
 - Upon submitting the PR 
   - Make sure to record mocks for the scenario tests and check them in as well.
-  - Update the installer to include your files [see instructions](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-PowerShell-Developer-Guide/_edit#updating-the-installer).
+  - Update the installer to include your files [see instructions](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-PowerShell-Developer-Guide/#updating-the-installer).
   - Include the dll help file.  [CmdLet Help Doc](https://github.com/Azure/adx-documentation-pr/blob/master/clis/powershell/tools/cmdlet-help-doc-editor.md)
   - Update Changelog.txt in the root to include the change that was made
-
-## Adding new Service Management (RDFE) project
-When adding a new Service Management project please follow these guidelines:
-- Add new folder under ServiceManagement that have your service specific name. Use the same name that would be visible on the portal and do not use generic names.
-- Under the newly created folder create the corresponding cmdlets and test project following the same naming convention in `ManagedCache` folder projects.
 
 ## Adding new Resource Manager (CSM) project
 When adding a new Resource Manager project please follow these guidelines:
@@ -52,7 +47,7 @@ When adding a new Resource Manager project please follow these guidelines:
 [This content is available for Microsoft employees only.](https://github.com/Azure/adx-documentation-pr/blob/master/clis/powershell/tools/cmdlet-help-doc-editor.md)
 
 ## Updating the installer
-- The installer should be updated whenever new files are added or file paths are changed.
+- The installer should be updated whenever a library dependency is added/removed from your project module or file paths are changed.
 - To regenerate the installer wxi file, follow these steps:
   - Ensure that the Wix tools bin folder (and heat.exe) are on the path
   - set the environment variable ```AzurePSRoot``` to the path to your local clone of azure-powershell:
@@ -69,7 +64,7 @@ When adding a new Resource Manager project please follow these guidelines:
 > powershell .\tools\installer\generate.ps1 <BUILDCONFIG>
 ```
    where ```BuildConfig``` is ```DEBUG``` or ```RELEASE```, depending on which build configuration you are using.
-  - verify that the changes look correct using ```git diff```.  Often unintended changes will happen if your repository is not clean.  If this occurs, revert the wxi file change, commit all other changes and use ```git clean -xdf``` to wipe out all untracked filesfrom your git clone
+  - verify that the changes look correct using ```git diff```.  Often unintended changes will happen if your repository is not clean.  If this occurs, revert the wxi file change, commit all other changes and use ```git clean -xdf``` to wipe out all untracked files from your git clone
 
 #### Setup for scenario tests
 ##### Using AD (works for Resource Manager and Service Manager)
@@ -92,10 +87,10 @@ When adding a new Resource Manager project please follow these guidelines:
 
 #### AD Scenario Tests
 Create these environment variables for the AD scenario tests:
- - AZURE_LIVEID should be a UserId and Password for a valid liveid account. `AZURE_LIVEID=UserId=<user@hotmail.com>;Password=<Password>`
+ - AZURE_LIVEID should be a UserId and Password for a valid LiveId account. `AZURE_LIVEID=UserId=<user@hotmail.com>;Password=<Password>`
  - AZURE_ORGID_FPO should be an orgid and password for an account that does not have any subscriptions or role assignments associated with it. It is supposed to be a foreign principal in your current tenant. `AZURE_ORGID_FPO=UserId=<user@orgid.com>;Password=<Password>`
  - AZURE_ORGID_ONE_TENANT_ONE_SUBSCRIPTION should be an account that is in a single tenant and has access to the subscription managed by that AD tenant. `AZURE_ORGID_ONE_TENANT_ONE_SUBSCRIPTION=UserId=<user@orgid.com>;Password=<Password>;SubscriptionId=<SubscriptionId>;AADAuthEndpoint=https://login.windows.net/`
- - AZURE_SERVICE_PRINCPAL should be a service principal – an application defined in the subscription’s tenant – that has management access to the subscription (or at least to a resource group in the tenant). `AZURE_SERVICE_PRINCIPAL=UserId=<UserGuid>;Password=<password>;AADTenant=<TenantGuid>;SubscriptionId=<SubscriptionId>`
+ - AZURE_SERVICE_PRINCIPAL should be a service principal – an application defined in the subscription’s tenant – that has management access to the subscription (or at least to a resource group in the tenant). `AZURE_SERVICE_PRINCIPAL=UserId=<UserGuid>;Password=<password>;AADTenant=<TenantGuid>;SubscriptionId=<SubscriptionId>`
 
 #### Recording/Running tests
 - Execute `tools\SetupHttpRecordEnv.ps1`
@@ -113,7 +108,7 @@ Create these environment variables for the AD scenario tests:
 - Assuming the Debug page is opened, go to **Start Options**
 - In _Command line arguments_ type this command
 ```
--NoExit -Command "Import-Module <Modules to import>"
+-NoExit -Command "Import-Module <Full path of the modules to import>"
 ```
 - For example this command loads module manifest:
 ```
@@ -222,14 +217,14 @@ For more information on piping, see the following links:
 * About about piping and the pipeline : http://technet.microsoft.com/en-us/library/ee176927.aspx
 * Piping in cmdlets: http://msdn.microsoft.com/en-us/library/cc303698.aspx 
 
-#### Getting a MAML generated lib used in Azure PowerShell
-- Create/Update specs project in the specs repo and send pull request
-- Wait until it gets merged and then publish it using [this job](http://azuresdkci.cloudapp.net/view/3-Hydra/job/publish-hydra-specs-pr/build?delay=0sec). Note that you need to provide your package name
-- Update the corresponding MAML lib and send pull request to [.NET SDK repo](https://github.com/Azure/azure-sdk-for-net)
-- Wait until it gets merged and then publish the MAML package using [this job](http://azuresdkci.cloudapp.net/view/2-MAML/job/publish-azure-sdk-for-net/build?delay=0sec). Make sure that when you publish it's safe for other MAML libs
+#### Getting a .Net SDK generated lib used in Azure PowerShell
+- Create/Update specs project in the specs repo ([Hydra Specs](https://github.com/Azure/hydra-specs-pr) or [Swagger Spec](https://github.com/Azure/azure-rest-api-specs)) and send pull request
+- Update the corresponding .Net SDK lib and send pull request to [.NET SDK repo](https://github.com/Azure/azure-sdk-for-net)
+- Send pull request with both PR to Azure Code Review DL.
+- Wait until it gets merged and then publish the .Net SDK package using [this job](http://azuresdkci.cloudapp.net/view/2-.NET%20SDK/job/sdk-for-net-publish/). Make sure that you specified scope to your package only.
 - Now you can use the published lib in Azure PowerShell by consuming it as NuGet package
 
 #### Publish to PowerShell gallery
-- To publish cmdlets module to official gallery, use [powershell-publish](http://azuresdkci.cloudapp.net/view/1-AzurePowerShell/job/powershell-publish/)
-- To publish cmdlets module to test gallery site, use [powershell-publish-test](http://azuresdkci.cloudapp.net/view/1-AzurePowerShell/job/powershell-publish-test/)
+- To publish cmdlets module to official gallery, use [powershell-publish](http://azuresdkci.cloudapp.net/view/1-AzurePowerShell/job/ps-publish/)
+- To publish cmdlets module to test gallery site, use [powershell-publish-test](http://azuresdkci.cloudapp.net/view/1-AzurePowerShell/job/ps-pub-test/)
 - To create signed module package. w/o publish use [powershell-sign](http://azuresdkci.cloudapp.net/view/1-AzurePowerShell/job/powershell-sign/)
