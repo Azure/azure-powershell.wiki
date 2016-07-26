@@ -1,15 +1,19 @@
 ##Get it!
 A normal git geek can [clone](http://gitref.org/creating/) the repo.
 
+> **Tip:** Be aware that some paths in this repo are fairly long, so when cloning to a long local path, you may exceed the [Windows MAX_PATH](https://msdn.microsoft.com/en-us/library/windows/desktop/aa365247(v=vs.85).aspx#maxpath).
+
 ## Configuring Visual Studio
 ### Development Environment
 - You can use Visual Studio 2015, 2013 (never use 2012 as the build may fail)
 
 ## Prerequisites
 ### Change PowerShell execution policy
-Change machine's PowerShell execution policy to `Unrestricted` (see [this](http://technet.microsoft.com/en-us/library/ee176961.aspx) to know how to change it). Make sure that this change is applied to PowerShell.exe under System32 and SysWOW64:
-- C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
-- C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+Change machine's PowerShell execution policy to `Unrestricted` (see [this](http://technet.microsoft.com/en-us/library/ee176961.aspx) to know how to change it).
+
+> **IMPORTANT!** - Make sure that this change is applied to PowerShell.exe under System32 and SysWOW64:
+> - C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+> - C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
 
 ### Install Prerequisites
 - Install [Wix 3.8](http://wix.codeplex.com/downloads/get/762937)
