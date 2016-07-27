@@ -77,6 +77,11 @@ When adding a new Resource Manager project please follow these guidelines:
 - Both environment variables need to be set for the test framework to have success
 - Execute `tools\SetupHttpRecordEnv.ps1` to know how the environment variable contents are expected to be.
 
+> **Important!**
+>
+> 1. Be sure you've set the ExecutionPolicy to Unrestricted on both 32-bit and 64-bit PowerShell environments, as noted in the prerequisites at the top of this document.
+> 2. When recording tests, use an Organizational ID (e.g., `user@tenant.onmicrosoft.com`) that has appropriate permissions for your subscription.  Microsoft Accounts (Live IDs) are not supported.
+
 ##### Using Certificate (works for Service Manager only)
 - In a Azure Storage, create a new container called `testcredentials-production`
 - upload these three files there:
