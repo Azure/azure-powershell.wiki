@@ -22,6 +22,7 @@ Change machine's PowerShell execution policy to `Unrestricted` (see [this](http:
 ### Build the solution
 Option #1, 
 - Run tools\Build.ps1
+
 Option #2,
 - Manually set all the environment variables 
 - Run msbuild build.proj
