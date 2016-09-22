@@ -235,6 +235,6 @@ For more information on piping, see the following links:
 - Now you can use the published lib in Azure PowerShell by consuming it as NuGet package
 
 #### Publish to PowerShell gallery
-- To publish cmdlets module to official gallery, use [powershell-publish](http://azuresdkci.cloudapp.net/view/1-AzurePowerShell/job/ps-publish/)
-- To publish cmdlets module to test gallery site, use [powershell-publish-test](http://azuresdkci.cloudapp.net/view/1-AzurePowerShell/job/ps-pub-test/)
-- To create signed module package. w/o publish use [powershell-sign](http://azuresdkci.cloudapp.net/view/1-AzurePowerShell/job/powershell-sign/)
+- To publish cmdlets module to official gallery, contact the SDK team.
+- To publish cmdlets module to test gallery site, contect the SDK team.
+- To create signed module package use [powershell-sign](http://azuresdkci.cloudapp.net/view/1-AzurePowerShell/job/powershell-sign/)
