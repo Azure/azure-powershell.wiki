@@ -1,7 +1,7 @@
 Welcome to the azure-powershell wiki!
 
 # Contribute to Microsoft Azure PowerShell
-* [Microsoft Azure PowerShell Developer Guide](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-PowerShell-Developer-Guide)
+* [Microsoft Azure PowerShell Developer Guide](https://github.com/Azure/azure-powershell/wiki/Azure-Powershell-Developer-Guide)
 
 # Cmdlets
 * [Microsoft Azure Storage Cmdlets](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-Storage-Cmdlets)
