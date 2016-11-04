@@ -13,7 +13,8 @@
 1. Install Visual Studio 2015
 2. Install Git
 3. Install [Wix 3.8](http://wix.codeplex.com/downloads/get/762937)
-4. Set Powershell Execution policy to unrestricted (see [this](http://technet.microsoft.com/en-us/library/ee176961.aspx) to know how to change it).  
+4. Set Powershell Execution policy to unrestricted for the below two versions (see [this](http://technet.microsoft.com/en-us/library/ee176961.aspx) to know how to change it).  
+
 	> C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 	> C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
 
