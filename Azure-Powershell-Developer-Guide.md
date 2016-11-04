@@ -13,7 +13,7 @@
 1. Install Visual Studio 2015
 2. Install Git
 3. Install [Wix 3.8](http://wix.codeplex.com/downloads/get/762937)
-4. Set Powershell Execution policy to unrestricted (see [this](http://technet.microsoft.com/en-us/library/ee176961.aspx) to know how to change it).
+4. Set Powershell Execution policy to unrestricted (see [this](http://technet.microsoft.com/en-us/library/ee176961.aspx) to know how to change it).  
 	> C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 	> C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
 
@@ -27,7 +27,7 @@ git clone git@github.com:Azure/azure-powershell.git (this is just an example usi
 	1. To know all the available cmdlets, execute `Get-Commands -Module Repo-Tasks` 
 4. More information on [Repo-Tasks module](https://github.com/Azure/azure-powershell/blob/dev/documentation/Repo-Tasks-Module.md)
 
-Alternatively you can launch VS Developer Command Prompt 2015
+Alternatively you can launch VS Developer Command Prompt 2015  
 To do a full build execute
 > msbuild build.proj
 
