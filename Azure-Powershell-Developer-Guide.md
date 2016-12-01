@@ -54,7 +54,9 @@ When adding a new Resource Manager project please follow these guidelines:
 - Under the newly created folder create the corresponding cmdlets and test project following the same naming convention in `Resource` folder projects.
 
 ## Adding help content
-[This content is available for Microsoft employees only.](https://github.com/Azure/adx-documentation-pr/blob/master/clis/powershell/tools/cmdlet-help-doc-editor.md)
+Azure PowerShell uses platyPS for generating help, and provides a set of cmdlets for generating markdown files, verifying help, and converted markdown files to appropriate MAML format PowerShell help files.
+
+For complete documentation, see [PlatyPS Help](https://github.com/Azure/azure-powershell/blob/dev/documentation/platyPSHelp-documentation.md) in the [Documentation](https://github.com/Azure/azure-powershell/blob/dev/documentation) folder
 
 ## Updating the installer
 - The installer should be updated whenever a library dependency is added/removed from your project module or file paths are changed.
