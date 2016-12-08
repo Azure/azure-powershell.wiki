@@ -21,7 +21,7 @@
 git clone git@github.com:Azure/azure-powershell.git (this is just an example using SSH)
 
 ## Build Environment
-1. Launch .\tools\PS-VSPrompt.lnk
+1. Double Click .\tools\PS-VSPrompt.lnk
 2. Import-Module .\tools\Repo-Tasks.psd1
 3. Execute `Start-Build` cmdlet to do a full build
 	1. To know all the available cmdlets, execute `Get-Commands -Module Repo-Tasks` 
