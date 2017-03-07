@@ -18,8 +18,8 @@ Sample of Connection String - DefaultEndpointsProtocol=https;AccountName=<MyAcco
 
 == Cmdlet List
 
-=== Create an Azure Storage Context with your Storage Credential - 
-=== New-AzureStorageContext
+=== Create an Azure Storage Context with your Storage Credential - <code>New-AzureStorageContext</code>
+```
 SYNTAX
 
 New-AzureStorageContext [-StorageAccountName] <String> [-StorageAccountKey] <String> [-Protocol <String>] [<CommonParameters>]
@@ -29,6 +29,7 @@ New-AzureStorageContext [-StorageAccountName] <String> -Anonymous [-Protocol <St
 New-AzureStorageContext -ConnectionString <String> [<CommonParameters>]
 
 New-AzureStorageContext –Local [<CommonParameters>]
+
 * Parameters
 
 –StorageAccount Name: specify the resource owner’s storage account name
@@ -48,9 +49,9 @@ New-AzureStorageContext -ConnectionString " DefaultEndpointsProtocol=https;Accou
 New-AzureStorageContext -Local
 
 New-AzureStorageContext -StorageAccountName <MyAccountName> -Anonymous
-
-=== Create Azure Storage Container -
-=== New-AzureStorageContainer
+```
+=== Create Azure Storage Container - <code>New-AzureStorageContainer</code>
+```
 SYNTAX
 
 New-AzureStorageContainer [-Name] <String> [[-Permission] <String>] [-Context <AzureStorageContext>] [<CommonParameters>]
@@ -81,9 +82,9 @@ New-AzureStorageContainer –Name testcontainer –Permission Blob
 Create a private container, no public read access
 
 New-AzureStorageContainer –Name testcontainer
-
-=== List Azure Storage Container –
-=== Get-AzureStorageContainer
+```
+=== List Azure Storage Container – <code>Get-AzureStorageContainer</code>
+```
 SYNTAX
 
 Get-AzureStorageContainer [[-Name] <String>] [-Context <AzureStorageContext>] [<CommonParameters>]
@@ -99,9 +100,9 @@ Get-AzureStorageContainer -Prefix <String> [-Context <AzureStorageContext>] [<Co
 List all the containers where the name starts with “test”
 
 Get-AzureStorageContainer -prefix test
-
-=== Remove Azure Storage Container –
-=== Remove-AzureStorageContainer
+```
+=== Remove Azure Storage Container – <code>Remove-AzureStorageContainer</code>
+```
 SYNTAX
 
 Remove-AzureStorageContainer [-Name] <String> [-Force] [-Context <AzureStorageContext>] [-WhatIf] [-Confirm] [<CommonParameters>]
@@ -121,9 +122,9 @@ Remove-AzureStorageContainer [-Name] <String> [-Force] [-Context <AzureStorageCo
 Remove all containers including the blobs from all container
 
 Get-AzureStorageContainer | Remove-AzureStorageContainer
-
-=== Configure the Public Access Level of Azure Storage Container-
-=== Set-AzureStorageContainerAcl
+```
+=== Configure the Public Access Level of Azure Storage Container - <code>Set-AzureStorageContainerAcl</code>
+```
 SYNTAX
 
 Set-AzureStorageContainerAcl [-Name] <String> [-Permission] <String> [-PassThru] [-Context <AzureStorageContext>] [<CommonParameters>]
@@ -139,9 +140,9 @@ Set-AzureStorageContainerAcl [-Name] <String> [-Permission] <String> [-PassThru]
 Set all the container’s public access level as Off so that anonymous user won’t be able to access
 
 Get-AzureStorageContainer | Set-AzureStorageContainerAcl –Permission Off
-
-=== List blobs from the container-
-=== Get-AzureStorageBlob
+```
+=== List blobs from the container - <code>Get-AzureStorageBlob</code>
+```
 SYNTAX
 
 Get-AzureStorageBlob [[-Blob] <String>] [-Container] <String> [-Context <AzureStorageContext>] [<CommonParameters>]
@@ -156,9 +157,9 @@ Get-AzureStorageBlob [-Prefix <String>] [-Container] <String> [-Context <AzureSt
 List all blobs from all containers
 
 Get-AzureStorageContainer | Get-AzureStorageBlob
-
-=== Remove Azure Storage Blob -
-=== Remove-AzureStorageBlob
+```
+=== Remove Azure Storage Blob - <code>Remove-AzureStorageBlob</code>
+```
 SYNTAX
 
 Remove-AzureStorageBlob [-Blob] <String> [-Container] <String> [-DeleteSnapshot] [-Force] [-Context <AzureStorageContext>] [<CommonParameters>]
@@ -176,9 +177,9 @@ Remove-AzureStorageBlob -CloudBlobContainer <CloudBlobContainer> [-Blob] <String
 Remove all blobs from all containers including snapshots
 
 Get-AzureStorageContainer | Get-AzureStorageBlob | Remove-AzureStorageBlob –DeleteSnapshot
-
-=== Upload files from local computer to Azure Storage as Blob-
-=== Set-AzureStorageBlobContent
+```
+=== Upload files from local computer to Azure Storage as Blob - <code>Set-AzureStorageBlobContent</code>
+```
 SYNTAX
 
 Set-AzureStorageBlobContent [-File] <String> [-Container] <String> [-Blob <String>] [-BlobType <String>] [-Properties <Hashtable>] [-Metadata <Hashtable>] [-ConcurrentTaskCount <Int32>] [-Force] [-Context <AzureStorageContext>] [<CommonParameters>]
@@ -211,9 +212,9 @@ Set-AzureStorageBlobContent -File C:\foo\1.txt -Container testcontainer -Blob ne
 Upload all files from c:\foo to testcontainer with 16 concurrent network calls
 
 ls c:\foo | Set-AzureStorageBlobContent –Container testcontainer –ConcurrentTaskCount 16
-
-=== Download blobs from Azure Storage to local computer - 
-=== Get-AzureStorageBlobContent
+```
+=== Download blobs from Azure Storage to local computer - <code>Get-AzureStorageBlobContent</code>
+```
 SYNTAX
 
 Get-AzureStorageBlobContent [-Blob] <String> [-Container] <String> [-Destination <String>] [-CheckMd5] [-ConcurrentTaskCount <Int32>] [-Force] [-Context <AzureStorageContext>] [<CommonParameters>]
@@ -233,9 +234,9 @@ Get-AzureStorageBlobContent -CloudBlobContainer <CloudBlobContainer> [-Blob] <St
 Download all files from testcontainer to c:\foo
 
 Get-AzureStorageBlob -Container testcontainer | Get-AzureStorageBlobContent -Destination c:\goo
-
-=== Start Blob Copy - 
-=== Start-CopyAzureStorageBlob
+```
+=== Start Blob Copy - <code>Start-CopyAzureStorageBlob</code>
+```
 SYNTAX
 
 Start-CopyAzureStorageBlob [-SrcBlob] <String> [-SrcContainer] <String> [-Context] <AzureStorageContext> -DestContainer <String> [-DestBlob <String>] [-Context <AzureStorageContext>] [-DestContext <AzureStorageContext>] [-Force] [<CommonParameters>]
@@ -303,9 +304,9 @@ Start-CopyAzureStorageBlob -srcuri <URI of a Public File> -destcontainer testcon
 Piping output from a disk to be copied
 
 (Get-Azuredisk -DiskName 'myosdisk').MediaLink.ToString() | Start-CopyAzureStorageBlob -Context $sourcecontext -DestContainer $destcontainer –DestContext $destcontext -DestBlob $destblobname
-
-=== Abort ongoing Blob Copy  - 
-=== Stop-CopyAzureStorageBlob
+```
+=== Abort ongoing Blob Copy - <code>Stop-CopyAzureStorageBlob</code>
+```
 SYNTAX
 
 Stop-CopyAzureStorageBlob [-Blob] <String> [-Container] <String> [-Force] [-CopyId <String>] [-Context <AzureStorageContext>] [<CommonParameters>]
@@ -323,9 +324,9 @@ Stop-CopyAzureStorageBlob -CloudBlobContainer <CloudBlobContainer> [-Blob] <Stri
 Stop the ongoing blob copy
 
 Stop-CopyAzureStorageBlob -Blob test.vhd –Container vhdcollection
-
-=== Get the copy state of ongoing Blob Copy - 
-=== Get-AzureStorageBlobCopyState
+```
+=== Get the copy state of ongoing Blob Copy - <code>Get-AzureStorageBlobCopyState</code>
+```
 SYNTAX
 
 Get-AzureStorageBlobCopyState [-Blob] <String> [-Container] <String> [-WaitForComplete] [-Context <AzureStorageContext>] [<CommonParameters>]
@@ -347,7 +348,7 @@ Copying multiple blobs in async mode and monitor their copy state
 $copiedBlobs = Get-AzureStorageBlob -Container container1 | Start-CopyAzureStorageBlob -DestContainer container2 
 
 $copiedBlobs | Get-AzureStorageBlobCopyState –WaitForComplete
-
+```
 
 == Troubleshooting
 
