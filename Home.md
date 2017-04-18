@@ -2,6 +2,7 @@ Welcome to the azure-powershell wiki!
 
 # Contribute to Microsoft Azure PowerShell
 * [Microsoft Azure PowerShell Developer Guide](https://github.com/Azure/azure-powershell/wiki/Azure-Powershell-Developer-Guide)
+* [PowerShell Cmdlet Design Guidelines](https://github.com/Azure/azure-powershell/wiki/PowerShell-Cmdlet-Design-Guidelines)
 
 # Cmdlets
 * [Microsoft Azure Storage Cmdlets](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-Storage-Cmdlets)
@@ -13,4 +14,4 @@ Welcome to the azure-powershell wiki!
 * [Microsoft Azure Active Directory](http://technet.microsoft.com/en-us/library/jj151815.aspx)
 * [Microsoft Azure Backup](http://technet.microsoft.com/en-us/library/hh770400.aspx)
 * [Microsoft Azure BizTalk](http://msdn.microsoft.com/en-us/library/Azure/dn232360.aspx)
-* [Microsoft Azure HDInsight] (http://www.microsoft.com/en-us/download/details.aspx?id=40724)
+* [Microsoft Azure HDInsight](http://www.microsoft.com/en-us/download/details.aspx?id=40724)
