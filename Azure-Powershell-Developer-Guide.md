@@ -30,10 +30,7 @@ The Azure PowerShell Developer Guide was created to help with the development an
         - [Recording/Running Tests](#recordingrunning-tests)
 - [After Development](#after-development)
 - [Misc](#misc)
-    - [Understanding Piping](#understanding-piping)
-	    - [Piping In](#piping-in)
-	    - [Piping Out](#piping-out)
-	- [Publish to PowerShell Gallery](#publish-to-powershell-gallery)
+    - [Publish to PowerShell Gallery](#publish-to-powershell-gallery)
 
 # Prerequisites
 
@@ -285,46 +282,6 @@ Create these environment variables for the AD scenario tests:
 Once all of your cmdlets have been created and the appropriate tests have been added, you can open a pull request in the Azure PowerShell repository to have your cmdlets added for the next release. Please make sure to read [CONTRIBUTING.md](https://github.com/Azure/azure-powershell/blob/dev/CONTRIBUTING.md) for more information on how to open a pull request, clean up commits, make sure appropriate files have been added/changed, and more.
 
 # Misc
-
-## Understanding Piping
-
-In PowerShell, cmdlets pipe objects between one another. Cmdlets should return objects, not text.
-
-For example, if you use Azure PowerShell cmdlets, you can do the following
-
-```
-Get-AzureRmEnvironment | Remove-AzureRmEnvironment
-```
-
-`Get-AzureRmEnvironment` will return a set of Environment objects, and those objects will be piped to `Remove-AzureRmEnvironment`, where they will be removed one-by-one.
-
-### Piping In
-
-As long as the property names of the objects getting returned from `Get-AzureRmEnvironment` match those of `Remove-AzureRmEnvironment`, and the properties of `Remove-AzureRmEnvironment` are properly annotated with the [ValueFromPipeline](#valuefrompipeline) attribute, then piping between them works.
-
-In this case, the implementation of `Get-AzureRmEnvironment` and `Remove-AzureRmEnvironment` includes a `Name` parameter, which is properly annotated as seen below:
-
-```cs
-[Parameter(Position = 0, Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = "The environment name.")]
-public string Name { get; set; }
-```
-
-[ValueFromPipelineByPropertyName](#valuefrompipelinebypropertyname) instructs PowerShell to try to match any objects coming in from the pipeline by the property name and type. If it finds a match, then the value will be plugged in. Multiple properties can be annotated in this way.
-
-### Piping Out
-
-To pipe out, you use the cmdlet's `WriteObject` method. This will then write the objects out to the pipeline. Below is an example of how this is done for `Get-AzureRmEnvironment`:
-
-```cs
-public override void ExecuteCmdlet()
-{
-    var profileClient = new RMProfileClient(AzureRmProfileProvider.Instance.Profile);
-    var result = profileClient.ListEnvironments(Name).Select(s => (PSAzureEnvironment)s).ToList();
-    WriteObject(result, enumerateCollection: true);
-}
-```
-
-For more information on piping, see the article ["Understanding the Windows PowerShell Pipeline"](https://msdn.microsoft.com/en-us/powershell/scripting/getting-started/fundamental/understanding-the-windows-powershell-pipeline).
 
 ## Publish to PowerShell Gallery
 
