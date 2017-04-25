@@ -178,9 +178,9 @@ To import modules automatically when debug has started, follow the below steps:
 
 All cmdlets that are created must have accompanying help that will be displayed when users execute the command `Get-Help <your cmdlet>`.
 
-Azure PowerShell uses platyPS for generating help, and proves a set of cmdlets for generating markdown help files for each cmdlet, verifying the help, and converting the markdown files to the appropriate MAML format PowerShell help file.
+Each cmdlet has a markdown file that contains the help content that is displayed in PowerShell; these markdown files are created (and maintained) using the platyPS module.
 
-For complete documentation, see [platyPS Help](https://github.com/Azure/azure-powershell/blob/dev/documentation/platyPSHelp-documentation.md) in the `documentation` folder.
+For complete documentation, see [`help-generation.md`](https://github.com/Azure/azure-powershell/blob/preview/documentation/help-generation.md) in the `documentation` folder.
 
 # Adding Tests
 
