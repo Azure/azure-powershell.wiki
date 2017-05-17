@@ -79,7 +79,8 @@ After cloning the repository to your local machine, you want to ensure that you 
 1. In the `tools` folder of the repository, double-click `PS-VSPrompt.lnk`
     - This will open up a terminal that acts as PowerShell and VS Developer Command Prompt
 2. Run `Import-Module .\Repo-Tasks.psd1`
-    - This will import a [module containing cmdlets and functions that help with miscellaneous environment tasks](https://github.com/Azure/azure-powershell/blob/dev/documentation/Repo-Tasks-Module.md)
+    - This will import a [module containing cmdlets and functions that help with miscellaneous environment tasks]
+(https://github.com/Azure/azure-powershell/blob/preview/documentation/Repo-Tasks-Module.md)
 3. Run the `Start-Build` cmdlet to do a full build of the project
     - This will build each of the individual projects in the repository
 
@@ -279,7 +280,7 @@ Create these environment variables for the AD scenario tests:
 
 # After Development
 
-Once all of your cmdlets have been created and the appropriate tests have been added, you can open a pull request in the Azure PowerShell repository to have your cmdlets added for the next release. Please make sure to read [CONTRIBUTING.md](https://github.com/Azure/azure-powershell/blob/dev/CONTRIBUTING.md) for more information on how to open a pull request, clean up commits, make sure appropriate files have been added/changed, and more.
+Once all of your cmdlets have been created and the appropriate tests have been added, you can open a pull request in the Azure PowerShell repository to have your cmdlets added for the next release. Please make sure to read [CONTRIBUTING.md](https://github.com/Azure/azure-powershell/blob/preview/CONTRIBUTING.md) for more information on how to open a pull request, clean up commits, make sure appropriate files have been added/changed, and more.
 
 # Misc
 
