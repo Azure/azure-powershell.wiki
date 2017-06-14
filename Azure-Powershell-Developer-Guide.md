@@ -75,6 +75,8 @@ git pull upstream dev
 
 ## Building the Environment
 
+_Note_: to build the environment locally, you will need `platyPS` install on your machine. Please see the [Prerequisites](#prerequisites) section for details on how to install this module.
+
 After cloning the repository to your local machine, you want to ensure that you can build the environment. To do so, follow the below steps:
 
 1. In the `tools` folder of the repository, double-click `PS-VSPrompt.lnk`
