@@ -80,8 +80,7 @@ After cloning the repository to your local machine, you want to ensure that you 
 1. In the `tools` folder of the repository, double-click `PS-VSPrompt.lnk`
     - This will open up a terminal that acts as PowerShell and VS Developer Command Prompt
 2. Run `Import-Module .\Repo-Tasks.psd1`
-    - This will import a [module containing cmdlets and functions that help with miscellaneous environment tasks]
-(https://github.com/Azure/azure-powershell/blob/preview/documentation/Repo-Tasks-Module.md)
+    - This will import a [module containing cmdlets and functions that help with miscellaneous environment tasks](https://github.com/Azure/azure-powershell/blob/preview/documentation/Repo-Tasks-Module.md)
 3. Run the `Start-Build` cmdlet to do a full build of the project
     - This will build each of the individual projects in the repository
 
