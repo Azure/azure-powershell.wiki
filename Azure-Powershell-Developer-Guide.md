@@ -180,12 +180,8 @@ Please check out the [PowerShell Cmdlet Design Guidelines](https://github.com/Az
 To import modules automatically when debug has started, follow the below steps:
 
 - In the **Debug** tab mentioned previously, go to **Start Options**
-- In _Command line arguments_, type the following command:
-    - `-NoExit -Command "Import-Module <Full path of the module to import>"`
-- For example, this command loads the module manifest
-    - `-NoExit -Command "Import-Module <Path to AzureRM.SERVICE.psd1>\AzureRM.SERVICE.psd1`
 - It's recommended to enable  verbose output
-    - `-NoExit -Command "Import-Module <Path to AzureRM.Service.psd1>\AzureRM.Service.psd1;$VerbosePreference='Continue'"`
+    - `-NoExit -Command "Import-Module <PATH_TO_REPO>/src/Package/Debug/ResourceManager/AzureResourceManager/AzureRM.Profile/AzureRM.Profile.psd1;Import-Module <PATH_TO_REPO>/src/Package/Debug/ResourceManager/AzureResourceManager/AzureRM.<SERVICE>/AzureRM.<SERVICE>.psd1;$VerbosePreference='Continue'"`
 
 ## Adding Help Content
 
