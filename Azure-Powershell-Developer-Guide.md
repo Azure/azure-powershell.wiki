@@ -67,10 +67,10 @@ You will now be able to create your own branches, commit changes, and push commi
 git remote add upstream https://github.com/Azure/azure-powershell.git
 ```
 
-Then, to pull changes from the **dev** branch in _Azure/azure-powershell_ into your local working branch, run the following command:
+Then, to pull changes from the **preview** branch in _Azure/azure-powershell_ into your local working branch, run the following command:
 
 ```
-git pull upstream dev
+git pull upstream preview
 ```
 
 ## Building the Environment
