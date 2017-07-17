@@ -180,7 +180,7 @@ Please check out the [PowerShell Cmdlet Design Guidelines](https://github.com/Az
 To import modules automatically when debug has started, follow the below steps:
 
 - In the **Debug** tab mentioned previously, go to **Start Options**
-- It's recommended to enable  verbose output
+- Import the Profile module, along with the module you are testing, by pasting the following in the **Command line arguments** box (_note_: you will have to update the <PATH_TO_REPO> and <SERVICE> values provided below):
     - `-NoExit -Command "Import-Module <PATH_TO_REPO>/src/Package/Debug/ResourceManager/AzureResourceManager/AzureRM.Profile/AzureRM.Profile.psd1;Import-Module <PATH_TO_REPO>/src/Package/Debug/ResourceManager/AzureResourceManager/AzureRM.<SERVICE>/AzureRM.<SERVICE>.psd1;$VerbosePreference='Continue'"`
 
 ## Adding Help Content
