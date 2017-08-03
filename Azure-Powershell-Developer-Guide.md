@@ -143,7 +143,7 @@ When adding a new ResourceManager project, please follow these guidelines:
 - The cmdlets code must follow the convenience client convention (check `Test-AzureResourceGroupTemplate` cmdlet source code) - meaning that the cmdlet source code file should have the minimum required business logic and should just call the convenience code
 - The scenario tests should be added in `Commands.ScenarioTest` and follow the same convention that `Resources` have
 - There is no need to have C# unit tests unless there is a need for deep testing a specific method in a class
-- Every test dll and corresponding _solution's_ parent directory should be added into ['tools/BuildPackagesTask/Microsoft.Azure.Build.Tasks/map.json'](https://github.com/Azure/azure-powershell/blob/SmartTester/tools/BuildPackagesTask/Microsoft.Azure.Build.Tasks/map.json). If the test needs to run always, include it's dll and corresponding _project's_ parent directory. 
+- Every test dll and corresponding _solution's_ parent directory should be added into ['TestMappings.json'](https://github.com/Azure/azure-powershell/blob/SmartTester/TestMappings.json). 
 
 ## Updating the Installer
 
