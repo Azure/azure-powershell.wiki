@@ -3,8 +3,8 @@
 ## Planned PowerShell Release Milestone
 > See [Release milestones](https://github.com/azure/azure-powershell/milestones)
 ## Service Release Details
-> Is this an Embargoed Preview, A Public Preview, or a General Release
-> What is the expected service release date
+> - Is this an Embargoed Preview, A Public Preview, or a General Release
+> - What is the expected service release date
 ## Contact Information
 > Main developer contact, PM contact, and any other party who should 
 > be included in a cmdlet review meeting
