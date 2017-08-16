@@ -6,8 +6,9 @@
 > - Is this an Embargoed Preview, A Public Preview, or a General Release
 > - What is the expected service release date
 ## Contact Information
-> Main developer contact, PM contact, and any other party who should 
-> be included in a cmdlet review meeting
+> - Main developer contacts [emails + github aliases]
+> - PM contact [email + github alias]
+> - Other people who should attend a code review [amail]
 
 ## High Level Scenarios
 > Describe how your feature is intended to be used by customers.
