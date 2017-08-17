@@ -15,12 +15,20 @@ The Azure PowerShell Developer Guide was created to help with the development an
     - [Contact](#contact)
 - [Setting Up a New Project](#setting-up-a-new-project)
     - [Getting Started](#getting-started)
-    - [Updating the Installer](#updating-the-installer)
+        - [Creating the Project](#creating-the-project)
+        - [Adding Project References](#adding-project-references)
+            - [`Commands.Common`](#commandscommon)
+            - [`Commands.Common.Authentication`](#commandscommonauthentication)
+            - [`Commands.Common.Authentication.Abstractions`](#commandscommonauthenticationabstractions)
+            - [`Commands.ResourceManager.Common`](#commandsresourcemanagercommon)
+            - [`Commands.ScenarioTests.Common`](#commandsscenariotestscommon)
+            - [Other projects](#other-projects)
 - [Creating Cmdlets](#creating-cmdlets)
     - [PowerShell Cmdlet Design Guidelines](#powershell-cmdlet-design-guidelines)  
     - [Enable Running PowerShell when Debugging](#enable-running-powershell-when-debugging)
         - [Importing Modules](#importing-modules)
     - [Adding Help Content](#adding-help-content)
+    - [Updating the Installer](#updating-the-installer)
 - [Adding Tests](#adding-tests)
     - [Scenario Tests](#scenario-tests)
         - [Adding Scenario Tests](#adding-scenario-tests)
@@ -77,7 +85,13 @@ git pull upstream preview
 
 _Note_: to build the environment locally, you will need `platyPS` install on your machine. Please see the [Prerequisites](#prerequisites) section for details on how to install this module.
 
-After cloning the repository to your local machine, you want to ensure that you can build the environment. To do so, follow the below steps:
+After cloning the repository to your local machine, you want to ensure that you can build the environment. To do so, launch `VS Developer Command Prompt` (which is installed with Visual Studio) and run the following command (from the root of the repository) to do a full build:
+
+```
+msbuild build.proj
+```
+
+Another way to build the project is by using the `Repo-Tasks` module found in the repository:
 
 1. In the `tools` folder of the repository, double-click `PS-VSPrompt.lnk`
     - This will open up a terminal that acts as PowerShell and VS Developer Command Prompt
@@ -86,13 +100,9 @@ After cloning the repository to your local machine, you want to ensure that you 
 3. Run the `Start-Build` cmdlet to do a full build of the project
     - This will build each of the individual projects in the repository
 
-Alternatively, you can launch `VS Developer Command Prompt` (which is installed with Visual Studio) and run the following command (from the root of the repository) to do a full build:
 
-```
-msbuild build.proj
-```
 
-### Skipping Help Generation
+### Skipping Help Generation During Build
 
 By default, we build the `dll-Help.xml` files (used to display the help content for cmdlets in PowerShell) from markdown using the `platyPS` module. Since this help generation step can take 10-15 minutes, we have added the ability to skip it as a part of the command line build process:
 
@@ -122,13 +132,20 @@ For more information about on-boarding a new library in the SDK for .NET reposit
 
 ## Design Review
 
-Before development, you must meet with the Azure PowerShell team to have a design review for your proposed PowerShell cmdlets. This will allow the team to get an understanding of the type of the cmdlets you are planning on adding, as well as provide any additional information you will need during development.
+Before development, you must meet with the Azure PowerShell team to have a design review for your proposed PowerShell cmdlets. We advise that this review is held no earlier than three weeks out from code complete of the release you want to ship the cmdlets with. For a small number of cmdlet changes and/or additions, an email containing the markdown files for the proposed changes is suggested. For a large number of changes and/or additions, a meeting is required with the Azure PowerShell team.
 
-## Contact
+Please email the **azdevxpsdr** alias to set up this review and include the following information:
+- Short description of the top-level scenarios
+- Proposed cmdlet syntax
+- Sample output of cmdlets
+
+We recommend using the `platyPS` module to easily generate markdown files that will contain the above information and including the files in the email.
+
+## Point of Contact
 
 You must provide a contact (Microsoft alias + GitHub alias) on your team that will be responsible for handling issues with your SDK and cmdlets, as well as open source contributions to your code.
 
-Also, you must have people on your team (who are involved with the SDKs) join the [Azure SDK slack channel](https://azuresdk.slack.com), and join the **adxsdkpartners** alias on idweb.
+Also, members of your team (who are involved with the SDKs) are advised to join the [Azure SDK slack channel](https://azuresdk.slack.com), and join the **adxsdkpartners** alias on idweb.
 
 # Setting Up a New Project
 
@@ -136,31 +153,66 @@ Also, you must have people on your team (who are involved with the SDKs) join th
 
 When adding a new ResourceManager project, please follow these guidelines:
 
-- Add a new folder under `src/ResourceManager` that will have your service specific name. Use the same name that would be visible on the portal, and do not use generic names
-- Under the newly created folder, create the corresponding cmdlets and test project, following the same naming convention in the `Resources` folder project
-- The new code should depend on the `Commands.Common` projects only, and if there are other external dependencies coming from a project in old code, please contact the Azure PowerShell team to sort this out
-- The project should not have a direct dependency on the Storage SDK - it should rely on `Commands.Common.Storage`
-- The cmdlets code must follow the convenience client convention (check `Test-AzureResourceGroupTemplate` cmdlet source code) - meaning that the cmdlet source code file should have the minimum required business logic and should just call the convenience code
-- The scenario tests should be added in `Commands.ScenarioTest` and follow the same convention that `Resources` have
-- There is no need to have C# unit tests unless there is a need for deep testing a specific method in a class
-- Every test dll and corresponding _solution's_ parent directory should be added into ['TestMappings.json'](https://github.com/Azure/azure-powershell/blob/SmartTester/TestMappings.json). 
+### Creating the Project
 
-## Updating the Installer
+Add a new folder under `src/ResourceManager` with your service specific name (_e.g.,_ `Compute`, `Sql`, `Websites`).
 
-The installer should be updated whenever a library dependency is added/removed from your project module, or file paths are changed.
+ Open Visual Studio 2015 and create a new project using `File > New > Project`, or <kbd>CTRL</kbd> + <kbd>SHIFT</kbd> + <kbd>N</kbd>. Under `Templates > Visual C#`, select the `Class Library` project (not the `.NET Core` version), name it after your service (_e.g.,_ `Compute`) and set the location to the folder you just created in `src/ResourceManager`.
 
-To regenerate the install wxi file, follow these steps:
+ > Make sure that the `<SERVICE>.sln` file is saved in the `src/ResourceManager/<SERVICE>` folder.
 
-- Ensure that the WiX tools bin folder is in your `PATH` environment variable
-- Set the `AzurePSRoot` environment variable to the path of your locally cloned Azure PowerShell repository
-    - `set AzurePSRoot=C:\<PATH_TO_REPO>\azure-powershell`
-- Build the cmdlets
-    - Follow the steps mentioned in [building the environment](#building-the-environment)
-    - This builds both the cmdlets and the installer - if your changes have removed or renamed files previously contained in the installer, the installer build may fail. In this case, you can ignore installer build failures
--  Generate the new wxi file using the `generate.ps1` script
-    - `powershell .\tools\installer\generate.ps1 <BUILD_CONFIG>`
-    - `<BUILD_CONFIG>` is `DEBUG` or `RELEASE`, depending on which build configuration you are using
-- Verify that the changes look correct uses `git diff`. Often times, unintended changes will happen if your repository is not clean; if this occurs, revert the changes made to the wxi file, commit all other changes, and use `git clean -xdf` to wipe out all untracked files from your local git repository
+ Once the solution is opened, open the `Solution Explorer` and right click on the project (not the top-level solution) and select `Remove`. Right click on the `<SERVICE>` solution and create a new project using `Add > New Project`, naming the new project `Commands.<SERVICE>`.
+
+ Once created, right click on the `Commands.<SERVICE>` project in the `Solution Explorer` and select `Unload project`. Right click on the unloaded project and select `Edit Commands.<SERVICE>.csproj`. Once opened, ensure that the following things are changed:
+ - The `RootNamespace` and `AssemblyNamespace` attributes of the project _must_ be changed to `Microsoft.Azure.Commands.<SERVICE>`. If these changes are not made, then the assembly produced from this project will not be signed and will result in errors when users try to use your module.
+ - Under the `Debug|AnyCPU` property group, change the `OutputPath` attribute to `..\..\..\Package\Debug\ResourceManager\AzureResourceManager\AzureRM.<SERVICE>`
+ - Under the `Release|AnyCPU` property group, make the following changes:
+    - Change the `OutputPath` attribute to `..\..\..\Package\Release\ResourceManager\AzureResourceManager\AzureRM.<SERVICE>`
+    - Add the constant `SIGN` to the `DefineConstants` attribute
+    - Add `<SignAssembly>true</SignAssembly>`
+    - Add `<AssemblyOriginatorKeyFile>MSSharedLibKey.snk</AssemblyOriginatorKeyFile>`, making sure to copy the `MSSharedLibKey.snk` file from another project into the `Commands.<SERVICE>` folder
+    - Add `<DelaySign>true</DelaySign>`
+
+Right click on the project and select `Reload project`, and then build the solution by either right clicking on the solution and selecting `Rebuild Solution` or, from the top of Visual Studio, selecting `Build > Rebuild Solution`. If the build does not succeed, open the `.csproj` file and ensure there are no errors.
+
+### Adding Project References
+
+There are a few existing projects that will need to be added before developing any cmdlets. To add a project to the solution, right click on the solution in `Solution Explorer` and select `Add > Existing Project`. This will allow you to navigate through folders to find the `.csproj` of the project you want to add. Once a project is added to your solution, you can add it as a reference to the `Commands.<SERVICE>` project by right clicking on `Commands.<SERVICE>` and selecting `Add > Reference`. This will open the `Reference Manager` window, and once you have selected the `Projects > Solution` option on the left side of the window, you will be able to select which projects you want to reference in `Commands.<SERVICE>` by checking the box to the left of the name.
+
+The following is a list of projects you will want to add to your solution and reference:
+
+#### `Commands.Common`
+
+The `Commands.Common` project can be found in `src/Common/Commands.Common`.
+
+#### `Commands.Common.Authentication`
+
+The `Commands.Common.Authentication` project can be found in `src/Common/Commands.Common.Authentication`.
+
+#### `Commands.Common.Authentication.Abstractions`
+
+The `Commands.Common.Authentication.Abstractions` project can be found in `src/Common/Commands.Common.Authentication.Abstractions`.
+
+#### `Commands.ResourceManager.Common`
+
+The `Commands.ResourceManager.Common` project can be found in `src/ResourceManager/Common/Commands.ResourceManager.Common`.
+
+#### `Commands.ScenarioTests.Common`
+
+The `Commands.ScenarioTests.Common` project can be found in `src/ResourceManager/Common/Commands.ScenarioTests.Common`.
+
+#### Other Projects
+
+The following is a list of additional common code projects that can be used:
+
+- `Commands.Common.Authorization`
+    - Found in `src/ResourceManager/Common/Commands.Common.Authorization`
+- `Commands.Common.Graph.RBAC`
+    - Found in `src/ResourceManager/Common/Commands.Common.Graph.RBAC`
+- `Commands.Common.Network`
+    - Found in `src/ResourceManager/Common/Commands.Common.Network`
+- `Commands.Common.Storage`
+    - Found in `src/ResourceManager/Common/Commands.Common.Storage`
 
 # Creating Cmdlets
 
@@ -191,6 +243,23 @@ All cmdlets that are created must have accompanying help that will be displayed 
 Each cmdlet has a markdown file that contains the help content that is displayed in PowerShell; these markdown files are created (and maintained) using the platyPS module.
 
 For complete documentation, see [`help-generation.md`](https://github.com/Azure/azure-powershell/blob/preview/documentation/help-generation.md) in the `documentation` folder.
+
+## Updating the Installer
+
+The installer should be updated whenever a library dependency is added/removed from your project module, or file paths are changed.
+
+To regenerate the install wxi file, follow these steps:
+
+- Ensure that the WiX tools bin folder is in your `PATH` environment variable
+- Set the `AzurePSRoot` environment variable to the path of your locally cloned Azure PowerShell repository
+    - `set AzurePSRoot=C:\<PATH_TO_REPO>\azure-powershell`
+- Build the cmdlets
+    - Follow the steps mentioned in [building the environment](#building-the-environment)
+    - This builds both the cmdlets and the installer - if your changes have removed or renamed files previously contained in the installer, the installer build may fail. In this case, you can ignore installer build failures
+-  Generate the new wxi file using the `generate.ps1` script
+    - `powershell .\tools\installer\generate.ps1 <BUILD_CONFIG>`
+    - `<BUILD_CONFIG>` is `DEBUG` or `RELEASE`, depending on which build configuration you are using
+- Verify that the changes look correct uses `git diff`. Often times, unintended changes will happen if your repository is not clean; if this occurs, revert the changes made to the wxi file, commit all other changes, and use `git clean -xdf` to wipe out all untracked files from your local git repository
 
 # Adding Tests
 
