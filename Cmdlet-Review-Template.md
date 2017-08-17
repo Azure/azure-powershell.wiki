@@ -8,7 +8,7 @@
 ## Contact Information
 > - Main developer contacts [emails + github aliases]
 > - PM contact [email + github alias]
-> - Other people who should attend a code review [email]
+> - Other people who should attend a design review [email]
 
 ## High Level Scenarios
 > Describe how your feature is intended to be used by customers.
