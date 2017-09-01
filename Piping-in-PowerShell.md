@@ -186,3 +186,7 @@ Find-AzureRmResource -ResourceType Microsoft.Foo/foo -ResourceGroupEquals "RG" |
 # Remove a specific Foo object
 Find-AzureRmResource -ResourceGroupEquals "RG" -ResourceNameEquals "FooName" | ForEach-Object { Remove-AzureRmFoo -ResourceId $_.ResourceId }
 ```
+
+## More Information
+
+For more information on piping, see the article ["Understanding the Windows PowerShell Pipeline"](https://msdn.microsoft.com/en-us/powershell/scripting/getting-started/fundamental/understanding-the-windows-powershell-pipeline).
