@@ -29,3 +29,5 @@
 > ```
 > ### Changed cmdlet
 > Link to diff between markdown help files, or sample syntax as above
+>
+> _Note:_ please make sure to check out our [`Piping in PowerShell`](https://github.com/Azure/azure-powershell/wiki/Piping-in-PowerShell) document to ensure you have the piping scenarios covered in your cmdlets.
