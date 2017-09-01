@@ -30,6 +30,7 @@ The Azure PowerShell Developer Guide was created to help with the development an
     - [Adding Help Content](#adding-help-content)
     - [Updating the Installer](#updating-the-installer)
 - [Adding Tests](#adding-tests)
+    - [Using Azure TestFramework](#using-azure-testframework)
     - [Scenario Tests](#scenario-tests)
         - [Adding Scenario Tests](#adding-scenario-tests)
         - [Using Active Directory](#using-active-directory)
@@ -262,6 +263,10 @@ To regenerate the install wxi file, follow these steps:
 - Verify that the changes look correct uses `git diff`. Often times, unintended changes will happen if your repository is not clean; if this occurs, revert the changes made to the wxi file, commit all other changes, and use `git clean -xdf` to wipe out all untracked files from your local git repository
 
 # Adding Tests
+
+## Using Azure TestFramework
+
+Please see our guide on [Using Azure TestFramework](https://github.com/Azure/azure-powershell/blob/preview/documentation/Using-Azure-TestFramework.md) for information on how to setup the appropriate connection string and record tests using the `Microsoft.Rest.ClientRuntime.Azure.TestFramework` package. 
 
 ## Scenario Tests
 
