@@ -265,8 +265,9 @@ To regenerate the install wxi file, follow these steps:
 # Adding Tests
 
 _Note_: As mentioned in the prerequisites section, set the PowerShell [execution policy](https://technet.microsoft.com/en-us/library/ee176961.aspx) to **Unrestricted** for the following versions of PowerShell:
-    - `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`
-    - `C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe`
+
+- `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`
+- `C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe`
 
 ## Using Azure TestFramework
 
