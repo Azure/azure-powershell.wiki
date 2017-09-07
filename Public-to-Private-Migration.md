@@ -16,7 +16,7 @@ Please ensure that the following steps are completed before making any changes:
 
 ### Creating a new branch
 
-If you are looking to create a new branch in the private repository to work out of, follow the below steps [in the clone of your fork of the private repository](#Prerequisites):
+If you are looking to create a new branch in the private repository to work out of, follow the below steps [in the clone of your fork of the private repository](#prerequisites):
 
 - Fetch the latest changes from the Azure fork of the private repository
     - Run `git fetch upstream`
@@ -31,7 +31,7 @@ You can now open a pull request from your fork to the Azure fork in the private 
 
 ### Moving an existing branch
 
-If you have an existing branch that you are working out of in the public repository and want to move the changes over to the private repository, follow the below steps [in the clone of your fork of the private repository](#Prerequisites):
+If you have an existing branch that you are working out of in the public repository and want to move the changes over to the private repository, follow the below steps [in the clone of your fork of the private repository](#prerequisites):
 
 - Create a new remote repository for your fork of the _public repository_.
     - Run `git remote add origin-public https://github.com/<GITHUB_USERNAME>/azure-powershell-pr.git`
@@ -49,7 +49,7 @@ You can now open a pull request from your fork to the Azure fork in the private 
 
 ### Working out of a branch in the Azure fork
 
-If a branch was created for you in the Azure fork by the PowerShell team, and you would like to work out of the Azure fork instead of your own fork, follow the below steps [in the clone of your fork of the private repository](#Prerequisites):
+If a branch was created for you in the Azure fork by the PowerShell team, and you would like to work out of the Azure fork instead of your own fork, follow the below steps [in the clone of your fork of the private repository](#prerequisites):
 
 - Fetch the latest changes fromt he Azure fork of the private repository
     - Run `git fetch upstream`
