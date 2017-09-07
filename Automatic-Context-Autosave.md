@@ -3,10 +3,10 @@
 
 Profile cmdlets are changing to support persistence of credentials between branches.  Changes to cmdlets are described below.
 
-The main behavior changesareis that context information and credetnaisl will be automatically saved to disk when the user opts in to autosave, and that users will be able touse powershell jobs without 
+The main behavior change is that context information and credential will be automatically saved to disk when the user opts in to autosave, and that users will be able to use PowerShell jobs without 
 having to perform separate authentication within the job.
 
-## New environment Variable
+## New environment variable
 
 Controls whether the context is automatically saved to the default location.  Default is 'false'
 
@@ -37,7 +37,7 @@ Set-AzureRmContext [-Name <string>] [-Subscription(SubscriptionId, SubscriptionN
 
 ## New cmdlet Enable-AzureRmContextAutosave
 
-Allow saving the context betwene powershell sessions.  Any changes will by default change the global context
+Allow saving the context between PowerShell sessions.  Any changes will by default change the global context
 
 ```powershell
 Enable-AzureRmContextAutosave [-Scope Process | CurrentUser] [-WhatIf] [-Confirm] 
@@ -93,7 +93,7 @@ Receive-Job $job
 ```
 
 ## Support for passing the context as a job parameter
-Whetheer or not context autosave is anabled, you can pass in the results of a login, or a context to a job asa parameter:
+Whether or not context autosave is anabled, you can pass in the results of a login, or a context to a job as a parameter:
 
 ```
 $job = Start-Job {param ($ctx) New-AzureRmVM -AzureRmContext $ctx ...} -ArgumentList (Get-AzureRmContext "myContextName")
