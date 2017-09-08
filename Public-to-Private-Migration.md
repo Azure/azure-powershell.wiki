@@ -34,7 +34,7 @@ You can now open a pull request from your fork to the Azure fork in the private 
 If you have an existing branch that you are working out of in the public repository and want to move the changes over to the private repository, follow the below steps [in the clone of your fork of the private repository](#prerequisites):
 
 - Create a new remote repository for your fork of the _public repository_.
-    - Run `git remote add origin-public https://github.com/<GITHUB_USERNAME>/azure-powershell-pr.git`
+    - Run `git remote add origin-public https://github.com/<GITHUB_USERNAME>/azure-powershell.git`
         - This will create a remote called `origin-public`; feel free to change this to whatever you are used to or comfortable with
 - Fetch the latest changes from your public fork
     - Run `git fetch origin-public`
