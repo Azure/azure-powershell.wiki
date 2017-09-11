@@ -224,6 +224,7 @@ Please check out the [PowerShell Cmdlet Design Guidelines](https://github.com/Az
 ## Enable Running PowerShell when Debugging
 
 - Choose any project and set is as the startup project in Visual Studio
+     - Right click on your project in the **Solution Explorer** and select **Set as StartUp project**
 - Right-click on the project and select **Properties**
 - Go to the **Debug** tab
 - Under **Start Action**, pick _Start external program_ and type the PowerShell directory
