@@ -33,6 +33,7 @@ The Azure PowerShell Developer Guide was created to help with the development an
     - [Using Azure TestFramework](#using-azure-testframework)
     - [Scenario Tests](#scenario-tests)
         - [Adding Scenario Tests](#adding-scenario-tests)
+        - [Using Common Code](#using-common-code)
         - [Using Active Directory](#using-active-directory)
         - [Using Certificate](#using-certificate)
         - [AD Scenario Tests](#ad-scenario-tests)
@@ -319,6 +320,11 @@ using (UndoContext context = UndoContext.Current)
     helper.RunPowerShellTest(scripts); 
 }
 ```
+
+### Using Common code
+In Commands.ScenarioTests.ResourceManager.Common, you can find functions to simplify scenario tests.
+- Use the Get-Location function (which can be found in Common.ps1) to obtain a valid location for your cmdlet given the provider and the resource type.
+    - `Get-Location -providerNamespace "Microsoft.Batch" -resourceType "operations" -preferredLocation "West US"`
 
 ### Using Active Directory (works for Resource Manager and Service Manager)
 
