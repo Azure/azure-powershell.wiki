@@ -286,10 +286,10 @@ Please see our guide on [Using Azure TestFramework](https://github.com/Azure/azu
     - Add a reference to any project that will be tested
 - Create a ps1 file in the same folder that contains the actual tests ([see sample](https://github.com/Azure/azure-powershell/tree/dev/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests))
     - Use `Assert-AreEqual x y` to verify that values are the same
-    - Use `Asset-AreNotEqual x y` to verify that values are not the same
+    - Use `Assert-AreNotEqual x y` to verify that values are not the same
     - Use `Assert-Throws scriptblock message` to verify an exception is being thrown
     - Use `Assert-ThrowsContains scriptblock substring` to verify an exception is being thrown and contains a substring
-    - Use `Asset-Env env[]` to verify environment variables
+    - Use `Assert-Env env[]` to verify environment variables
     - Use `Assert-True scriptblock` to verify that a script block returns true
     - Use `Assert-False scriptblock` to verify that a script block returns false
     - Use `Assert-Null object` to verify that an object is null
