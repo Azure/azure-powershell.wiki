@@ -6,6 +6,9 @@ Welcome to the azure-powershell wiki!
 * [Cmdlet Review Template](https://github.com/Azure/azure-powershell/wiki/Cmdlet-Review-Template)
 * [Piping in PowerShell](https://github.com/Azure/azure-powershell/wiki/Piping-in-PowerShell)
 
+# Cmdlet Reviews
+* [Cmdlet Review Template](https://github.com/Azure/azure-powershell/wiki/Cmdlet-Review-Template)
+
 # Cmdlets
 * [Microsoft Azure Storage Cmdlets](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-Storage-Cmdlets)
 * [Microsoft Azure Service Bus Cmdlets](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-Service-Bus-Cmdlets)
