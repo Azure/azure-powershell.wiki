@@ -68,6 +68,7 @@ N/A
 **new**:
 New-AzureBatchPool [...] [-UserAccounts <PSUserAccount[]>]
 
+## **Review Comment** This should be singular (UserAccount).  What data is in a PSUserAccount, can it be represented by a simple type, or a couple of simple types? 
 # NetworkConfiguration support on pools
 ## Syntax changes for New-AzureBatchPool
 
@@ -77,6 +78,7 @@ N/A
 **new**:
 New-AzureBatchPool [...] [-NetworkConfiguration <PSNetworkConfiguration>]
 
+## ** Review Comment** Where does ```PSNetworkConfiguration``` come from.  You should not take dependency on another module
 # AuthenticationTokenSettings support on tasks
 ## Syntax changes for New-AzureBatchTask
 
@@ -85,6 +87,10 @@ N/A
 
 **new**:
 New-AzureBatchTask [...] [-AuthenticationTokenSettings <PSAuthenticationTokenSettings>]
+
+## ** Review Comment (advisory)** It would be best to use a singular here, like AuthenticationTokenConfiguration
+
+## ** Review Comment (question)** What information is represented in thsi type, and how does the user create it?  Is it possible to represent this with a few simple parameters rather than oen complex one?
 
 # UserIdentity support on tasks
 ## High Level Scenarios
@@ -99,6 +105,7 @@ New-AzureBatchTask [...] [-RunElevated]
 **new**:
 New-AzureBatchTask [...] [-UserIdentity <PSUserIdentity>]
 
+## ** Review Comment** How does a user create this type?  Can it be represented as a simpls parameter or a small set of simple parameters?  It is a pattern we try to avoid to require creating objects in memory before executing a cmdlet
 # Container support on tasks
 ## Syntax changes for New-AzureBatchTask
 
@@ -108,6 +115,9 @@ N/A
 **new**:
 New-AzureBatchTask [...] [-ContainerSettings <PSTaskContainerSettings>]
 
+## ** Review Comment** How does a user create this type?  Can it be represented as a simpls parameter or a small set of simple parameters?  It is a pattern we try to avoid to require creating objects in memory before executing a cmdlet
+
+## ** Review Comment (advisory)** It would be best to use a singular here, like ContainerConfiguration
 # OutputFile support on tasks
 ## Syntax changes for New-AzureBatchTask
 
@@ -117,6 +127,7 @@ N/A
 **new**:
 New-AzureBatchTask [...] [-OutputFiles <PSOutputFile[]>]
 
+## ** Review Comment** This parameter name must be singular.  Also, same complex type question, what is a PSOutPutFile, how is it more complex than a filename or path? 
 
 # PSCloudPool ResizeError is now a collection ResizeErrors
 ## High Level Scenarios
