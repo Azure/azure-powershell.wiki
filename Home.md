@@ -7,7 +7,7 @@ Welcome to the azure-powershell wiki!
 * [Piping in PowerShell](https://github.com/Azure/azure-powershell/wiki/Piping-in-PowerShell)
 
 # Cmdlet Reviews
-* [Cmdlet Review Page](https://github.com/Azure/azure-powershell/wiki/Cmdlet-Reviews)
+* [Cmdlet Review Page](https://github.com/Azure/azure-powershell-pr/wiki/Cmdlet-Reviews)
 * [Cmdlet Review Template](https://github.com/Azure/azure-powershell/wiki/Cmdlet-Review-Template)
 
 # Cmdlets
