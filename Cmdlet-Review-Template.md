@@ -1,4 +1,5 @@
 # Feature Name
+- Please ensure that design complies with [PowerShell Design Guidelines](https://github.com/Azure/azure-powershell/wiki/PowerShell-Cmdlet-Design-Guidelines)
 
 ## Planned PowerShell Release Milestone
 > See [Release milestones](https://github.com/azure/azure-powershell/milestones)
