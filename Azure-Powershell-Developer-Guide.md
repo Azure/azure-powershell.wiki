@@ -100,25 +100,19 @@ To build azure-powershell using a command prompt, launch `VS Developer Command P
 msbuild build.proj
 ```
 
-#### Increasing Verbosity and Capturing Build Output to Disk
+#### Capturing Warnings and Errors to Disk
 
-The azure-powershell project can take a while to build, and the output will overrun your command prompt output buffer. This can make troubleshooting build errors quite challenging. To make it easier to deal with build errors, you should build the project with increased verbosity and with a flag to capture build output to disk.
+The azure-powershell project can take a while to build, and the output will overrun your command prompt output buffer. This can make troubleshooting build errors quite challenging. To make it easier to deal with build errors, you should build the project with flags to capture warning and error output to disk.
 
-**Note**: The higher you increase your verbosity level, the longer it will take to build the project.
+**Note**: You can capture all output to disk; however, doing so will generate a huge log file that is several hundred megabytes in size.
 
-To build azure-powershell with the verbosity level set to detailed, with output capture enabled, run the following command:
-
-```
-msbuild build.proj /v:d /fl
-```
-
-If you want even more build output, you can build azure-powershell with the verbosity level set to diagnostic, while still capturing the output to disk like this:
+To build azure-powershell while capturing warning and error output to disk, run the following command:
 
 ```
-msbuild build.proj /v:diag /fl
+msbuild build.proj /fl /flp1:logfile=errors.log;errorsonly /flp2:logfile=warnings.log;warningsonly
 ```
 
-In both cases, msbuild will write all output to the console as well as to a msbuild.log file in the current directory.
+The msbuild utility will still write all output to the console, but warnings will be written into warnings.log and errors will be written into errors.log, both in the current directory.
 
 #### Skipping Help Generation During Build
 
