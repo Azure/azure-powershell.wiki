@@ -100,6 +100,26 @@ To build azure-powershell using a command prompt, launch `VS Developer Command P
 msbuild build.proj
 ```
 
+#### Increasing Verbosity and Capturing Build Output to Disk
+
+The azure-powershell project can take a while to build, and the output will overrun your command prompt output buffer. This can make troubleshooting build errors quite challenging. To make it easier to deal with build errors, you should build the project with increased verbosity and with a flag to capture build output to disk.
+
+**Note**: The higher you increase your verbosity level, the longer it will take to build the project.
+
+To build azure-powershell with the verbosity level set to detailed, with output capture enabled, run the following command:
+
+```
+msbuild build.proj /v:d /fl
+```
+
+If you want even more build output, you can build azure-powershell with the verbosity level set to diagnostic, while still capturing the output to disk like this:
+
+```
+msbuild build.proj /v:diag /fl
+```
+
+In both cases, msbuild will write all output to the console as well as to a msbuild.log file in the current directory.
+
 #### Skipping Help Generation During Build
 
 By default, we build the `dll-Help.xml` files (used to display the help content for cmdlets in PowerShell) from markdown using the `platyPS` module. Since this help generation step can take 10-15 minutes, we have added the ability to skip it as a part of the command prompt build process:
