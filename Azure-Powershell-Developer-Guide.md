@@ -8,12 +8,7 @@ The Azure PowerShell Developer Guide was created to help with the development an
 - [Environment Setup](#environment-setup)
     - [GitHub Basics](#github-basics)
     - [Building the Environment](#building-the-environment)
-        - [Building azure-powershell from the Command Prompt](#building-azure-powershell-from-the-command-prompt)
-            - [Capturing Warnings and Errors to Disk](#capturing-warnings-and-errors-to-disk)
-            - [Skipping Help Generation During Build](#skipping-help-generation-during-build)
-            - [Running Tests from the Command Prompt](#running-tests-from-the-command-prompt)
-        - [Building azure-powershell from PowerShell](#building-azure-powershell-from-powershell)
-            - [Running Tests using PowerShell](#running-tests-using-powershell)
+    - [Running Tests](#running-tests)
 - [Before Adding a New Project](#before-adding-a-new-project)
     - [.NET SDK](#net-sdk)
     - [Design Review](#design-review)
@@ -90,38 +85,28 @@ git pull upstream preview
 
 ## Building the Environment
 
-After cloning the repository to your local machine, you want to ensure that you can build the environment. The first step is to verify the following to ensure you will have a successful build:
+_Note_: to build the environment locally, you will need `platyPS` install on your machine. Please see the [Prerequisites](#prerequisites) section for details on how to install this module.
 
-1. To build the environment locally, you will need `platyPS` install on your machine. Please see the [Prerequisites](#prerequisites) section for details on how to install this module.
-1. This build process includes copying files that have very long relative paths, and as a result it will generate many errors if the absolute path (path where you cloned your azure-powershell GitHub repository + relative path to project file) exceeds 260 characters. To avoid these errors, create a junction with a short name (e.g. C:\azps) that maps to the folder where you cloned the GitHub repository and then change your current directory to that junction before you proceed with the build steps below.
-
-Once you have verified you have `platyPS` and that your working folder has a very short path, with or without a junction, you may proceed with building azure-powershell using the command prompt or using PowerShell itself.
-
-### Building azure-powershell from the Command Prompt
-
-To build azure-powershell using a command prompt, launch `VS Developer Command Prompt` (which is installed with Visual Studio) and run the following command (from the root of the repository) to do a full build:
+After cloning the repository to your local machine, you want to ensure that you can build the environment. To do so, launch `VS Developer Command Prompt` (which is installed with Visual Studio) and run the following command (from the root of the repository) to do a full build:
 
 ```
 msbuild build.proj
 ```
 
-#### Capturing Warnings and Errors to Disk
+Another way to build the project is by using the `Repo-Tasks` module found in the repository:
 
-The azure-powershell project can take a while to build, and the output will overrun your command prompt output buffer. This can make troubleshooting build errors quite challenging. To make it easier to deal with build errors, you should build the project with flags to capture warning and error output to disk.
+1. In the `tools` folder of the repository, double-click `PS-VSPrompt.lnk`
+    - This will open up a terminal that acts as PowerShell and VS Developer Command Prompt
+2. Run `Import-Module .\Repo-Tasks.psd1`
+    - This will import a [module containing cmdlets and functions that help with miscellaneous environment tasks](https://github.com/Azure/azure-powershell/blob/preview/documentation/Repo-Tasks-Module.md)
+3. Run the `Start-Build` cmdlet to do a full build of the project
+    - This will build each of the individual projects in the repository
 
-**Note**: You can capture all output to disk; however, doing so will generate a huge log file that is several hundred megabytes in size.
 
-To build azure-powershell while capturing warning and error output to disk, run the following command:
 
-```
-msbuild build.proj /fl /flp1:logfile=errors.log;errorsonly /flp2:logfile=warnings.log;warningsonly
-```
+### Skipping Help Generation During Build
 
-The msbuild utility will still write all output to the console, but warnings will be written into warnings.log and errors will be written into errors.log, both in the current directory.
-
-#### Skipping Help Generation During Build
-
-By default, we build the `dll-Help.xml` files (used to display the help content for cmdlets in PowerShell) from markdown using the `platyPS` module. Since this help generation step can take 10-15 minutes, we have added the ability to skip it as a part of the command prompt build process:
+By default, we build the `dll-Help.xml` files (used to display the help content for cmdlets in PowerShell) from markdown using the `platyPS` module. Since this help generation step can take 10-15 minutes, we have added the ability to skip it as a part of the command line build process:
 
 ```
 msbuild build.proj /p:SkipHelp=true
@@ -129,34 +114,15 @@ msbuild build.proj /p:SkipHelp=true
 
 _Note_: when [updating the installer](#updating-the-installer), you **should not** skip the help generation step, as it will remove the `dll-Help.xml` files from the wxi file.
 
-#### Running Tests from the Command Prompt
+## Running Tests
 
-Run the following command (from the root of the repository) to run all of the tests:
+With the same terminal open from the previous section, run the cmdlet `Invoke-CheckinTests` to run all of the tests in the project
+
+Alternatively, you can launch `VS Developer Command Prompt` and run the following command (from the root of the repository) to run all of the tests:
 
 ```
 msbuild build.proj /t:Test
 ```
-
-
-
-### Building azure-powershell from PowerShell
-
-To build azure-powershell from PowerShell, perform the following tasks:
-
-1. In the `tools` folder of the repository, double-click `PS-VSPrompt.lnk`
-    - This will open up a terminal that acts as PowerShell and VS Developer Command Prompt
-2. Run `Import-Module .\Repo-Tasks.psd1`
-    - This will import the `Repo-Tasks` module (a [module containing cmdlets and functions that help with miscellaneous environment tasks](https://github.com/Azure/azure-powershell/blob/preview/documentation/Repo-Tasks-Module.md)) along with two other required modules, `Build-Tasks` and `TestFx-Tasks`.
-3. Run the `Start-Build` cmdlet to do a full build of the project
-    - This will build each of the individual projects in the repository
-
-
-
-#### Running Tests using PowerShell
-
-With the same terminal open from the previous section, run the cmdlet `Invoke-CheckinTests` to run all of the tests in the project.
-
-
 
 # Before Adding a New Project
 
