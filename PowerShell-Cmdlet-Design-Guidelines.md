@@ -493,6 +493,29 @@ public class RemoveFoo
 }
 ```
 
+### ArgumentCompleters
+PowerShell uses ArgumentCompleters to provide tab completion for users.  At the moment, Azure PowerShell has two argument completers that should be applied to relevant parameters:
+
+#### Resource Group Completer:
+For any parameter that takes a resource group name, the ResourceGroupCompleter should be applied as an attribute.  This will allow the user to tab through all resource groups in the current subscription.
+```cs
+using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
+...
+[Parameter(Mandatory = false, HelpMessage = "The resource group name")]
+[ResourceGroupCompleter]
+public string ResourceGroupName { Get; Set; }
+```
+
+#### Location Completer:
+For any parameter that takes a location, the LocationCompleter should be applied as an attribute.  In order to use the LocationCompleter, you must input as an argument all of the Providers/ResourceTypes used by the cmdlet.  The user will then be able to tab through all locations that are valid for the Providers/ResourceTypes specified.
+```cs
+using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
+...
+[Parameter(Mandatory = false, HelpMessage = "The location of the resource")]
+[LocationCompleter("Microsoft.Batch/operations")]
+public string ResourceGroupName { Get; Set; }
+```
+
 ## Piping in PowerShell
 
 Please view our document on [Piping in PowerShell](https://github.com/Azure/azure-powershell/wiki/Piping-in-PowerShell) for more information on how the pipeline works, samples of different scenarios, and the different scenarios of piping that Azure PowerShell requires.
