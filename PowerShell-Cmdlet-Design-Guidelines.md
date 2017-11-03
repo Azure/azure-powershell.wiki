@@ -507,13 +507,13 @@ public string ResourceGroupName { Get; Set; }
 ```
 
 #### Location Completer:
-For any parameter that takes a location, the LocationCompleter should be applied as an attribute.  In order to use the LocationCompleter, you must input as an argument all of the Providers/ResourceTypes used by the cmdlet.  The user will then be able to tab through all locations that are valid for the Providers/ResourceTypes specified.
+For any parameter that takes a location, the LocationCompleter should be applied as an attribute.  In order to use the LocationCompleter, you must input as an argument all of the Providers/ResourceTypes used by the cmdlet.  The user will then be able to tab through locations that are valid for all of the Providers/ResourceTypes specified.
 ```cs
 using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 ...
 [Parameter(Mandatory = false, HelpMessage = "The location of the resource")]
 [LocationCompleter("Microsoft.Batch/operations")]
-public string ResourceGroupName { Get; Set; }
+public string Location { Get; Set; }
 ```
 
 ## Piping in PowerShell
