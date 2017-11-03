@@ -493,8 +493,8 @@ public class RemoveFoo
 }
 ```
 
-### ArgumentCompleters
-PowerShell uses ArgumentCompleters to provide tab completion for users.  At the moment, Azure PowerShell has two argument completers that should be applied to relevant parameters:
+### Argument Completers
+PowerShell uses Argument Completers to provide tab completion for users.  At the moment, Azure PowerShell has two argument completers that should be applied to relevant parameters:
 
 #### Resource Group Completer:
 For any parameter that takes a resource group name, the ResourceGroupCompleter should be applied as an attribute.  This will allow the user to tab through all resource groups in the current subscription.
