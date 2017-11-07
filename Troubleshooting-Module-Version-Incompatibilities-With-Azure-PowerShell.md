@@ -5,7 +5,7 @@ Azure PowerShell consists of multiple modules, each of which has a dependency on
 However, if some Azure PowerShell modules on a user's machine are updated while others or not, or if modules are installed to different scopes, or if an older version of the AzureRM.Profile module is imported in the current PowerShell session, then incompatibilities can occur.  This document describes how to determine if there is a potential module incompatibility on a user machine, and how to resolve the incompatibility, including the following potential problems:
 
 - [Prompt for Login when a cmdlet is executed after a previous login](#symptom-prompt-for-login-when-a-cmdlet-is-executed-after-a-previous-login)
-- [Error when loading an Azure PowerShell module](#symptom-error-when-importing-an-azurerm-module)
+- [Error when loading an Azure PowerShell module](#symptom-error-when-importing-an-azure-powershell-module)
 
 ## Symptom: Prompt for Login When a Cmdlet is Executed After a Previous Login
 
@@ -88,7 +88,7 @@ Naturally, this problem can occur when any installed Azure PowerShell module is 
 
 Note that this problem is permanently resolved staring with version 5.0.0 of Azure PowerShell.  Any version of Azure PowerShell modules after this version my be independently updated without updating all installed Azure PowerShell modules.
 
-## Symptom: Error when Importing an AzureRM module
+## Symptom: Error when Importing an Azure PowerShell module
 
 When importing an Azure PowerShell module into the current PowerShell Session, you see a message like the following:
 
