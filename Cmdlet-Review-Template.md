@@ -1,4 +1,4 @@
-# Feature Name - PowerBI Embedded Capacity
+# Feature Name
 - Please ensure that design complies with [PowerShell Design Guidelines](https://github.com/Azure/azure-powershell/wiki/PowerShell-Cmdlet-Design-Guidelines)
 
 ## Planned PowerShell Release Milestone - Nov. 2017
