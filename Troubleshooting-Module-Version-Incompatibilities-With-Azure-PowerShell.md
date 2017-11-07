@@ -51,7 +51,7 @@ Script     4.0.0      AzureRM.profile                     {Disable-AzureRmDataCo
 
 ```
 
-In this case, the earlier version of AzureRM.Profile (3.4.0) will *always* be loaded because the directory containing this version appears first in the module path.  This means that newer versions of Azure PowerShell modules will be able to use the authentication provided by this module.
+In this case, the earlier version of AzureRM.Profile (3.4.0) will *always* be loaded because the directory containing this version appears first in the module path.  This means that newer versions of Azure PowerShell modules will be unable to use the authentication provided when logging in using the cmdlets from this module.  IN other words, logging in using AzureRM.Profile version 3.4.0 will not provide authentication for modules that depend on a  later version of AzureRM.Profile (like 3.4.1).
 
 To resolve this problem, simply remove all versions of Azure PowerShell cmdlets not in the global scope ```%ProgramFiles%\WindowsPowerShell\Modules```.  You can remove modules by physically removing the module directory (for example ```c:\users\<myuser>\Documents\WindowsPowerShell\Modules\AzureRM.Profile```).
 
