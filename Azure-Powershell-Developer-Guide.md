@@ -1,6 +1,6 @@
 # Azure PowerShell Developer Guide
 
-The Azure PowerShell Developer Guide was created to help with the development and testing of Azure PowerShell cmdlets. Here you will find information on how to set up your environment, create a new project, implement cmdlets, record and run tests, and more.
+The Azure PowerShell Developer Guide was created to help with the development and testing of Azure PowerShell cmdlets. This guide contains information on how to set up your environment, create a new project, implement cmdlets, record and run tests, and more.
 
 # Table of Contents
 
@@ -61,17 +61,17 @@ The following prerequisites should be completed before contributing to the Azure
 
 If you don't have experience with Git and GitHub, some of the terminology and process can be confusing. [Here is a guide to understanding the GitHub flow](https://guides.github.com/introduction/flow/) and [here is a guide to understanding the basic Git commands](https://services.github.com/on-demand/downloads/github-git-cheat-sheet.pdf).
 
-To develop in the Azure PowerShell repository locally, you will first need to create your own fork. For more information on how to fork, click [here](https://guides.github.com/activities/forking/).
+To develop in the Azure PowerShell repository locally, you first need to create your own fork. For more information on how to fork, click [here](https://guides.github.com/activities/forking/).
 
-Once your fork of the Azure PowerShell repository has been created, you will need to clone your fork to your local machine. To do so, run the following command:
+Once your fork of the Azure PowerShell repository has been created, you need to clone your fork to your local machine. To do so, run the following command:
 
 ```
 git clone https://github.com/<YOUR GITHUB USERNAME>/azure-powershell.git
 ```
 
-You will now be able to create your own branches, commit changes, and push commits to your fork.
+You now be able to create your own branches, commit changes, and push commits to your fork.
 
-**Note**: we recommend adding the _Azure/azure-powershell_ repository to your list of tracked repositories in Git. This will allow you to easily pull changes from the Azure repository. To do this, run the following command:
+**Note**: we recommend adding the _Azure/azure-powershell_ repository to your list of tracked repositories in Git. This allows you to easily pull changes from the Azure repository. To do this, run the following command:
 
 ```
 git remote add upstream https://github.com/Azure/azure-powershell.git
@@ -85,7 +85,7 @@ git pull upstream preview
 
 ## Building the Environment
 
-_Note_: to build the environment locally, you will need `platyPS` install on your machine. Please see the [Prerequisites](#prerequisites) section for details on how to install this module.
+_Note_: to build the environment locally, you need `platyPS` install on your machine. Please see the [Prerequisites](#prerequisites) section for details on how to install this module.
 
 After cloning the repository to your local machine, you want to ensure that you can build the environment. To do so, launch `VS Developer Command Prompt` (which is installed with Visual Studio) and run the following command (from the root of the repository) to do a full build:
 
@@ -96,11 +96,11 @@ msbuild build.proj
 Another way to build the project is by using the `Repo-Tasks` module found in the repository:
 
 1. In the `tools` folder of the repository, double-click `PS-VSPrompt.lnk`
-    - This will open up a terminal that acts as PowerShell and VS Developer Command Prompt
+    - This opens up a terminal that acts as PowerShell and VS Developer Command Prompt
 2. Run `Import-Module .\Repo-Tasks.psd1`
-    - This will import a [module containing cmdlets and functions that help with miscellaneous environment tasks](https://github.com/Azure/azure-powershell/blob/preview/documentation/Repo-Tasks-Module.md)
+    - This imports a [module containing cmdlets and functions that help with miscellaneous environment tasks](https://github.com/Azure/azure-powershell/blob/preview/documentation/Repo-Tasks-Module.md)
 3. Run the `Start-Build` cmdlet to do a full build of the project
-    - This will build each of the individual projects in the repository
+    - This builds each of the individual projects in the repository
 
 
 
@@ -112,7 +112,7 @@ By default, we build the `dll-Help.xml` files (used to display the help content 
 msbuild build.proj /p:SkipHelp=true
 ```
 
-_Note_: when [updating the installer](#updating-the-installer), you **should not** skip the help generation step, as it will remove the `dll-Help.xml` files from the wxi file.
+_Note_: when [updating the installer](#updating-the-installer), you **should not** skip the help generation step, as it removes the `dll-Help.xml` files from the wxi file.
 
 ## Running Tests
 
@@ -141,11 +141,11 @@ Please email the **azdevxpsdr** alias to set up this review and include the foll
 - Proposed cmdlet syntax
 - Sample output of cmdlets
 
-We recommend using the `platyPS` module to easily generate markdown files that will contain the above information and including the files in the email.
+We recommend using the `platyPS` module to easily generate markdown files that contains the above information and including the files in the email.
 
 ## Point of Contact
 
-You must provide a contact (Microsoft alias + GitHub alias) on your team that will be responsible for handling issues with your SDK and cmdlets, as well as open source contributions to your code.
+You must provide a contact (Microsoft alias + GitHub alias) on your team that is responsible for handling issues with your SDK and cmdlets, as well as open source contributions to your code.
 
 Also, members of your team (who are involved with the SDKs) are advised to join the [Azure SDK slack channel](https://azuresdk.slack.com), and join the **adxsdkpartners** alias on idweb.
 
@@ -166,7 +166,7 @@ Add a new folder under `src/ResourceManager` with your service specific name (_e
  Once the solution is opened, open the `Solution Explorer` and right click on the project (not the top-level solution) and select `Remove`. Right click on the `<SERVICE>` solution and create a new project using `Add > New Project`, naming the new project `Commands.<SERVICE>`.
 
  Once created, right click on the `Commands.<SERVICE>` project in the `Solution Explorer` and select `Unload project`. Right click on the unloaded project and select `Edit Commands.<SERVICE>.csproj`. Once opened, ensure that the following things are changed:
- - The `RootNamespace` and `AssemblyNamespace` attributes of the project _must_ be changed to `Microsoft.Azure.Commands.<SERVICE>`. If these changes are not made, then the assembly produced from this project will not be signed and will result in errors when users try to use your module.
+ - The `RootNamespace` and `AssemblyNamespace` attributes of the project _must_ be changed to `Microsoft.Azure.Commands.<SERVICE>`. If these changes are not made, then the assembly produced from this project is not be signed and results in errors when users try to use your module.
  - Under the `Debug|AnyCPU` property group, change the `OutputPath` attribute to `..\..\..\Package\Debug\ResourceManager\AzureResourceManager\AzureRM.<SERVICE>`
  - Under the `Release|AnyCPU` property group, make the following changes:
     - Change the `OutputPath` attribute to `..\..\..\Package\Release\ResourceManager\AzureResourceManager\AzureRM.<SERVICE>`
@@ -179,9 +179,9 @@ Right click on the project and select `Reload project`, and then build the solut
 
 ### Adding Project References
 
-There are a few existing projects that will need to be added before developing any cmdlets. To add a project to the solution, right click on the solution in `Solution Explorer` and select `Add > Existing Project`. This will allow you to navigate through folders to find the `.csproj` of the project you want to add. Once a project is added to your solution, you can add it as a reference to the `Commands.<SERVICE>` project by right clicking on `Commands.<SERVICE>` and selecting `Add > Reference`. This will open the `Reference Manager` window, and once you have selected the `Projects > Solution` option on the left side of the window, you will be able to select which projects you want to reference in `Commands.<SERVICE>` by checking the box to the left of the name.
+There are a few existing projects that need to be added before developing any cmdlets. To add a project to the solution, right click on the solution in `Solution Explorer` and select `Add > Existing Project`. This allows you to navigate through folders to find the `.csproj` of the project you want to add. Once a project is added to your solution, you can add it as a reference to the `Commands.<SERVICE>` project by right clicking on `Commands.<SERVICE>` and selecting `Add > Reference`. This opens the `Reference Manager` window, and once you have selected the `Projects > Solution` option on the left side of the window, you are able to select which projects you want to reference in `Commands.<SERVICE>` by checking the box to the left of the name.
 
-The following is a list of projects you will want to add to your solution and reference:
+The following is a list of projects you want to add to your solution and reference:
 
 #### `Commands.Common`
 
@@ -224,7 +224,7 @@ Please check out the [PowerShell Cmdlet Design Guidelines](https://github.com/Az
 
 ## Enable Running PowerShell when Debugging
 
-- Choose any project and set is as the startup project in Visual Studio
+- Choose any project and set it as the startup project in Visual Studio
      - Right click on your project in the **Solution Explorer** and select **Set as StartUp project**
 - Right-click on the project and select **Properties**
 - Go to the **Debug** tab
@@ -236,12 +236,12 @@ Please check out the [PowerShell Cmdlet Design Guidelines](https://github.com/Az
 To import modules automatically when debug has started, follow the below steps:
 
 - In the **Debug** tab mentioned previously, go to **Start Options**
-- Import the Profile module, along with the module you are testing, by pasting the following in the **Command line arguments** box (_note_: you will have to update the <PATH_TO_REPO> and <SERVICE> values provided below):
+- Import the Profile module, along with the module you are testing, by pasting the following in the **Command line arguments** box (_note_: you have to update the <PATH_TO_REPO> and <SERVICE> values provided below):
     - `-NoExit -Command "Import-Module <PATH_TO_REPO>/src/Package/Debug/ResourceManager/AzureResourceManager/AzureRM.Profile/AzureRM.Profile.psd1;Import-Module <PATH_TO_REPO>/src/Package/Debug/ResourceManager/AzureResourceManager/AzureRM.<SERVICE>/AzureRM.<SERVICE>.psd1;$VerbosePreference='Continue'"`
 
 ## Adding Help Content
 
-All cmdlets that are created must have accompanying help that will be displayed when users execute the command `Get-Help <your cmdlet>`.
+All cmdlets that are created must have accompanying help that is displayed when users execute the command `Get-Help <your cmdlet>`.
 
 Each cmdlet has a markdown file that contains the help content that is displayed in PowerShell; these markdown files are created (and maintained) using the platyPS module.
 
@@ -262,7 +262,7 @@ To regenerate the install wxi file, follow these steps:
 -  Generate the new wxi file using the `generate.ps1` script
     - `powershell .\tools\installer\generate.ps1 <BUILD_CONFIG>`
     - `<BUILD_CONFIG>` is `DEBUG` or `RELEASE`, depending on which build configuration you are using
-- Verify that the changes look correct uses `git diff`. Often times, unintended changes will happen if your repository is not clean; if this occurs, revert the changes made to the wxi file, commit all other changes, and use `git clean -xdf` to wipe out all untracked files from your local git repository
+- Verify that the changes look correct uses `git diff`. Often times, unintended changes happen if your repository is not clean; if this occurs, revert the changes made to the wxi file, commit all other changes, and use `git clean -xdf` to wipe out all untracked files from your local git repository
 
 # Adding Tests
 
@@ -283,7 +283,7 @@ Please see our guide on [Using Azure TestFramework](https://github.com/Azure/azu
     - If you are setting up a new project, add a reference to `Commands.ScenarioTests.Common`
     - If you are setting up a new project, set the post build event to the following:
         - `xcopy "$(SolutionDir)Package\$(ConfigurationName)\*.*" $(TargetDir) /Y /E`
-    - Add a reference to any project that will be tested
+    - Add a reference to any project that is to be tested
 - Create a ps1 file in the same folder that contains the actual tests ([see sample](https://github.com/Azure/azure-powershell/tree/preview/src/ResourceManager/Resources/Commands.Resources.Test/ScenarioTests))
     - Use `Assert-AreEqual x y` to verify that values are the same
     - Use `Assert-AreNotEqual x y` to verify that values are not the same
@@ -375,7 +375,7 @@ Create these environment variables for the AD scenario tests:
 
 # After Development
 
-Once all of your cmdlets have been created and the appropriate tests have been added, you can open a pull request in the Azure PowerShell repository to have your cmdlets added for the next release. Please make sure to read [CONTRIBUTING.md](https://github.com/Azure/azure-powershell/blob/preview/CONTRIBUTING.md) for more information on how to open a pull request, clean up commits, make sure appropriate files have been added/changed, and more.
+Once all of your cmdlets have been created and the appropriate tests have been added, you can open a pull request in the Azure PowerShell repository to have your cmdlets added to the next release. Please make sure to read [CONTRIBUTING.md](https://github.com/Azure/azure-powershell/blob/preview/CONTRIBUTING.md) for more information on how to open a pull request, clean up commits, make sure appropriate files have been added/changed, and more.
 
 # Misc
 
