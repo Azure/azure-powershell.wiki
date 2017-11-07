@@ -8,7 +8,7 @@ This document describes the incompatibility issues that may occur, and potential
 - Prompt for Login when a cmdlet is executed after a previous login
 - Error when loading an Azure PowerShell module
 
-## Prompt for Login When a Cmdlet is Executed After a Previous Login
+## Symptom: Prompt for Login When a Cmdlet is Executed After a Previous Login
 
 After logging in, and executing a cmdlet, an error like the following is displayed, prompting for a second login:
 
@@ -23,7 +23,7 @@ At line:1 char:1
    let
 ```
 
-### Older Version Stored in User or Global Scope
+### Potential Reason 1: Older Version Stored in User or Global Scope
 
 PowerShell allows installing multiple versions of modules.  Normally, PowerShell will load the latest version of a module unless specifically instructed to load a specific version by using ```Import-Module -RequiredVersion <version>```. Howevere, if modules are installed in multiple directories of the ```PSModulePath```, then the results can be unexpected.  When PowerShell searches for a module in the module path, it will return the latest version stored in the earliest path componenet where the module appears, even if a later version of the module is installed in a subsequent directory in the PSModulePath.
 
@@ -55,7 +55,7 @@ In this case, the earlier version of AzureRM.Profile (3.4.0) will *always* be lo
 
 To resolve this problem, simply remove all versions of Azure PowerShell cmdlets not in the global scope ```%ProgramFiles%\WindowsPowerShell\Modules```.  You can remove modules by physically removing the module directory (for example ```c:\users\<myuser>\Documents\WindowsPowerShell\Modules\AzureRM.Profile```).
 
-### Older / Newer version of Azure Module Installed
+### Potential Reason 2: Older / Newer version of Azure Module Installed
 
 Additionally, because the Azure and AzureRM modules are installed separately, they are not always updated at the same time.  If the 'Azure' module is updated without updating any installed AzureRM modules, then a version of AzureRM.profile that is compatible with the new 'Azure' module, but not compatible with the older 'AzureRM' modules may be loaded by default, and authentication will not work for AzureRM modules.
 
@@ -89,19 +89,11 @@ Naturally, this problem can occur when any installed Azure PowerShell module is 
 
 Note that this problem is permanently resolved staring with version 5.0.0 of Azure PowerShell.  Any version of Azure PowerShell modules after this version my be independently updated without updating all installed Azure PowerShell modules.
 
-## Older Version of AzureRM.Profile Loaded in Session
+## Symptom: Error when Importing an AzureRM module
 
-If an existing PowerShell session has loaded a version of AzureRM.Profile, then that version cannot be replaced with an updated version.  If this occurs, you will see a message like the following:
+When importing an Azure PowerShell module into the current PowerShell Session, you see a message like the following:
 
 ```powershell
-PS C:\WINDOWS\system32> Get-Module
-
-ModuleType Version    Name                                ExportedCommands
----------- -------    ----                                ----------------
-Script     3.4.1      AzureRM.Profile                     {Add-AzureRmAccount, Add-AzureRmEnvironment, Clear-AzureRm...
-Manifest   3.1.0.0    Microsoft.PowerShell.Utility        {Add-Member, Add-Type, Clear-Variable, Compare-Object...}
-Script     1.2        PSReadline                          {Get-PSReadlineKeyHandler, Get-PSReadlineOption, Remove-PS...
-
 PS C:\WINDOWS\system32> Import-Module AzureRM.Compute
 C:\Program Files\WindowsPowerShell\Modules\AzureRM.Compute\4.0.0\AzureRM.Compute.psm1 : This module requires
 AzureRM.Profile version 4.0.0. An earlier version of AzureRM.Profile is imported in the current PowerShell session. Please
@@ -123,11 +115,25 @@ At line:1 char:1
     + CategoryInfo          : ResourceUnavailable: (AzureRM.Compute:String) [Import-Module], PSInvalidOperationExcepti
    on
     + FullyQualifiedErrorId : Modules_ModuleFileNotFound,Microsoft.PowerShell.Commands.ImportModuleCommand
-
-PS C:\WINDOWS\system32>
 ```
 
-To resolve this issue, simply ensure that all AzureRM modules ar eup to date and close the PowerShell session.
+###  Reason: Older Version of AzureRM.Profile Loaded in Session
+
+If an existing PowerShell session has loaded a version of AzureRM.Profile, then that version cannot be replaced with an updated version.  If you receive an error like the one mentioned above, you can determine if this is the issue by looking at the currently imported modules using ```Get-Module```:
+
+```powershell
+PS C:\WINDOWS\system32> Get-Module
+
+ModuleType Version    Name                                ExportedCommands
+---------- -------    ----                                ----------------
+Script     3.4.1      AzureRM.Profile                     {Add-AzureRmAccount, Add-AzureRmEnvironment, Clear-AzureRm...
+Manifest   3.1.0.0    Microsoft.PowerShell.Utility        {Add-Member, Add-Type, Clear-Variable, Compare-Object...}
+Script     1.2        PSReadline                          {Get-PSReadlineKeyHandler, Get-PSReadlineOption, Remove-PS...
+
+P
+```
+
+If you see a version of AzureRM.Profile installed in the session, you can resolve this issue, by ensuring that all AzureRM modules are up to date as shown [above](#potential-reason-1-older-version-stored-in-user-or-global-scope) and closing the PowerShell session.
 
 ## Why Are Incompatibilities Possible
 
