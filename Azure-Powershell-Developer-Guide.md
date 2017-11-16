@@ -367,7 +367,7 @@ Create these environment variables for the AD scenario tests:
 
 ### Recording/Running Tests 
 
--  Use the `Set-TestEnvironment` cmdlet from `Repo-Tasks.psd1` to setup your connection string
+- Set up environment variables using New-TestCredential as described [here](https://github.com/Azure/azure-powershell/blob/preview/documentation/Using-Azure-TestFramework.md)
 - Run the test and make sure you got a generated JSON file that matches the test name in the bin folder under the `SessionRecords` folder
 - Copy this `SessionRecords` folder and place it inside the test project
     - Inside Visual Studio, add all of the generated JSON files, making sure to change the "Copy to Output Directory" property for each one to "Copy if newer"
