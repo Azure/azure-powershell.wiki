@@ -16,7 +16,7 @@ Sendhil Panchadsaram - sepancha@microsoft.com
 vasanthc@microsoft.com
 
 ## High Level Scenarios
-- AddonsRP aims to provide third-party service for resources within Azure. The first third-party service to be provided is VM support for Ubuntu VMs by Canonical. Here, the users can buy any one of the 3 support plan types - Essentials, Standard and Advanced (in order of the comprehensiveness of the support) at a subscription level basis.
+- AddonsRP aims to provide third-party services for resources within Azure. The first third-party service to be provided is VM support for Ubuntu VMs by Canonical. Here, the users can buy any one of the 3 support plan types - Essentials, Standard and Advanced (in order of the comprehensiveness of support) at a subscription level basis.
 
 Users can do the following using Powershell - 
 - Add (Purchase) Support Plan with SupportPlanType as the input 
