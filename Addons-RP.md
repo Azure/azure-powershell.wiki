@@ -63,4 +63,4 @@ Enabled: True or False
 ```
 We have another endpoint which gives the "Enabled" state for all three support plan types at once and hence, thought of adding this as well. "Enabled" implies that ProvisioningState is "Not Found". 
 
-#We aim to release Powershell in the December cycle. I am almost done with the development and will be ready to push code soon after the design review is complete.Thanks!
+# We aim to release Powershell in the December cycle. I am almost done with the development and will be ready to push code soon after the design review is complete.Thanks!
