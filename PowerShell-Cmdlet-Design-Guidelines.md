@@ -494,7 +494,7 @@ public class RemoveFoo
 ```
 
 ### Argument Completers
-PowerShell uses Argument Completers to provide tab completion for users.  At the moment, Azure PowerShell has two argument completers that should be applied to relevant parameters:
+PowerShell uses Argument Completers to provide tab completion for users.  At the moment, Azure PowerShell has two specific argument completers that should be applied to relevant parameters, and one generic argument completer that can be used to tab complete with a given list of values.  To test the completers, run a complete build after you have added the completers (``` msbuild build.proj ```) and ensure that the psm1 file (AzureRM.\<Service\>.psm1) has been added to the psd1 file found in src/Package/Debug/ResourceManager/AzureResourceManager/AzureRM.\<Service\>/AzureRM.\<Service\>.psd1 under "Root Module".
 
 #### Resource Group Completer:
 For any parameter that takes a resource group name, the ResourceGroupCompleter should be applied as an attribute.  This will allow the user to tab through all resource groups in the current subscription.
@@ -514,6 +514,16 @@ using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 [Parameter(Mandatory = false, HelpMessage = "The location of the resource")]
 [LocationCompleter("Microsoft.Batch/operations")]
 public string Location { Get; Set; }
+```
+
+#### Generic Argument Completer
+For any parameter which you would like the user to tab through a list of suggested values (but you do not want to limit the users to only these values), the generic argument completer should be added.
+```cs
+using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
+...
+[Parameter(Mandatory = false, HelpMessage = "The tiers of the plan")]
+[PSArgumentCompleter("Basic", "Premium", "Elite")]
+public string Tier { Get; Set; }
 ```
 
 ## Piping in PowerShell
