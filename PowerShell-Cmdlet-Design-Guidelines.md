@@ -444,7 +444,7 @@ Get-Foo -Foo "name" | Remove-Foo
 
 The `PSFooObject` that is received from `Get-Foo` can then be passed through the pipeline to `Remove-Foo` as the `Foo` parameter.
 
-For more information on piping, see the [Understanding Piping](#understanding-piping) section.
+For more information on piping, see the [Piping in PowerShell doc](https://github.com/Azure/azure-powershell/wiki/Piping-in-PowerShell).
 
 ### ValueFromPipelineByPropertyName
 
@@ -469,7 +469,7 @@ public class SetFoo
 }
 ```
 
-For more information on piping, see the [Understanding Piping](#understanding-piping) section.
+For more information on piping, see the [Piping in PowerShell doc](https://github.com/Azure/azure-powershell/wiki/Piping-in-PowerShell).
 
 ### HelpMessage
 
