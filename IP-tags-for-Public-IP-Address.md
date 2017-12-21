@@ -29,7 +29,7 @@ Usage:
 PS C:\> New-AzureRmPublicIpTag   -IpTagType <String> -Tag <String> 
 
      IpTagType    |    Tag     |
-------------------|------------|
+------------------------------
  FirstPartyUsage  |  \Sql      |
 
 
