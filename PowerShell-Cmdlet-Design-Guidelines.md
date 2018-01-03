@@ -9,6 +9,7 @@
 - [OutputType](#outputtype)
 - [Parameter Conventions](#parameter-conventions)
 - [Parameter Attributes](#parameter-attributes)
+- [AsJob Parameter](#asjob-parameter)
 - [Piping in PowerShell](#piping-in-powershell)
 
 ## What is a Cmdlet?
@@ -525,6 +526,26 @@ using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 [PSArgumentCompleter("Basic", "Premium", "Elite")]
 public string Tier { Get; Set; }
 ```
+
+## AsJob Parameter
+
+All long running operations must implement the -AsJob parameter, which will allow the user to create jobs in the background.  For more information about PowerShell jobs and the -AsJob parameter, read [this doc](https://docs.microsoft.com/en-us/powershell/azure/using-psjobs?view=azurermps-5.1.1).
+
+To implement the -AsJob parameter, simply add the parameter to the end of the parameter list:
+````
+[Parameter(Mandatory = false, HelpMessage = "Run cmdlet in the background")]
+public SwitchParameter AsJob { get; set; }
+````
+Once you add the parameter, please manually test that the job is created and successfully completes when the parameter is specified.  Additionally, please ensure that the help files are updated with this parameter.
+
+To ensure that -AsJob is not broken in future changes, please add a test for this parameter. To update tests to include this parameter, use this pattern:
+````
+$job = Get-AzureRmSubscription
+$job | Wait-Job
+$subcriptions = $job | Receive-Job
+````
+
+
 
 ## Piping in PowerShell
 
