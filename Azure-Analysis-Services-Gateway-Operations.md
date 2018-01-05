@@ -67,3 +67,20 @@ If matched, the server will be created/update with the gateway, otherwise the op
 ### # 2. Set-AzureRmAnalysisServices
 
 `PS C:\> Set-AzureRmAnalysisServices [[-ResourceGroupName] <resourceGroupName>] [[-Name] <name>] ... [[-GatewayName] <gatewayName>]`
+
+# Review Feedback
+
+## General Comments
+- Where are the other CRUD cmdlets for AnalysisServicesGateway?
+- New and changed cmdlets should implement the piping scenarios for InputObject and ResourceID, see: https://github.com/Azure/azure-powershell/wiki/Piping-in-PowerShell#azure-powershell-piping-scenarios
+
+### Get-AzureRmAnlysisServicesGatewayStatus
+- Why is the 'Status' suffix necessary, why is this not simply Get-azureRmAnalysisServicesGateway?
+- I would expect this cmdlet to return all details about a gateway, not just status
+- Is it possible to list Gateways?
+- Please provide sample output.  Output should be Table format by default, with all (and only) relevant data displayed
+- Must implement ResourceId parameter set for use with generic cmdlets, see: https://github.com/Azure/azure-powershell/wiki/Piping-in-PowerShell#azure-powershell-piping-scenarios 
+
+### Remove-AzureRmAnalysisServicesGateway
+ - Must implement ShouldProcess
+ - Must implement ResourceId and InputObject parameter sets, see: https://github.com/Azure/azure-powershell/wiki/Piping-in-PowerShell#azure-powershell-piping-scenarios
