@@ -1,554 +1,310 @@
-# PowerShell Cmdlet Design Guidelines
+# Azure PowerShell Design Guidelines
 
 ## Table of Contents
 
-- [What is a Cmdlet?](#what-is-a-cmdlet)
-- [Sample Cmdlet](#sample-cmdlet)
-- [Naming a Cmdlet](#naming-a-cmdlet)
-- [Cmdlet Attributes](#cmdlet-attributes)
-- [OutputType](#outputtype)
-- [Parameter Conventions](#parameter-conventions)
-- [Parameter Attributes](#parameter-attributes)
+- [Cmdlet Guidelines](#cmdlet-guidelines)
+    - [Cmdlet Naming Conventions](#cmdlet-naming-conventions)
+        - [Verb-Noun Format](#verb-noun-format)
+        - [Pascal Case](#pascal-case)
+        - [Noun Prefix](#noun-prefix)
+        - [Specific Noun](#specific-noun)
+        - [Noun Singularity](#noun-singularity)
+        - [Set vs. Update](#set-vs-update)
+        - [Cmdlet Alias](#cmdlet-alias)
+    - [Output Type](#output-type)
+        - [Returning Wrapped SDK Types](#returning-wrapped-sdk-types)
+        - [Returning No Output](#returning-no-output)
+    - [ShouldProcess](#should-process)
+        - [When to Add the Force Parameter](#when-to-add-the-force-parameter)
+- [Parameter Guidelines](#parameter-guidelines)
+    - [Parameter Naming Conventions](#parameter-naming-conventions)
+        - [Standard Parameter Name](#standard-parameter-name)
+        - [Pascal Case](#pascal-case)
+        - [Singularity](#singularity)
+        - [Parameter Alias](#parameter-alias)
+    - [Bool vs. SwitchParameter](#bool-vs-switchparameter)
+    - [Closed Set of Values](#closed-set-of-values)
+    - [Consistent Parameter Types](#consistent-parameter-types)
+- [Parameter Set Guidelines](#parameter-set-guidelines)
+    - [Parameter Set Naming Conventions](#parameter-set-naming-conventions)
+        - [Pascal Case](#pascal-case)
+    - [Attribute Guidelines](#attribute-guidelines)
+        - [Mutually Exclusive Parameter Sets](#mutually-exclusive-parameter-sets)
+        - [Positional Parameters Limit](#positional-parameters-limit)
+        - [ValueFromPipeline Limit](#valuefrompipeline-limit)
+    - [Required Parameter Sets](#required-parameter-sets)
+        - [Interactive Parameter Set](#interactive-parameter-set)
+        - [ResourceId Parameter Set](#resourceid-parameter-set)
+        - [InputObject Parameter Set](#inputobject-parameter-set)
+- [Piping Guidelines](#piping-guidelines)
+    - [ResourceId](#resourceid)
+    - [InputObject](#inputobject)
 - [AsJob Parameter](#asjob-parameter)
-- [Piping in PowerShell](#piping-in-powershell)
 
-## What is a Cmdlet?
+## Cmdlet Guidelines
 
-A cmdlet is a lightweight command that is used in the Windows PowerShell environment.
-
-How are they used in cooperation with Azure? From [docs.microsoft.com](https://docs.microsoft.com/en-us/powershell/azureps-cmdlets-docs/):
-
-> _Azure PowerShell is a set of modules that provide cmdlets to manage Azure with Windows PowerShell. You can use the cmdlets to create, test, deploy, and manage solutions and services delivered through the Azure platform. In most cases, the cmdlets can be used for the same tasks as the Azure Portal, such as configuring cloud services, virtual machines, virtual networks, and web apps._
-
-## Sample Cmdlet
-
-Below is some of code from the cmdlet `Get-AzureRmSubscription`
-
-```cs
-namespace Microsoft.Azure.Commands.Profile
-{
-    [Cmdlet(VerbsCommon.Get, "AzureRmSubscription", DefaultParameterSetName = ListByIdInTenantParameterSet),
-        OutputType(typeof(PSAzureSubscription))]
-    public class GetAzureRMSubscriptionCommand : AzureRMCmdlet
-    {
-        public const string ListByIdInTenantParameterSet = "ListByIdInTenant";
-        public const string ListByNameInTenantParameterSet = "ListByNameInTenant";
-
-        [Parameter(ParameterSetName = ListByIdInTenantParameterSet, ValueFromPipelineByPropertyName = true, Mandatory = false)]
-        public string SubscriptionId { get; set; }
-
-        [Parameter(ParameterSetName = ListByNameInTenantParameterSet, ValueFromPipelineByPropertyName = true, Mandatory = false)]
-        public string SubscriptionName { get; set; }
-
-        [Parameter(ParameterSetName = ListByIdInTenantParameterSet, ValueFromPipelineByPropertyName = true, Mandatory = false)]
-        [Parameter(ParameterSetName = ListByNameInTenantParameterSet, ValueFromPipelineByPropertyName = true, Mandatory = false)]
-        public string TenantId { get; set; }
-
-        public override void ExecuteCmdlet()
-        {
-	    ...
-        }
-    }
-}
-```
-
-## Naming a Cmdlet
+### Cmdlet Naming Conventions
 
 The following are naming conventions to keep in mind when coming up with a name for your cmdlet.
 
-### Verb-Noun
+#### Verb-Noun Format
 
-Cmdlet names should follow the form _Verb-Noun_, where _Verb_ is a verb from the [list of approved PowerShell verbs](https://msdn.microsoft.com/en-us/library/ms714428(v=vs.85).aspx), and _Noun_ is a specific noun describing a resource within your service.
+Cmdlet names should follow the _Verb-Noun_ format, where the verb is from the [list of approved PowerShell verbs](https://msdn.microsoft.com/en-us/library/ms714428(v=vs.85).aspx), and the noun is a specific noun describing a resource within your service.
 
-**Note**: _Noun_ must be prefixed with _AzureRm_
+#### Pascal Case
 
-In addition to making the above changes, you will also need to add this alias in your `psd1` file in the list titled _AliasesToExport_.
-
-### Specific Noun
-
-From [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
-
-> _Nouns used in cmdlet naming need to be very specific so that the user can discover your cmdlets. Prefix generic nouns such as "server" with a shortened version of the product name. For example, if a noun refers to a server that is running an instance of Microsoft SQL Server, use a noun such as "SQLServer". The combination of specific nouns and the short list of approved verbs enable the user to quickly discover and anticipate functionality while avoiding duplication among cmdlet names._
-
-### Singular Noun
-
-Similar to parameters (mentioned below), avoid using plural nouns when naming cmdlets.
-
-### Pascal Case
-
-From [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
+From the [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
 
 > _Use Pascal case for cmdlet names. In other words, capitalize the first letter of the verb and all terms used in the noun. For example, "Clear-ItemProperty"._
 
-### Cmdlet Alias
+#### Noun Prefix
 
-If you think there should be different ways to call your cmdlet (_e.g.,_ `Add-AzureRmAccount` and `Login-AzureRmAccount`, or `Add-AzureRmDataLakeAnalyticsDataSource` and `Add-AdlAnalyticsDataSource`), you can add an alias attribute to your cmdlet to allow for this functionality. 
+For ARM cmdlets, the noun must be prefixed with `AzureRm`. For RDFE and data plane cmdlets, the noun must be prefixed with `Azure`.
 
-```cs
-[Cmdlet(VerbsCommon.Remove, "Foo")]
-[Alias("Uninstall-Foo")]
-public class RemoveFoo
-{
-    ...
+#### Specific Noun
 
-    public override void ExecuteCmdlet()
-    {
-        if (ShouldProcess(target, actionMessage))
-        {
-            // make changes
-        }
-    }
-}
-```
+From the [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
 
-## Cmdlet Attributes
+> _Nouns used in cmdlet naming need to be very specific so that the user can discover your cmdlets. Prefix generic nouns such as "server" with a shortened version of the product name. For example, if a noun refers to a server that is running an instance of Microsoft SQL Server, use a noun such as "SQLServer". The combination of specific nouns and the short list of approved verbs enable the user to quickly discover and anticipate functionality while avoiding duplication among cmdlet names._
 
-The following are attributes of a cmdlet that may appear in your cmdlets.
+#### Noun Singularity
 
-### SupportsShouldProcess
-
-From [Cmdlet Attribute Declaration](https://msdn.microsoft.com/en-us/library/system.management.automation.cmdletcommonmetadataattribute.supportsshouldprocess(v=vs.85).aspx):
-
-> _All commands that change the system should include the **SupportsShouldProcess** keyword when declaring the attribute. If the ShouldProcess method returns true, the command should perform its action. If the ShouldProcess method returns false, the action should not be taken._
-> 
-> _If a command supports the ShouldProcess method, the **Confirm** and **WhatIf** parameters are added to the command by the Windows PowerShell runtime._
-
-```cs
-[Cmdlet(VerbsCommon.Remove, "Foo", SupportsShouldProcess = true)]
-public class RemoveFoo
-{
-    ...
-
-    public override void ExecuteCmdlet()
-    {
-        if (ShouldProcess(target, actionMessage))
-        {
-            // make changes
-        }
-    }
-}
-```
-
-By default, `ShouldProcess` interacts with the cmdlet `ConfirmImpact` and the user's `$ConfirmPreference` setting to decide whether to prompt the user before continuing cmdlet processing. The `$ConfirmPreference` determines the level at which confirmation automatically occurs, and no prompt is shown. If the `ConfirmImpact` specified in a cmdlet is at or below the level of `$ConfirmPreference`, then processing occurs automatically without displaying a prompt. Since both `ConfirmImpact` and `$ConfirmPreference` are set by default to `Medium`, this means that, by default, no confirmation prompt is shown and the cmdlet executes normally.
-
-PowerShell has several tools that allow users to explore and control what happens during execution of cmdlets, and this change in implementation allows them to use these tools.
-
-Users who specify the `-Confirm` parameter on the command prompt will automatically be prompted for **any** call to `ShouldProcess`, and can decide whether to continue processing. Users can increase or decrease their `$ConfirmPreference` level to decide which kinds of changes will be confirmed automaticlaly without user interaction.
-
-Users can specify the `-WhatIf` parameter to see all the `ShouldProcess` prompts that would occur during exeuction of a cmdlet, without actually making any changes.
-
-Some cmdlets required additional confirmation. For example, if a cmdlet would destroy existing resources in some circumstances, the cmdlet might detect that condition and prompt the user to verify before continuing. Overwriting an existing resource during resource creation, overwriting a file when downloading data, deleting a resource that is currently in use, or deleting a container that contains additional resources are all example of this pattern. To implement additional confirmation, and allow scripts to opt out of additional prompts, the above pattern is enhanced with calles to `ShouldContinue()` and the `Force` parameter:
-
-```cs
-if (ShouldProcess(target, actionMessage))
-{
-    // do processing and check whether additional prompting is required
-
-    if (Force || ShouldContinue(shouldContinueWarning, shouldContinueCaption))
-    {
-        // make change that required confirmation
-    }
-}
-```
-
-Notice that to _automatically skip prompts_ for such a cmdlet requires the user to supply the `Force` parameter.
-
-```
-Remove-Foo -Force
-```
-
-Also note that if you are unsure of the `$ConfirmPreference` setting int he current environment, you can skip both sets of prompts using the following:
-
-```
-Remove-Foo -Force -Confirm:$false
-```
-
-#### Additional Common Methods
-
-The following method overloads were added to `AzurePSCmdlet`. Partners may use these methods to properly implement confirmation in the implementation of `ProcessRecord()`.
-
-```cs
-/// <summary>
-/// Prompt for confirmation depending on the ConfirmImpact level. By default, no confirmation prompt occurs
-/// unless ConfirmImpact > $ConfirmPreference. Guarding the actions of a cmdlet with this method will enable
-/// to support -WhatIf and -Confirm parameters.
-/// </summary>
-/// <param name="processMessage">The change being made to the resource</param>
-/// <param name="target">The resource that is being changed</param>
-/// <param name="action">The action to perform if confirmed</param>
-void ConfirmAction(string processMessage, string target, Action action);
-
-/// <summary>
-/// Guards execution of the given action using ShouldProcess and ShouldContinue. The optional useShouldContinue
-/// predicate determines whether ShouldContinue should be called for this particular action (e.g., a resource
-/// is being overwritten). By Default, only ShouldProcess will be executed unless useShouldContinue returns
-/// true. Cmdlets that use this method overload must have a Force parameter. Guarding the actions of a
-/// cmdlet with this method will enable the cmdlet to support -WhatIf and -Confirm parameters.
-/// </summary>
-/// <param name="force">Do not display a ShouldContinue prompt under any circumstances</param>
-/// <param name="continueMessage">A user prompt to confirm the destructive change if useShouldContinue returns true</param>
-/// <param name="processMessage">A description of the normal action performed by the cmdlet.</param>
-/// <param name="target">The resource that is being changed</param>
-/// <param name="action">The action to perform if confirmed</param>
-/// <param name="useShouldContinue">A predicate indicating whether ShouldContinue should be invoked for this action</param>
-void ConfirmAction(bool force, string continueMessage, string processMessage, string target, Action action, Func<bool> useShouldContinue);
-```
-
-### ConfirmImpact
-
-From [Cmdlet Attribute Declaration](https://msdn.microsoft.com/en-us/library/system.management.automation.confirmimpact(v=vs.85).aspx):
-
-> _Defines the impact level of the action performed by the cmdlet. For example, cmdlets may have a high, medium, or low risk of losing data._
-
-Below are the possible `ConfirmImpact` values
-
-| Member name          | Description                                                                                                    |
-|----------------------|----------------------------------------------------------------------------------------------------------------|
-| High   | This action is potentially highly "destructive" and should be confirmed by default unless otherwise specified. |
-| Low   | This action only needs to be confirmed when the user has requested the low-impact changes must be confirmed.   |
-| Medium | This action should be confirmed in most scenarios where confirmation is requested.                             |
-| None  | There is never any need to confirm this action.                                                                |
-
-```cs
-[Cmdlet(VerbsCommon.Remove, "Foo", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.Medium)]
-public class RemoveFoo
-{
-    ...
-
-    public override void ExecuteCmdlet()
-    {
-        if (ShouldProcess(target, actionMessage))
-        {
-            // make changes
-        }
-    }
-}
-```
-
-### DefaultParameterSetName
-
-From [Cmdlet Attribute Declaration](https://msdn.microsoft.com/en-us/library/ms714420(v=vs.85).aspx):
-
-> _Optional named parameter. Specifies the default parameter set that the Windows PowerShell runtime attempts to use when it cannot determine which parameter set to use. Notice that this situation can be eliminated by making the unique parameter of each parameter set a mandatory parameter._
-
-```cs
-[Cmdlet(VerbsCommon.Remove, "Foo", DefaultParameterSetName = "ParameterSetTwo")]
-public class RemoveFoo
-{
-    [Parameter(
-        ParameterSetName = "ParameterSetOne",
-        Mandatory = false)]
-    public string ParameterOne { get; set; }
-
-    [Parameter(
-        ParameterSetName = "ParameterSetTwo",
-        Mandatory = false)]
-    public string ParameterTwo { get; set; }
-
-    public override void ExecuteCmdlet()
-    {
-        ...
-    }
-}
-```
-
-In the example above, if `Remove-Foo` was called with no parameters, PowerShell wouldn't know whether to use `ParameterSetOne` or `ParameterSetTwo`; however, because `DefaultParameterSetName` is defined in this cmdlet, PowerShell will use `ParameterSetTwo`.
-
-## OutputType
-
-The `OutputType` attribute defines what type is returned by the cmdlet; an object of the specified type will be written to the pipeline. To do this, use the `WriteObject` method, and pass through the object that is to be returned.
-
-```cs
-[Cmdlet(VerbsCommon.Remove, "Foo"),
-    OutputType(typeof(string))]
-public class RemoveFoo
-{
-    ...
-
-    public override void ExecuteCmdlet()
-    {
-        WriteObject("This string has been returned from Remove-Foo");
-    }
-}
-```
-
-If the cmdlet produces no output, it should implement a `PassThru` parameter.
-
-## Parameter Conventions
-
-The following are naming conventions to keep in mind when coming up with a name for your parameter.
-
-### Standard Parameter Name
-
-From [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
-
-> _Your cmdlet should use standard parameter names so that the user can quickly determine what a particular parameter means. If a more specific name is required, use a standard parameter name, and then specify a more specific name as an alias. For example, the `Get-Service` cmdlet has a parameter that has a generic name (**Name**) and a more specific alias (**ServiceName**). Both terms can be used to specify the parameter._
-
-### Singular Noun
-
-From [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
+Similar to parameters (mentioned below), avoid using plural nouns when naming cmdlets. From the [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
 
 > _Avoid using plural names for parameters whose value is a single element. This includes parameters that take arrays or lists because the user might supply an array or list with only one element._
 >
 >_Plural parameter names should be used only in those cases where the value of the parameter is always a multiple-element value. In these cases, the cmdlet should verify that multiple elements are supplied, and the cmdlet should display a warning to the user if multiple elements are not supplied._
 
-### Pascal Case
+#### Set vs. Update
 
-From [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
+If your cmdlet is performing a **PATCH** operation (_i.e._, a partial replacement on the server), then the cmdlet should use the verb `Update`.
 
-> _Use Pascal case for parameter names. In other words, capitalize the first letter of each word in the parameter name, including the first letter of the name. For example, the parameter name **ErrorAction** uses the correct capitalization._
+If your cmdlet is performing a **PUT** operation (_i.e._, a full replacement on the server), the the cmdlet should use the verb `Set`.
 
-### List of Options
+#### Cmdlet Alias
 
-From [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
+If you there is a separate nomenclature for your service and/or resource, or if you would like to shorten the name of the cmdlet so it's easier to remember, you can add an alias attribute to your cmdlet to allow for this functionality.
+
+### Output Type
+
+Specified by the `OutputType` attribute, this piece of metadata lets the user know what the type of the object returned by the cmdlet is (found in the **Outputs** section of a cmdlet's help content).
+
+#### Returning Wrapped SDK Types
+
+In most cases, cmdlets will be returning an object corresponding to a resource(s) that a user is performing an action on. Rather than returning the .NET SDK type for that resource (exposing .NET SDK types in PowerShell cmdlets is _strongly_ discouraged), we suggest creating a new class that wraps this .NET SDK type, allowing for breaking changes in the underlying type while avoiding breaking changes in the PowerShell type.
+
+For example, the `Get-AzureRmVM` cmdlet uses the .NET SDK to retrieve objects of the `VirtualMachine` type, but a new class, `PSVirtualMachine`, was created to wrap the type from the .NET SDK, and is returned by the cmdlet. If, in the future, the `VirtualMachine` type in the .NET SDK has a property removed, that property can still be maintained in PowerShell by adding it to the `PSVirtualMachine` and recreating the value, thus avoiding a breaking change in the cmdlet(s).
+
+#### Returning No Output
+
+In the case where your cmdlet doesn't return any output (_e.g._, removing, starting, stopping a resource), the cmdlet should implement the `PassThru` parameter and the `OutputType` should be set to `bool`. The `PassThru` parameter is a `SwitchParameter` set by the user to signal that they would like to receive output from a cmdlet which does not return anything. If the `PassThru` parameter is provided, you should return the value `true` so the user is made aware that the operation was successful. If the operation was unsuccessful, then the cmdlet should throw an exception.
+
+### ShouldProcess
+
+If a cmdlet makes any changes to an object on the server (_e.g._, create, delete, update, start, stop a resource), the cmdlet should implement `ShouldProcess`. This property adds the `WhatIf` and `Confirm` parameters to the cmdlet: `WhatIf` is a `SwitchParameter` that, when provided by the user, doesn't execute the part of the cmdlet responsible for making the changes to the object, but rather displays a message alerting the user of the action that is to be performed on the object; `Confirm` is a `SwitchParameter` that, when provided by the user, prompts the user for confirmation that they want to continue with the execution of the cmdlet.
+
+More information about `ShouldProcess` can be found in the [Should Process and Confirm Impact](https://github.com/Azure/azure-powershell-pr/wiki/ShouldProcess-and-ConfirmImpact) document.
+
+#### When to Add the Force Parameter
+
+The `Force` parameter is reserved for special scenarios where additional confirmation from the user is required. From the above document on [Should Process and Confirm Impact](https://github.com/Azure/azure-powershell-pr/wiki/ShouldProcess-and-ConfirmImpact) document:
+
+> _Some cmdlets required additional confirmation. For example, if a cmdlet would destroy existing resources in some circumstances, the cmdlet might detect that condition and prompt the user to verify before continuing. Overwriting an existing resource during resource creation, overwriting a file when downloading data, deleting a resource that is currently in use, or deleting a container that contains additional resources are all example of this pattern. To implement additional confirmation, and allow scripts to opt out of additional prompts, the above pattern is enhanced with calles to `ShouldContinue()` and the `Force` parameter._
+
+## Parameter Guidelines
+
+### Parameter Naming Conventions
+
+The following are naming conventions to keep in mind when coming up with a name for your parameters.
+
+In addition, a recommended list of parameter names can be found [here](https://msdn.microsoft.com/en-us/library/ms714468(v=vs.85).aspx).
+
+#### Standard Parameter Name
+
+From the [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
+
+> _Your cmdlet should use standard parameter names so that the user can quickly determine what a particular parameter means. If a more specific name is required, use a standard parameter name, and then specify a more specific name as an alias. For example, the `Get-Service` cmdlet has a parameter that has a generic name (**Name**) and a more specific alias (**ServiceName**). Both terms can be used to specify the parameter._
+
+#### Pascal Case
+
+Similar to cmdlets (mentioned above), parameters should follow pascal casing.From the [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
+
+> _Use Pascal case for cmdlet names. In other words, capitalize the first letter of the verb and all terms used in the noun. For example, "Clear-ItemProperty"._
+
+#### Singularity
+
+From the [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
+
+> _Avoid using plural names for parameters whose value is a single element. This includes parameters that take arrays or lists because the user might supply an array or list with only one element._
+>
+>_Plural parameter names should be used only in those cases where the value of the parameter is always a multiple-element value. In these cases, the cmdlet should verify that multiple elements are supplied, and the cmdlet should display a warning to the user if multiple elements are not supplied._
+
+#### Parameter Alias
+
+If you there is a separate nomenclature for the parameter name, or if you would like to shorten the name of the parameter so it's easier to remember, you can add an alias attribute to your parameter to allow for this functionality.
+
+### Bool vs. SwitchParameter
+
+Parameters of type `bool` are _strongly_ discouraged in PowerShell. The `SwitchParameter` type of a parameter acts a flag that signals whether or not some action should be taken based on if the parameter was provided or not. From the [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
+
+> _If your parameter takes only true and false, define the parameter as type SwitchParameter. A switch parameter is treated as true when it is specified in a command. If the parameter is not included in a command, Windows PowerShell considers the value of the parameter to be false. Do not define Boolean parameters._
+
+### Closed Set of Values
+
+If there is a closed set of values applicable for a given parameter, use either a `ValidateSet`, enumeration type, or an `ArgumentCompleter`. This functionality allows users to tab through the different values they can provide. From the [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
 
 > _There are two ways to create a parameter whose value can be selected from a set of options._
 > 
 > - _Define an enumeration type (or use an existing type) that specifies the valid values. Then, use the enumeration type to create a parameter of that type._
 > - _Add the **ValidateSet** attribute to the parameter declaration._
 
-### SwitchParameter
-
-From [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
-
-> _If your parameter takes only **true** or **false**, definie the parameter as type **SwitchParameter**. A switch parameter is treated as **true** when it is specified in a command. If the parameter is not included in a  command, Windows PowerShell considers the value of the parameter to be **false**. Do not define Boolean parameters._
+In addition, you can choose to add an `ArgumentCompleter` to a parameter to allow users to tab through a closed set of values, _but this does not restrict users on the values they can provide._ For more information on `ArgumentCompleters`, please see the [below section](#argument-completers)
 
 ### Consistent Parameter Types
 
-From [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
+From the [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
 
 > _When the same parameter is used by multiple cmdlets, always use the same parameter type. For example, if the **Process** parameter is an **Int16** type for one cmdlet, do not make the **Process** parameter for another cmdlet a **UInt16** type._
 
-### Support Parameter Sets
+## Parameter Set Guidelines
 
-From [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
+### Parameter Set Naming Conventions
 
-> _A cmdlet is intended to accomplish a single purpose. However, there is frequently more than one way to describe the operation or the operation target. For example, a process might be identified by its name, by its identifier, or by a process object. The cmdlet should support all the reasonable representations of its targets. Normally, the cmdlet satisfies this requirement by specifying sets of parameters (referred to as parameter sets) that operate together. A single parameter can belong to any number of parameter sets._
-> 
-> _When you specify parameter sets, set only one parameter in the set to **ValueFromPipeline**._
-> 
-> _When parameter sets are used, the default parameter set is defined by the **Cmdlet** attribute. The default parameter set should include the parameters most likely to be used in an interactive Windows PowerShell session._
+The following are naming conventions to keep in mind when coming up with a name for your parameter set.
 
-## Parameter Attributes
+#### Pascal Case
 
-### Mandatory
+Similar to cmdlets (mentioned above), parameter set names should follow pascal casing. From the [Strongly Encouraged Development Guidelines](https://msdn.microsoft.com/en-us/library/dd878270(v=vs.85).aspx):
 
-_**Parameters should be explicitly marked as Mandatory or not**_
+> _Use Pascal case for cmdlet names. In other words, capitalize the first letter of the verb and all terms used in the noun. For example, "Clear-ItemProperty"._
 
-From [Parameter Attribute Declaration](https://msdn.microsoft.com/en-us/library/ms714348(v=vs.85).aspx):
+### Attribute Guidelines
 
-> _Optional named parameter. **True** indicates the cmdlet parameter is required. If a required parameter is not provided when a cmdlet is invoked, Windows PowerShell prompts the user for a parameter value. The default is **false**._
+The following are guidelines that should be followed when working with the attributes of a parameter set.
 
-```cs
-[Parameter(Mandatory = false)]
-public string Foo { get; set; }
+#### Mutually Exclusive Parameter Sets
+
+For PowerShell to determine which parameter set a user is intending to use with a set of provided parameters, the parameter sets need to be designed in such a way that they are mutually exclusive. From the remarks section of [Parameter Attribute Declaration](https://msdn.microsoft.com/en-us/library/ms714348(v=vs.85).aspx):
+
+> _Each parameter set must have at least one unique parameter. Good cmdlet design indicates this unique parameter should also be mandatory if possible. If your cmdlet is designed to be run without parameters, the unique parameter cannot be mandatory._
+
+#### Positional Parameters Limit
+
+It is possibile to call a PowerShell cmdlet without providing the parameter names, but just the values you would like to pass through. This is done by specifying the position at which the value of each parameter should be provided by using the `Position` property for a parameter.  However, when there are too many positional parameters in a single parameter set, it can be difficult for the user to remember the exact ordering in which the parameter values should be provided. From the remarks section of [Parameter Attribute Declaration](https://msdn.microsoft.com/en-us/library/ms714348(v=vs.85).aspx):
+
+> _When you specify positional parameters, limit the number of positional parameters in a parameter set to less than five. And, positional parameters do not have to be contiguous. Positions 5, 100, and 250 work the same as positions 0, 1, and 2._ 
+
+In addition, there should be no two parameters with the same position in the same parameter set. From the remarks section of [Parameter Attribute Declaration](https://msdn.microsoft.com/en-us/library/ms714348(v=vs.85).aspx):
+
+> _No parameter set should contain more than one positional parameter with the same position._
+
+#### ValueFromPipeline Limit
+
+Allowing the user to pipe an object from one cmdlet to another is a major scenario in PowerShell, but allowing multiple parameters in the same parameter set to accept their value from the pipeline can cause issues. From the remarks section of [Parameter Attribute Declaration](https://msdn.microsoft.com/en-us/library/ms714348(v=vs.85).aspx):
+
+> _Only one parameter in a parameter set should declare ValueFromPipeline = true. Multiple parameters can define ValueFromPipelineByPropertyName = true._
+
+### Required Parameter Sets
+
+In most Azure PowerShell cmdlets, there is a bare minimum of three parameter sets that need to be implemented.
+
+#### Interactive Parameter Set
+
+This parameter set should be implemented by _every_ cmdlet - in most cases, the user provides the name of the resource that they are acting upon (`Name`) and the resource group in which they are acting in (`ResourceGroupName`).
+
+The interactive parameter set **will always be the default parameter set** for a cmdlet (specified by the `DefaultParameterSetName` property in the `Cmdlet` attribute). This means that when PowerShell is unable to determine which parameter set a user is in, it will default to the interactive parameter set and prompt the user to provide values for the missing mandatory parameters.
+
+#### ResourceId Parameter Set
+
+This parameter set should be implemented by _every_ cmdlet - the user is able to provide a `ResourceId` string or GUID from the Azure Portal, or from one of the generic resources cmdlets (more information about that below in the piping section), and act upon the given resource associated with the id. The typical `Name` and `ResourceGroupName` parameters are replaced by a single `ResourceId` parameter of type string.
+
+#### InputObject Parameter Set 
+
+This parameter should be implemented by _most_ cmdlets - the user is able to take the object returned from the `Get`, `New`, or `Set` cmdlets (or other cmdlets that return the common resource) and provide it to the `InputObject` parameter for a cmdlet that acts upon the same resource. The typical `Name` and `ResourceGroupName` parameters are retrieved from the `InputObject` that the user is passing through.
+
+## Piping Guidelines
+
+Piping is an important scenario for cmdlets to have enabled in PowerShell. For more information on how piping works and for examples of its usage, please see the [Piping in PowerShell](https://github.com/Azure/azure-powershell-cmdlet-review-pr/blob/master/documentation/piping-in-powershell.md) document.
+
+Below are the two main piping scenarios that should be applied in the cmdlets with the corresponding parameter sets.
+
+### ResourceId
+
+In this scenario, the user is able to pipe the result of a generic resources cmdlet into a cmdlet that accepts `ResourceId`. The below example shows how a user can use the generic resources cmdlet `Find-AzureRmResource` to get all resources of type `Foo` and remove them:
+
+```powershell
+Find-AzureRmResource -ResourceType Microsoft.Foo/foo | Remove-AzureRmFoo
 ```
 
-**Note**: the _Mandatory_ attribute can be used when you have multiple parameter sets to make sure the unique parameter within each parameter set is provided, helping with any ambiguity.
+For more information on enabling the `ResourceId` piping scenario and more examples, please see the ["Using the `ResourceId` parameter"](https://github.com/Azure/azure-powershell-cmdlet-review-pr/blob/master/documentation/piping-in-powershell.md#using-the-resourceid-parameter) section of the _Piping in PowerShell_ document. 
 
-### ParameterSetName
+### InputObject
 
-From [Parameter Attribute Declaration](https://msdn.microsoft.com/en-us/library/ms714348(v=vs.85).aspx):
+In this scenario, the user is able to pipe the result of a cmdlet that returns a resource into a cmdlet that accepts that resource as an `InputObject`. The below example shows how a user can get a `Foo` object from one cmdlet and pipe it to a cmdlet that removes it:
 
-> _Optional named parameter. Specifies the parameter set that this cmdlet parameter belongs to. If no parameter set is specified, the parameter belongs to all parameter sets._
-
-```cs
-[Parameter(ParameterSetName = "ParameterSetFoo", Mandatory = false)]
-public string Foo { get; set; }
+```powershell
+Get-AzureRmFoo -Name "FooName" -ResourceGroupName "RG" | Remove-AzureRmFoo
 ```
 
-### Position
+For more information on enabling the `InputObject` piping scenario and more examples, please see the ["Using the `InputObject` parameter"](https://github.com/Azure/azure-powershell-cmdlet-review-pr/blob/master/documentation/piping-in-powershell.md#using-the-inputobject-parameter) section of the _Piping in PowerShell_ document.
 
-From [Parameter Attribute Declaration](https://msdn.microsoft.com/en-us/library/ms714348(v=vs.85).aspx):
+## AsJob Parameter
 
-> _Optional named parameter. Specifies the position of the parameter within a Windows PowerShell command._
+All long running operations must implement the `-AsJob` parameter, which will allow the user to create jobs in the background. For more information about PowerShell jobs and the -AsJob parameter, read [this doc](https://docs.microsoft.com/en-us/powershell/azure/using-psjobs).
 
-The position attribute allows the user to pass through a value to a given a parameter without having to call the parameter name. For example, if the parameter in the following cmdlet
+To implement the `-AsJob` parameter, simply add the parameter to the end of the parameter list:
 
-```cs
-[Cmdlet(VerbsCommon.Remove, "Foo")]
-public class RemoveFoo
-{
-    [Parameter(Mandatory = true)]
-    public string Foo { get; set; }
+````cs
+[Parameter(Mandatory = false, HelpMessage = "Run cmdlet in the background")]
+public SwitchParameter AsJob { get; set; }
+````
 
-    public override void ExecuteCmdlet()
-    {
-        ...
-    }
-}
-```
+Once you add the parameter, please manually test that the job is created and successfully completes when the parameter is specified.  Additionally, please ensure that the help files are updated with this parameter.
 
-was changed to 
+To ensure that `-AsJob` is not broken in future changes, please add a test for this parameter. To update tests to include this parameter, use the following pattern:
 
-```cs
-[Parameter(Position = 0, Mandatory = true)]
-public string Foo { get; set; }
-```
+````powershell
+$job = Get-AzureRmSubscription
+$job | Wait-Job
+$subcriptions = $job | Receive-Job
+````
 
-Then the command would change from
+## Argument Completers
 
-```
-Remove-Foo -Foo "name"
-```
+PowerShell uses Argument Completers to provide tab completion for users.  At the moment, Azure PowerShell has two specific argument completers that should be applied to relevant parameters, and one generic argument completer that can be used to tab complete with a given list of values.
 
-to
+### Resource Group Completer
 
-```
-Remove-Foo "name"
-```
+For any parameter that takes a resource group name, the `ResourceGroupCompleter` should be applied as an attribute.  This will allow the user to tab through all resource groups in the current subscription.
 
-**Note**: only use the position attribute on parameters when the parameter set will contain at most four parameters. This will make it easier for users to remember the order of the parameters they are using for your cmdlet.
-
-### ValueFromPipeline
-
-From [Parameter Attribute Declaration](https://msdn.microsoft.com/en-us/library/ms714348(v=vs.85).aspx):
-
-> _Optional named parameter. **True** indicates that the cmdlet parameter takes its value from a pipeline object. Specify this keyword if the cmdlet accesses the complete object, not just a property of the object. The default is **false**._
-
-If we had two cmdlets `Get-Foo` and `Remove-Foo`, defined as follows
-
-```cs
-[Cmdlet(VerbsCommon.Get, "Foo"),
-    OutputType(typeof(PSFooObject))]
-public class GetFoo
-{
-    [Parameter(Mandatory = false)]
-    public string Foo { get; set; }
-	
-	public override void ExecuteCmdlet()
-	{
-        ...
-    }
-}
-```
-
-```cs
-[Cmdlet(VerbsCommon.Remove, "Foo")]
-public class RemoveFoo
-{
-    [Parameter(ValueFromPipeline = true, Mandatory = false)]
-    public PSFooObject Foo { get; set; }
-
-    public override void ExecuteCmdlet()
-    {
-        ...
-    }
-}
-```
-
-we could then execute the following command:
-
-```
-Get-Foo -Foo "name" | Remove-Foo
-```
-
-The `PSFooObject` that is received from `Get-Foo` can then be passed through the pipeline to `Remove-Foo` as the `Foo` parameter.
-
-For more information on piping, see the [Piping in PowerShell doc](https://github.com/Azure/azure-powershell/wiki/Piping-in-PowerShell).
-
-### ValueFromPipelineByPropertyName
-
-From [Parameter Attribute Declaration](https://msdn.microsoft.com/en-us/library/ms714348(v=vs.85).aspx):
-
-> _Optional named parameter. **True** indicates that the cmdlet parameter takes its value from a property of a pipeline object that has either the same name or the same alias as this parameter. For example, if the cmdlet has a **Name** parameter and the pipeline object also has a **Name** property, the value of the **Name** property is assigned to the **Name** parameter of the cmdlet. The default is **false**._
-
-```cs
-[Cmdlet(VerbsCommon.Set, "Foo")]
-public class SetFoo
-{
-    [Parameter(ValueFromPipelineByPropertyName = true, Mandatory = false)]
-    public string Name { get; set; }
-
-    [Parameter(ValueFromPipelineByPropertyName = true, Mandatory = false)]
-    public string ResourceGroup { get; set; }
-
-    public override void ExecuteCmdlet()
-    {
-        ...
-    }
-}
-```
-
-For more information on piping, see the [Piping in PowerShell doc](https://github.com/Azure/azure-powershell/wiki/Piping-in-PowerShell).
-
-### HelpMessage
-
-_**Parameters should always include the HelpMessage attribute.**_
-
-From [Parameter Attribute Declaration](https://msdn.microsoft.com/en-us/library/ms714348(v=vs.85).aspx):
-
-> _Optional named parameter. Specifies a short description of the parameter. Windows PowerShell displays this message when a cmdlet is run and a mandatory parameter is not specified._
-
-```cs
-[Cmdlet(VerbsCommon.Remove, "Foo")]
-public class RemoveFoo
-{
-    [Parameter(Mandatory = false, HelpMessage = "The PSFooObject to remove.")]
-    public PSFooObject Foo { get; set; }
-
-    public override void ExecuteCmdlet()
-    {
-        ...
-    }
-}
-```
-
-### Argument Completers
-PowerShell uses Argument Completers to provide tab completion for users.  At the moment, Azure PowerShell has two specific argument completers that should be applied to relevant parameters, and one generic argument completer that can be used to tab complete with a given list of values.  To test the completers, run a complete build after you have added the completers (``` msbuild build.proj ```) and ensure that the psm1 file (AzureRM.\<Service\>.psm1) has been added to the psd1 file found in src/Package/Debug/ResourceManager/AzureResourceManager/AzureRM.\<Service\>/AzureRM.\<Service\>.psd1 under "Root Module".
-
-#### Resource Group Completer:
-For any parameter that takes a resource group name, the ResourceGroupCompleter should be applied as an attribute.  This will allow the user to tab through all resource groups in the current subscription.
 ```cs
 using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 ...
 [Parameter(Mandatory = false, HelpMessage = "The resource group name")]
 [ResourceGroupCompleter]
-public string ResourceGroupName { Get; Set; }
+public string ResourceGroupName { get; set; }
 ```
 
-#### Location Completer:
-For any parameter that takes a location, the LocationCompleter should be applied as an attribute.  In order to use the LocationCompleter, you must input as an argument all of the Providers/ResourceTypes used by the cmdlet.  The user will then be able to tab through locations that are valid for all of the Providers/ResourceTypes specified.
+### Location Completer
+
+For any parameter that takes a location, the `LocationCompleter` should be applied as an attribute.  In order to use the `LocationCompleter`, you must input as an argument all of the Providers/ResourceTypes used by the cmdlet.  The user will then be able to tab through locations that are valid for all of the Providers/ResourceTypes specified.
+
 ```cs
 using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 ...
 [Parameter(Mandatory = false, HelpMessage = "The location of the resource")]
 [LocationCompleter("Microsoft.Batch/operations")]
-public string Location { Get; Set; }
+public string Location { get; set; }
 ```
 
-#### Generic Argument Completer
+### Generic Argument Completer
+
 For any parameter which you would like the user to tab through a list of suggested values (but you do not want to limit the users to only these values), the generic argument completer should be added.
+
 ```cs
 using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 ...
 [Parameter(Mandatory = false, HelpMessage = "The tiers of the plan")]
 [PSArgumentCompleter("Basic", "Premium", "Elite")]
-public string Tier { Get; Set; }
+public string Tier { get; set; }
 ```
-
-## AsJob Parameter
-
-All long running operations must implement the -AsJob parameter, which will allow the user to create jobs in the background.  For more information about PowerShell jobs and the -AsJob parameter, read [this doc](https://docs.microsoft.com/en-us/powershell/azure/using-psjobs?view=azurermps-5.1.1).
-
-To implement the -AsJob parameter, simply add the parameter to the end of the parameter list:
-````
-[Parameter(Mandatory = false, HelpMessage = "Run cmdlet in the background")]
-public SwitchParameter AsJob { get; set; }
-````
-Once you add the parameter, please manually test that the job is created and successfully completes when the parameter is specified.  Additionally, please ensure that the help files are updated with this parameter.
-
-To ensure that -AsJob is not broken in future changes, please add a test for this parameter. To update tests to include this parameter, use this pattern:
-````
-$job = Get-AzureRmSubscription -AsJob
-$job | Wait-Job
-$subcriptions = $job | Receive-Job
-````
-
-
-
-## Piping in PowerShell
-
-Please view our document on [Piping in PowerShell](https://github.com/Azure/azure-powershell/wiki/Piping-in-PowerShell) for more information on how the pipeline works, samples of different scenarios, and the different scenarios of piping that Azure PowerShell requires.
-
-For more information on piping, see the article ["Understanding the Windows PowerShell Pipeline"](https://msdn.microsoft.com/en-us/powershell/scripting/getting-started/fundamental/understanding-the-windows-powershell-pipeline).
