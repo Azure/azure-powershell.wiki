@@ -18,11 +18,31 @@
 
  * Sample of end-to-end usage
 
-`PS C:\windows\system32> Update-AzureStorageBlobDefaultServiceVersion-DefaultServiceVersion 2017-04-17`
+`PS C:\windows\system32> Update-AzureStorageServiceProperty -ServiceType Blob -DefaultServiceVersion 2017-04-17`
 
-`PS C:\windows\system32> Get-AzureStorageBlobDefaultServiceVersion`
+`PS C:\windows\system32> Get-AzureStorageServiceProperty -ServiceType Blob`
 
-`2017-04-17`
+`Logging.Version                     : 1.0`
+
+`Logging.LoggingOperations           : None`
+
+`Logging.RetentionDays               : `
+
+`HourMetrics.Version                 : 1.0`
+
+`HourMetrics.MetricsLevel            : ServiceAndApi`
+
+`HourMetrics.RetentionDays           : 7`
+
+`MinuteMetrics.Version               : 1.0`
+
+`MinuteMetrics.MetricsLevel          : None`
+
+`MinuteMetrics.RetentionDays         : `
+
+`Cors                                : `
+
+`DefaultServiceVersion               : 2017-07-29`
 
 
 ## Syntax changes
@@ -31,16 +51,14 @@
 
 ```powershell
 
-Get-AzureStorageBlobDefaultServiceVersion[-Context <IStorageContext>] [<CommonParameters>]
 
-Update-AzureStorageBlobDefaultServiceVersion[-DefaultServiceVersion] <String> [-PassThru]
- [-Context <IStorageContext>] [<CommonParameters>]
+Get-AzureStorageServiceProperty [-ServiceType] <StorageServiceType> [-Context <IStorageContext>]
+ [<CommonParameters>]
+
+Update-AzureStorageServiceProperty [-ServiceType] <StorageServiceType> [-DefaultServiceVersion <String>]
+ [-PassThru] [-Context <IStorageContext>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
-
-The help of the 2 cmdlets can be found in: 
-- https://github.com/wastoresh/azure-powershell/blob/defaultserviceversion/src/Storage/Commands.Storage/help/Get-AzureStorageBlobDefaultServiceVersion.md
-- https://github.com/wastoresh/azure-powershell/blob/defaultserviceversion/src/Storage/Commands.Storage/help/Update-AzureStorageBlobDefaultServiceVersion.md
 
 ### Changed cmdlet
 None
