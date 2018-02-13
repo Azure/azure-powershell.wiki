@@ -18,7 +18,7 @@
 
  * Sample of end-to-end usage
 
-`PS C:\windows\system32> Set-AzureStorageBlobDefaultServiceVersion-DefaultServiceVersion 2017-04-17`
+`PS C:\windows\system32> Update-AzureStorageBlobDefaultServiceVersion-DefaultServiceVersion 2017-04-17`
 
 `PS C:\windows\system32> Get-AzureStorageBlobDefaultServiceVersion`
 
@@ -33,14 +33,14 @@
 
 Get-AzureStorageBlobDefaultServiceVersion[-Context <IStorageContext>] [<CommonParameters>]
 
-Set-AzureStorageBlobDefaultServiceVersion[-DefaultServiceVersion] <String> [-PassThru]
+Update-AzureStorageBlobDefaultServiceVersion[-DefaultServiceVersion] <String> [-PassThru]
  [-Context <IStorageContext>] [<CommonParameters>]
 ```
 
 
 The help of the 2 cmdlets can be found in: 
 - https://github.com/wastoresh/azure-powershell/blob/defaultserviceversion/src/Storage/Commands.Storage/help/Get-AzureStorageBlobDefaultServiceVersion.md
-- https://github.com/wastoresh/azure-powershell/blob/defaultserviceversion/src/Storage/Commands.Storage/help/Set-AzureStorageBlobDefaultServiceVersion.md
+- https://github.com/wastoresh/azure-powershell/blob/defaultserviceversion/src/Storage/Commands.Storage/help/Update-AzureStorageBlobDefaultServiceVersion.md
 
 ### Changed cmdlet
 None
