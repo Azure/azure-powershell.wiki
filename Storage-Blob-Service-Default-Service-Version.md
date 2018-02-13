@@ -42,7 +42,7 @@
 
 `Cors                                : `
 
-`DefaultServiceVersion               : 2017-07-29`
+`DefaultServiceVersion               : 2017-04-17`
 
 
 ## Syntax changes
