@@ -16,8 +16,5 @@ Welcome to the azure-powershell wiki!
 * [Microsoft Azure Store Cmdlets](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-Store-Cmdlets)
 * [Microsoft Azure Websites Diagnostics Cmdlets](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-Websites-Diagnostics-Cmdlets)
 
-# Related Cmdlets
-* [Microsoft Azure Active Directory](http://technet.microsoft.com/en-us/library/jj151815.aspx)
-* [Microsoft Azure Backup](http://technet.microsoft.com/en-us/library/hh770400.aspx)
-* [Microsoft Azure BizTalk](http://msdn.microsoft.com/en-us/library/Azure/dn232360.aspx)
-* [Microsoft Azure HDInsight](http://www.microsoft.com/en-us/download/details.aspx?id=40724)
+# Miscellaneous
+* [Preview Modules Table](https://github.com/Azure/azure-powershell/wiki/Preview-Modules)
