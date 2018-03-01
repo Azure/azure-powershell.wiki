@@ -99,7 +99,7 @@ Another way to build the project is by using the `Repo-Tasks` module found in th
 1. In the `tools` folder of the repository, double-click `PS-VSPrompt.lnk`
     - This opens up a terminal that acts as PowerShell and VS Developer Command Prompt
 2. Run `Import-Module .\Repo-Tasks.psd1`
-    - This imports a [module containing cmdlets and functions that help with miscellaneous environment tasks](https://github.com/Azure/azure-powershell/blob/preview/documentation/Repo-Tasks-Module.md)
+    - This imports a [module containing cmdlets and functions that help with miscellaneous environment tasks](https://github.com/Azure/azure-powershell/blob/preview/documentation/testing-docs/repo-tasks-module.md)
 3. Run the `Start-Build` cmdlet to do a full build of the project
     - This builds each of the individual projects in the repository
 
