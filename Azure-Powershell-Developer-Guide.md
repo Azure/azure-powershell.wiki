@@ -246,7 +246,7 @@ All cmdlets that are created must have accompanying help that is displayed when 
 
 Each cmdlet has a markdown file that contains the help content that is displayed in PowerShell; these markdown files are created (and maintained) using the platyPS module.
 
-For complete documentation, see [`help-generation.md`](https://github.com/Azure/azure-powershell/blob/preview/documentation/help-generation.md) in the `documentation` folder.
+For complete documentation, see [`help-generation.md`](https://github.com/Azure/azure-powershell/blob/preview/documentation/development-docs/help-generation.md) in the `documentation` folder.
 
 ## Updating the Installer
 
