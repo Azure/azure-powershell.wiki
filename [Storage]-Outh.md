@@ -27,10 +27,10 @@ Feature Team plan to public preview on Build
 * User will request an access token with audience https://storage.azure.com, and then use the token to access the specific Storage Account.
 * You can see more detail of the feature in https://microsoft.sharepoint.com/:w:/t/XStore/Ecm4aXUVnABLjhxOjPbvouUBv48tyB_rf-zUvfpgyGtOwg?e=419bb9007dcb43d4811bcd3f9b565210
 > * Piping scenarios / how these cmdlets are used with existing cmdlets  
-* Will add a new Authentication -OAuth to existing cmdlet "New-AzureStorageContext", and will create OAuth Storage Context with the cmdlets, and use it in Following data plane cmdlets (like create container, upload blob ...)
+* Will add a new Authentication -OAuth to existing cmdlet "New-AzureStorageContext", and will create OAuth Storage Context with the cmdlets, and then use the storage context in Following data plane cmdlets (like create container, upload blob ...)
 
 > * Sample of end-to-end usage
-1.	Login (I tested with user credential or service principle, both works)
+1.	Login 
 
 `Login-AzureRMAccount `
 
