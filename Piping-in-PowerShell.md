@@ -7,14 +7,18 @@ There are two main scenarios that we wish to enable in cmdlets for Azure PowerSh
 ## Using the `InputObject` parameter
 
 ### Short explanation
-For all resources, InputObject should be implemented for the Remove/Set/Update cmdlets (and any other cmdlet where an existing resource is being operated on). The implementation of this will be a new parameter set:
+For all resources, `InputObject` should be implemented for the Remove/Set/Update cmdlets (and any other cmdlet where an existing resource is being operated on). The implementation of this will be a new parameter set:
+
 ```powershell
 Remove/Set/Update-AzureRm<ExampleResource> -InputObject <TypeOfExampleResource> <Other parameters that cannot be obtained from TypeOfExampleResource>
 ```
-For all child resources, InputObject should also be implemented for the Get/New cmdlets.  The implementation of this will be a new parameter set:
+
+For all child resources, `InputObject` should also be implemented for the Get/New cmdlets.  The implementation of this will be a new parameter set:
+
 ```powershell
 Get/New-AzureRm<ExampleResource> -InputObject <TypeOfParentOfExampleResource> <Other parameters that cannot be obtained from TypeOfParentOfExampleResource>
 ```
+
 ### Long explanation
 This scenario should be used when piping objects around within the same module. For example, if you have a set of `Get-AzureRmFoo`, `Remove-AzureRmFoo`, and `Set-AzureRmFoo` cmdlets, the `Remove-AzureRmFoo` and `Set-AzureRmFoo` cmdlets should have a parameter set that takes the `InputObject` parameter of type `PSFoo` so that a user can do the following:
 
@@ -64,11 +68,14 @@ Remove-AzureRmFooBar -InputObject $fooBar
 ## Using the `ResourceId` parameter
 
 ### Short explanation
-For all resources, ResourceId should be implemented for the Remove/Set/Update cmdlets (and any other cmdlet where an existing resource is being operated on). The implementation of this will be a new parameter set:
+For all resources, `ResourceId` should be implemented for the Remove/Set/Update cmdlets (and any other cmdlet where an existing resource is being operated on). The implementation of this will be a new parameter set:
+
 ```powershell
 Remove/Set/Update-AzureRm<ExampleResource> -ResourceId <string (accepts ExampleResource ResourceId> <Other parameters that cannot be obtained from ExampleResource ResourceId>
 ```
-For all child resources, ResourceId should also be implemented for the Get/New cmdlets.  The implementation of this will be a new parameter set:
+
+For all child resources, `ResourceId` should also be implemented for the Get/New cmdlets.  The implementation of this will be a new parameter set:
+
 ```powershell
 Get/New-AzureRm<ExampleResource> -ResourceId <string (accepts ResourceId of the parent of ExampleResource> <Other parameters that cannot be obtained from the ResourceId of the parent of ExampleResource>
 ```
