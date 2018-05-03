@@ -119,8 +119,8 @@ Remove/Set/Update-AzureRm<ExampleResource> -ResourceId <string (accepts ExampleR
 For example, for child resource "Widget" with parent "Foo", there will be these three parameter sets for Remove:
 ```powershell
 Remove-AzureRmWidget -ResourceGroupName <string> -FooName <string> -Name <string>
-Remove-AzureRmWidget -WidgetObject <Widget>
-Remove-AzureRmWidget -WidgetResourceId <string>
+Remove-AzureRmWidget -InputObject <Widget>
+Remove-AzureRmWidget -ResourceId <string>
 ```
 For all child resources, Get/New cmdlets will also have these three parameter sets:
 ```powershell
@@ -131,8 +131,8 @@ Get/New-AzureRm<ExampleResource> -ResourceId <string (accepts ResourceId of the 
 For example, for child resource "Widget" with parent "Foo", there will be these three parameter sets for New:
 ```powershell
 New-AzureRmWidget -ResourceGroupName <string> -FooName <String> -Name <string>
-New-AzureRmWidget -InputObject <Foo> -Name <string>
-New-AzureRmWidget -ResourceId <string> -Name <string>
+New-AzureRmWidget -WidgetObject <Foo> -Name <string>
+New-AzureRmWidget -WidgetResourceId <string> -Name <string>
 ```
 
 # Piping in PowerShell (additional information)
