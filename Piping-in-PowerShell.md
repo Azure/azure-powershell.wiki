@@ -16,7 +16,7 @@ Remove/Set/Update-AzureRm<ExampleResource> -InputObject <TypeOfExampleResource> 
 For all child resources, `InputObject` should also be implemented for the Get/New cmdlets.  The implementation of this will be a new parameter set:
 
 ```powershell
-Get/New-AzureRm<ExampleResource> -InputObject <TypeOfParentOfExampleResource> <Other parameters that cannot be obtained from TypeOfParentOfExampleResource>
+Get/New-AzureRm<ExampleResource> -ParentObject <TypeOfParentOfExampleResource> <Other parameters that cannot be obtained from TypeOfParentOfExampleResource>
 ```
 
 ### Long explanation
@@ -77,7 +77,7 @@ Remove/Set/Update-AzureRm<ExampleResource> -ResourceId <string (accepts ExampleR
 For all child resources, `ResourceId` should also be implemented for the Get/New cmdlets.  The implementation of this will be a new parameter set:
 
 ```powershell
-Get/New-AzureRm<ExampleResource> -ResourceId <string (accepts ResourceId of the parent of ExampleResource> <Other parameters that cannot be obtained from the ResourceId of the parent of ExampleResource>
+Get/New-AzureRm<ExampleResource> -ParentResourceId <string (accepts ResourceId of the parent of ExampleResource> <Other parameters that cannot be obtained from the ResourceId of the parent of ExampleResource>
 ```
 
 ### Long explanation
@@ -119,8 +119,8 @@ Remove/Set/Update-AzureRm<ExampleResource> -ResourceId <string (accepts ExampleR
 For example, for child resource "Widget" with parent "Foo", there will be these three parameter sets for Remove:
 ```powershell
 Remove-AzureRmWidget -ResourceGroupName <string> -FooName <string> -Name <string>
-Remove-AzureRmWidget -InputObject <Widget>
-Remove-AzureRmWidget -ResourceId <string>
+Remove-AzureRmWidget -WidgetObject <Widget>
+Remove-AzureRmWidget -WidgetResourceId <string>
 ```
 For all child resources, Get/New cmdlets will also have these three parameter sets:
 ```powershell
