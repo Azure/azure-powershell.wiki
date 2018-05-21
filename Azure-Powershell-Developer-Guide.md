@@ -164,10 +164,10 @@ Add a new folder under `src/ResourceManager` with your service specific name (_e
 
  > Make sure that the `<SERVICE>.sln` file is saved in the `src/ResourceManager/<SERVICE>` folder.
 
- Once the solution is opened, open the `Solution Explorer` and right click on the project (not the top-level solution) and select `Remove`. Right click on the `<SERVICE>` solution and create a new project using `Add > New Project`, naming the new project `Commands.<SERVICE>`.
+ Once the solution is opened, open the `Solution Explorer` and right click on the project (not the top-level solution) and select `Remove`. Right click on the `<SERVICE>` solution and create a new `Class Library` project using `Add > New Project`, naming the new project `Commands.<SERVICE>`.
 
  Once created, right click on the `Commands.<SERVICE>` project in the `Solution Explorer` and select `Unload project`. Right click on the unloaded project and select `Edit Commands.<SERVICE>.csproj`. Once opened, ensure that the following things are changed:
- - The `RootNamespace` and `AssemblyNamespace` attributes of the project _must_ be changed to `Microsoft.Azure.Commands.<SERVICE>`. If these changes are not made, then the assembly produced from this project is not be signed and results in errors when users try to use your module.
+ - The `RootNamespace` and `AssemblyName` attributes of the project _must_ be changed to `Microsoft.Azure.Commands.<SERVICE>`. If these changes are not made, then the assembly produced from this project is not be signed and results in errors when users try to use your module.
  - Under the `Debug|AnyCPU` property group, change the `OutputPath` attribute to `..\..\..\Package\Debug\ResourceManager\AzureResourceManager\AzureRM.<SERVICE>`
  - Under the `Release|AnyCPU` property group, make the following changes:
     - Change the `OutputPath` attribute to `..\..\..\Package\Release\ResourceManager\AzureResourceManager\AzureRM.<SERVICE>`
