@@ -2,7 +2,7 @@ Welcome to the azure-powershell wiki!
 
 # Contribute to Microsoft Azure PowerShell
 * [Microsoft Azure PowerShell Developer Guide](https://github.com/Azure/azure-powershell/blob/preview/documentation/development-docs/azure-powershell-developer-guide.md)
-* [PowerShell Cmdlet Design Guidelines](https://github.com/Azure/azure-powershell/wiki/PowerShell-Cmdlet-Design-Guidelines)
+* [PowerShell Cmdlet Design Guidelines](https://github.com/Azure/azure-powershell/blob/preview/documentation/development-docs/azure-powershell-design-guidelines.md)
 * [Cmdlet Review Template](https://github.com/Azure/azure-powershell/wiki/Cmdlet-Review-Template)
 * [Piping in PowerShell](https://github.com/Azure/azure-powershell/wiki/Piping-in-PowerShell)
 
