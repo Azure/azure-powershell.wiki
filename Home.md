@@ -5,7 +5,7 @@ Welcome to the azure-powershell wiki!
 * [PowerShell Cmdlet Design Guidelines](https://github.com/Azure/azure-powershell/blob/master/documentation/development-docs/design-guidelines/README.md)
 * [Piping in PowerShell](https://github.com/Azure/azure-powershell/blob/master/documentation/development-docs/design-guidelines/piping-best-practices.md)
 * [Welcome On-board New RP with PowerShell Generator](https://github.com/Azure/azure-powershell/wiki/Welcome-On-board-New-RP-With-PowerShell-Generator)
-
+* [How to On-Board New RP with Azure PowerShell Generator](https://github.com/Azure/azure-powershell/wiki/How-to-On-Board-New-RP-with-Azure-PowerShell-Generator)
 # Cmdlet Reviews
 * [Cmdlet Review Page](https://github.com/Azure/azure-powershell-cmdlet-review-pr)
 
