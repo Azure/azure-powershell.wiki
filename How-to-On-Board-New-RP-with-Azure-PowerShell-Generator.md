@@ -1,4 +1,3 @@
-<font size="6"> How to On-Board New RP with Azure PowerShell Generator </font>
 - [Prerequisite](#prerequisite)
   - [Service Readiness](#service-readiness)
   - [Tools preparation](#tools-preparation)
