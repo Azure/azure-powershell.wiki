@@ -54,7 +54,8 @@ input-file:
 # If the swagger has not been put in the repo, you may uncomment the following line and refer to it locally
 # - (this-folder)/relative-path-to-your-swagger 
 
-module-version: 0.0.1
+# For new RP, the version is 0.1.0
+module-version: 0.1.0
 # Normally, title is the service name
 title: Databricks
 subject-prefix: $(service-name)
