@@ -139,6 +139,7 @@ Test supports 3 modes.
 - Playback
     - Switch Is ‘-Playback’
     - Run a mock test and data is from the json file generated in the record mode
+    - Before running the playback test, you will need to run **Clear-AzContext** first to clear the context
 
 ## Code Review
 Source code files needs to be checked in.
