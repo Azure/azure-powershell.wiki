@@ -1,8 +1,3 @@
-
-
-
-
-
 To enable the long path behavior in Windows 10:
 1. Go to Windows Start and type REGEDIT.
 1. Choose the Registry Editor.
@@ -21,3 +16,6 @@ To enable the long path behavior in Windows 10:
 The registry key's value will be cached by the system (per process) after the first call to an affected Win32 file or directory function. The registry key will not be reloaded during the lifetime of the process. In order for all apps on the system to recognize the value of the key, a machine restart might be required because some processes may have started before the key was set.
 
 Additionally, the registry key can also be controlled via the Group Policy in Computer Configuration > Administrative Templates > System > Filesystem > Enable NTFS long paths.
+
+Reference from [here](https://knowledge.autodesk.com/support/3ds-max/learn-explore/caas/sfdcarticles/sfdcarticles/The-Windows-10-default-path-length-limitation-MAX-PATH-is-256-characters.html)
+
