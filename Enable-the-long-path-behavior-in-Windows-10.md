@@ -1,3 +1,5 @@
+
+# Filesystem
 To enable the long path behavior in Windows 10:
 1. Go to Windows Start and type REGEDIT.
 1. Choose the Registry Editor.
@@ -19,3 +21,8 @@ Additionally, the registry key can also be controlled via the Group Policy in Co
 
 Reference from [here](https://knowledge.autodesk.com/support/3ds-max/learn-explore/caas/sfdcarticles/sfdcarticles/The-Windows-10-default-path-length-limitation-MAX-PATH-is-256-characters.html)
 
+# Git
+You can set git the support long file name.
+```powrshell
+git config --system core.longpaths true
+```
