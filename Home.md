@@ -17,3 +17,6 @@ Welcome to the azure-powershell wiki!
 
 # Miscellaneous
 * [Preview Modules Table](https://github.com/Azure/azure-powershell/wiki/Preview-Modules)
+
+# Troubleshooting
+* [Enable the long path](https://github.com/Azure/azure-powershell/wiki/Enable-the-long-path-behavior)
