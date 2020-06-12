@@ -156,6 +156,9 @@ Please follow steps below to debug if you run into any issues.
 - Add ‘-Break’ switch when executing the cmdlet
 - In Visual Studio Code, set break point and then press ‘F5’
 
+### Parameter type is `<ParameterAttribute>` in the generated docs
+Check if you are decorating your parameter with `[Parameter]` attribute. It should be `[Parameter()]`, or you could just remove the line.
+
 ## References
 - autorest.powershell doc -- https://github.com/Azure/autorest.powershell/tree/master/docs
 - Examples
