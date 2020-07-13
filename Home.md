@@ -15,8 +15,5 @@ Welcome to the azure-powershell wiki!
 * [Microsoft Azure Store Cmdlets](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-Store-Cmdlets)
 * [Microsoft Azure Websites Diagnostics Cmdlets](https://github.com/Azure/azure-powershell/wiki/Microsoft-Azure-Websites-Diagnostics-Cmdlets)
 
-# Miscellaneous
-* [Preview Modules Table](https://github.com/Azure/azure-powershell/wiki/Preview-Modules)
-
 # Troubleshooting
 * [Enable the long path](https://github.com/Azure/azure-powershell/wiki/Enable-the-long-path-behavior)
