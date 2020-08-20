@@ -17,3 +17,4 @@ Welcome to the azure-powershell wiki!
 
 # Troubleshooting
 * [Enable the long path](https://github.com/Azure/azure-powershell/wiki/Enable-the-long-path-behavior)
+* [Updating Azure.Core](https://github.com/Azure/azure-powershell/wiki/Updating-Azure.Core)
