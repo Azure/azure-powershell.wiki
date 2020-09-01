@@ -151,7 +151,7 @@ Source code files needs to be checked in.
 Please file a PR containing the source code above in https://github.com/Azure/azure-powershell/tree/generation/src.
 
 ## Troubleshooting
-### How to debug
+### How to debug generated code
 Please follow steps below to debug if you run into any issues.
 - Add ‘-Break’ switch when executing the cmdlet
 - In Visual Studio Code, set break point and then press ‘F5’
