@@ -131,15 +131,24 @@ Regarding to the Pester test stubs, we will generate one test case per parameter
 After you have completed the test cases, you may run ‘test-module.ps1’ to run the test.
 Test supports 3 modes.
 - Live
-    - Switch is ‘-Live’
+    - Switch is `-Live`
     - Run a live test
+    ```powershell
+    ./test-module.ps1 -live
+    ```
 - Record
-    - Switch is ‘-Record’
+    - Switch is `-Record`
     - Run a live test and meanwhile record the response from server in a local json file
+    ```powershell
+    ./test-module.ps1 -Record
+    ```
 - Playback
-    - Switch Is ‘-Playback’
+    - Switch Is `-Playback`
     - Run a mock test and data is from the json file generated in the record mode
     - Before running the playback test, you will need to run **Clear-AzContext** first to clear the context
+    ```powershell
+    ./test-module.ps1 -Playback
+    ```
 
 ## Code Review
 Source code files needs to be checked in.
