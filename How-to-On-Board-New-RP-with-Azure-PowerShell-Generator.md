@@ -15,6 +15,9 @@
   - [How to Implement Tests](#how-to-implement-tests)
   - [Test Recording](#test-recording)
 - [Code Review](#code-review)
+- [Sync Module From Generate Branch To Master](#sync-module-from-generate-branch-to-master)
+  - [Stuff Under **Generate** Branch](#stuff-under-generate-branch)
+  - [Stuff Under **Master** Branch](#stuff-under-master-branch)
 - [Troubleshooting](#troubleshooting)
   - [How to debug generated code](#how-to-debug-generated-code)
   - [Parameter type is `<ParameterAttribute>` in the generated docs](#parameter-type-is-parameterattribute-in-the-generated-docs)
@@ -168,6 +171,23 @@ Source code files needs to be checked in.
 - docs/*
 Please file a PR containing the source code above in https://github.com/Azure/azure-powershell/tree/generation/src.
 
+## Sync Module From Generate Branch To Master
+**This is for Powershell team members.**
+
+I suggest user to clone `Azure/azure-powershell` repo twice, one for master branch and another for generate branch.
+### Stuff Under **Generate** Branch
+To sync the code from master, you need generate the code under the generate branch repo by using autorest first.
+```powershell
+.\tools\CodeGen\GenerateForMaster.ps1
+```
+### Stuff Under **Master** Branch
+Then you can move the code from generate branch to master based branch by using following script.
+```powershell
+Import-Module .\tools\Gen2Master\MoveFromGeneration2Master.ps1
+Move-Generation2Master -SourcePath ..\azure-powershell-generation-db\src\SpringCloud -DestPath .\src\
+```
+Another thing need when the module first add to master is to update `documentation/azure-powershell-modules.md` by following the format.
+
 ## Troubleshooting
 ### How to debug generated code
 Please follow steps below to debug if you run into any issues.
@@ -182,6 +202,3 @@ Check if you are decorating your parameter with `[Parameter]` attribute. It shou
 - Examples
   - See https://github.com/Azure/azure-powershell/tree/generation/src/Databricks for a simple example
   - See https://github.com/Azure/azure-powershell/tree/generation/src for more complex examples
-
-
-
