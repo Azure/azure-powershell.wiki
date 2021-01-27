@@ -50,6 +50,9 @@ The content of the guide will try to cover the whole process to on-board a new s
 - Create a readme.md under the folder you just created and following is the template of the readme.md you may get started from. See https://github.com/Azure/azure-powershell/blob/generation/src/Databricks/readme.md for a full example.
 
 ```
+### AutoRest Configuration
+> see https://aka.ms/autorest
+
 require:
 # readme.azure.noprofile.md is the common configuration file
   - $(this-folder)/../readme.azure.noprofile.md
