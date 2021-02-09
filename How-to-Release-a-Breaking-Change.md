@@ -6,7 +6,7 @@ Add the [breaking change notifications](https://github.com/Azure/azure-powershel
 Please note breaking change notification should be released 2 sprints ahead of the breaking change itself is released.
 
 ## Release the breaking changes
-Breaking changes can only be release in major release, usually twice a year. Please refer to [Release schedule](https://github.com/Azure/azure-powershell/milestones)
+Breaking changes can only be release in major release, usually twice a year. Please refer to [Release Schedule](https://github.com/Azure/azure-powershell/milestones).
 Please commit your breaking changes to master in the sprint of major release.
 In the commit, you should
 - suppress the breaking change error in "tools/StaticAnalysis/Exceptions/${ModuleName}/BreakingChangeIssues.csv"
