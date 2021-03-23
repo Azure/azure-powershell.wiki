@@ -181,7 +181,7 @@ I suggest user to clone `Azure/azure-powershell` repo twice, one for master bran
 ### Stuff Under **Generate** Branch
 To sync the code from master, you need generate the code under the generate branch repo by using autorest first.
 ```powershell
-.\tools\CodeGen\GenerateForMaster.ps1
+.\tools\CodeGen\generate.ps1
 ```
 ### Stuff Under **Master** Branch
 Then you can move the code from generate branch to master based branch by using following script.
