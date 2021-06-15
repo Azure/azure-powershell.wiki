@@ -154,7 +154,6 @@ Test supports 3 modes.
     ./test-module.ps1 -live
     ```
 - Record
-    - First you need setup the test record environment on your local machine by following [this document](https://github.com/Azure/azure-powershell/blob/master/documentation/testing-docs/using-azure-test-framework.md).
     - Switch is `-Record`
     - Run a live test and meanwhile record the response from server in a local json file
     ```powershell
