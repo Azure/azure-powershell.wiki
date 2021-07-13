@@ -97,11 +97,12 @@ Follow the link https://github.com/Azure/autorest.powershell/tree/master/tools/d
 Guide is located at https://github.com/Azure/autorest.powershell/blob/master/docs/directives.md.
 ### Code Level Customization
 Guide is located at https://github.com/Azure/autorest.powershell/blob/master/docs/customization.md
-### Code For In-Memory Object
-Currently most cmdlets are generated based on swagger operator. But sometime we need user to input complex model object. We usually have two ways for this situation: `let user construct a powershell hashmap object` and `offer user a cmdlet to construct the object`. The first way is supported by the generated code. If you want to create a cmdlet for user, we offer a script to generate the cmdlet. Here is the example of usage:
-```powershell
-Import-Module .\tools\GenerateInMemoryCreator.ps1
-New-InMemoryObjectScriptCreator -CsPath .\generated\api\Models\Api20201001Preview\CloudServiceVaultCertificate.cs -OutputDir .\custom -ModuleName CloudService
+### Directive for Creating Model Cmdlet
+Currently most cmdlets are generated based on swagger operator. But sometimes we need users to input complex model object. We usually have two ways for this situation: `let user construct a powershell hashmap object` and `offer user a cmdlet to construct the object`. The first way is supported by the generated code. If you want to create a cmdlet for user, we offer a directive for you to generate the cmdlet. Here is the example of usage (please add it in readme.md under the directive section and you should find all the models in generated/api/Models/Apixxxx) :
+```
+  - model-cmdlet:
+    - ModelA
+    - ModelB
 ```
 ### Common Modules
 In some cases, you may need to call cmdlets in other RP modules to complete a complex operation, and we put these common cmdlets in the helper, which may be required in your RP module. There are three common modules listed as below.
