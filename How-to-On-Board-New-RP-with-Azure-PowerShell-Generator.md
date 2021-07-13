@@ -197,6 +197,8 @@ Another thing need when the module first add to master is to update `documentati
 ## Troubleshooting
 ### How to debug generated code
 Please follow steps below to debug if you run into any issues.
+- Open your module folder in Visual Studio Code
+- After you generate and build your module, run `.\run-module.ps1 -Code`
 - Add ‘-Break’ switch when executing the cmdlet
 - In Visual Studio Code, set break point and then press ‘F5’
 
