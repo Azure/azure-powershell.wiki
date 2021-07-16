@@ -196,6 +196,8 @@ Another thing need when the module first add to master is to update `documentati
 
 ## Troubleshooting
 ### How to debug generated code
+**note: Instead of using Docker, you will need to setup the environment in you Windows for debug. Please see https://github.com/Azure/autorest.powershell/tree/main/docs#requirements for details.**
+
 Please follow steps below to debug if you run into any issues.
 - Open your module folder in Visual Studio Code
 - After you generate and build your module, run `.\run-module.ps1 -Code`
