@@ -9,6 +9,7 @@
   - [Code Level Customization](#code-level-customization)
   - [Code For In-Memory Object](#code-for-in-memory-object)
   - [Common Modules](#common-modules)
+- [Breaking Change](#Break-change-and-preview-message)
 - [Examples](#examples)
 - [Design Review](#design-review)
 - [Test](#test)
@@ -116,6 +117,10 @@ require:
   - $(this-folder)/../helpers/AppInsights/readme.noprofile.md
   - $(this-folder)/../helpers/ManagedIdentity/readme.noprofile.md
 ```
+
+## Break change and preview message
+If you want to add break change or preview message for your cmdlets, please refer to https://github.com/Azure/azure-powershell/blob/main/documentation/development-docs/breakingchange-for-autogen-module.md.
+
 ## Examples
 After you complete coding, you may need to add some examples for help and design review. You need to add the examples manually based on the generated example stubs under the example folder. And Ideally, you need to provide one example per parameter set.
 
