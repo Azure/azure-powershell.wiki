@@ -16,7 +16,7 @@
   - [How to Implement Tests](#how-to-implement-tests)
   - [Test Recording](#test-recording)
 - [Code Review](#code-review)
-- [Sync Module From Generate Branch To Master](#sync-module-from-generate-branch-to-master)
+- [Sync Module From Generate Branch To Main](#sync-module-from-generate-branch-to-main)
 - [Troubleshooting](#troubleshooting)
   - [How to debug generated code](#how-to-debug-generated-code)
   - [Parameter type is `<ParameterAttribute>` in the generated docs](#parameter-type-is-parameterattribute-in-the-generated-docs)
