@@ -180,7 +180,7 @@ Source code files needs to be checked in.
 - docs/*
 Please file a PR containing the source code above in https://github.com/Azure/azure-powershell/tree/generation/src.
 
-## Update module
+## Update Module
 1. Update your changes under the module folder in your branch which is checked out from **generation** branch.
 1. Submit a PR to **generation** branch for review.
 1. After the PR is merged, our team member will help to sync change to main branch.
