@@ -17,8 +17,6 @@
   - [Test Recording](#test-recording)
 - [Code Review](#code-review)
 - [Sync Module From Generate Branch To Master](#sync-module-from-generate-branch-to-master)
-  - [Stuff Under **Generate** Branch](#stuff-under-generate-branch)
-  - [Stuff Under **Master** Branch](#stuff-under-master-branch)
 - [Troubleshooting](#troubleshooting)
   - [How to debug generated code](#how-to-debug-generated-code)
   - [Parameter type is `<ParameterAttribute>` in the generated docs](#parameter-type-is-parameterattribute-in-the-generated-docs)
@@ -182,7 +180,12 @@ Source code files needs to be checked in.
 - docs/*
 Please file a PR containing the source code above in https://github.com/Azure/azure-powershell/tree/generation/src.
 
-## Sync Module From Generate Branch To Master
+## Update module
+1. Update your changes under the module folder in your branch which is checked out from **generation** branch.
+1. Submit a PR to **generation** branch for review.
+1. After the PR is merged, our team member will help to sync change to main branch.
+
+## Sync Module From Generate Branch To Main
 **This is for Powershell team members.**
 
 1. Use pipeline [azure-powershell - Code Gen](https://dev.azure.com/azure-sdk/public/_build?definitionId=2292) to create a branch **codegen/{ModuleName}** for PR.
