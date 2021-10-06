@@ -185,18 +185,10 @@ Please file a PR containing the source code above in https://github.com/Azure/az
 ## Sync Module From Generate Branch To Master
 **This is for Powershell team members.**
 
-I suggest user to clone `Azure/azure-powershell` repo twice, one for master branch and another for generate branch.
-### Stuff Under **Generate** Branch
-To sync the code from master, you need generate the code under the generate branch repo by using autorest first.
-```powershell
-.\tools\CodeGen\generate.ps1
-```
-### Stuff Under **Master** Branch
-Then you can move the code from generate branch to master based branch by using following script.
-```powershell
-Import-Module .\tools\Gen2Master\MoveFromGeneration2Master.ps1
-Move-Generation2Master -SourcePath ..\azure-powershell-generation-db\src\SpringCloud -DestPath .\src\
-```
+1. Use pipeline [azure-powershell - Code Gen](https://dev.azure.com/azure-sdk/public/_build?definitionId=2292) to create a branch **codegen/{ModuleName}** for PR.
+1. Add changelog on that branch **codegen/{ModuleName}**.
+1. Submit PR from **codegen/{ModuleName}** to main.
+
 Another thing need when the module first add to master is to update `documentation/azure-powershell-modules.md` by following the format.
 
 ## Troubleshooting
