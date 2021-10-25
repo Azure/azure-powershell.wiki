@@ -46,7 +46,7 @@ The content of the guide will try to cover the whole process to on-board a new s
 ## Code Generation
 ### Service Configuration
 - Create a folder with your service name in https://github.com/Azure/azure-powershell/tree/generation/src
-- Create a readme.md under the folder you just created and following is the template of the readme.md you may get started from. See https://github.com/Azure/azure-powershell/blob/generation/src/Databricks/readme.md for a full example.
+- Create a README.md under the folder you just created and following is the template of the README.md you may get started from. See https://github.com/Azure/azure-powershell/blob/generation/src/Databricks/README.md for a full example.
 
 ````
 ### AutoRest Configuration
@@ -97,7 +97,7 @@ Guide is located at https://github.com/Azure/autorest.powershell/blob/master/doc
 ### Code Level Customization
 Guide is located at https://github.com/Azure/autorest.powershell/blob/master/docs/customization.md
 ### Directive for Creating Model Cmdlet
-Currently most cmdlets are generated based on swagger operator. But sometimes we need users to input complex model object. We usually have two ways for this situation: `let user construct a powershell hashmap object` and `offer user a cmdlet to construct the object`. The first way is supported by the generated code. If you want to create a cmdlet for user, we offer a directive for you to generate the cmdlet. Here is the example of usage (please add it in readme.md under the directive section and you should find all the models in generated/api/Models/Apixxxx) :
+Currently most cmdlets are generated based on swagger operator. But sometimes we need users to input complex model object. We usually have two ways for this situation: `let user construct a powershell hashmap object` and `offer user a cmdlet to construct the object`. The first way is supported by the generated code. If you want to create a cmdlet for user, we offer a directive for you to generate the cmdlet. Here is the example of usage (please add it in README.md under the directive section and you should find all the models in generated/api/Models/Apixxxx) :
 ```
   - model-cmdlet:
     - ModelA
@@ -108,7 +108,7 @@ In some cases, you may need to call cmdlets in other RP modules to complete a co
 - AppInsights
 - MSI
 - Storage
-You just need to add following code in the readme.md to require them.
+You just need to add following code in the README.md to require them.
 ```
 require:
   - $(this-folder)/../helpers/Storage/readme.noprofile.md
@@ -173,7 +173,7 @@ Test supports 3 modes.
 
 ## Code Review
 Source code files needs to be checked in.
-- readme.md
+- README.md
 - custom/*
 - examples/*
 - test/*
