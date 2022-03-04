@@ -53,7 +53,7 @@ The content of the guide will try to cover the whole process to on-board a new s
 > see https://aka.ms/autorest
 
 ``` yaml
-# Please specify the commit id that included your features to make sure generated codes stable.
+# Please specify the commit id that includes your features to make sure generated codes stable.
 branch: 314f28163917b9cfc527f7776b5e4a1dea69d295
 require:
 # readme.azure.noprofile.md is the common configuration file
