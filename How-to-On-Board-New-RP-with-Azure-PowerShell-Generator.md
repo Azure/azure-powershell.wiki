@@ -35,7 +35,7 @@ The content of the guide will try to cover the whole process to on-board a new s
   - See https://dev.azure.com/azure-sdk/internal/_wiki/wikis/internal.wiki/10/Welcome-and-Onboarding for the detailed process of the swagger review
 - Some best practice when naming the operationId in the swagger
   - The operationId format is ‘\<Resource\>_\<Verb\>’
-  - Please see the bottom of  https://github.com/Azure/autorest.powershell/blob/master/powershell/autorest-configuration.md for the verb mapping between the \<Verb\> used in operationId and the \<Verb\> used in PowerShell, and the left part is the \<Verb\> used in operationId. Please try to select the verbs in the list.
+  - Please see the bottom of  https://github.com/Azure/autorest.powershell/blob/main/powershell/autorest-configuration.md for the verb mapping between the \<Verb\> used in operationId and the \<Verb\> used in PowerShell, and the left part is the \<Verb\> used in operationId. Please try to select the verbs in the list.
   - We will only provide New-* and Update-* cmdlets for a resource
     - So it is better the operationId for your PUT API should be named as ‘\<resource\>_Create’, which will prevent the Set-* cmdlets from being generated.
   - If you do not have a fully functional PATCH API for a resource, you may need to implement it through customization.
@@ -91,13 +91,13 @@ directive:
 
 ### Generate Code
 
-Follow the link https://github.com/Azure/autorest.powershell/tree/master/tools/docker to generate, build and run your service within a docker container.
+Follow the link https://github.com/Azure/autorest.powershell/tree/main/tools/docker to generate, build and run your service within a docker container.
 
 ## Customization
 ### Customization Through Directives
-Guide is located at https://github.com/Azure/autorest.powershell/blob/master/docs/directives.md.
+Guide is located at https://github.com/Azure/autorest.powershell/blob/main/docs/directives.md.
 ### Code Level Customization
-Guide is located at https://github.com/Azure/autorest.powershell/blob/master/docs/customization.md
+Guide is located at https://github.com/Azure/autorest.powershell/blob/main/docs/customization.md
 ### Directive for Creating Model Cmdlet
 Currently most cmdlets are generated based on swagger operator. But sometimes we need users to input complex model object. We usually have two ways for this situation: `let user construct a powershell hashmap object` and `offer user a cmdlet to construct the object`. The first way is supported by the generated code. If you want to create a cmdlet for user, we offer a directive for you to generate the cmdlet. Here is the example of usage (please add it in README.md under the directive section and you should find all the models in generated/api/Models/Apixxxx) :
 ```
@@ -194,7 +194,7 @@ Please file a PR containing the source code above in https://github.com/Azure/az
 1. Add changelog on that branch **codegen/{ModuleName}**.
 1. Submit PR from **codegen/{ModuleName}** to main.
 
-Another thing need when the module first add to master is to update `documentation/azure-powershell-modules.md` by following the format.
+Another thing need when the module first add to main is to update `documentation/azure-powershell-modules.md` by following the format.
 
 ## Troubleshooting
 ### How to debug generated code
@@ -210,7 +210,7 @@ Please follow steps below to debug if you run into any issues.
 Check if you are decorating your parameter with `[Parameter]` attribute. It should be `[Parameter()]`, or you could just remove the line.
 
 ## References
-- autorest.powershell doc -- https://github.com/Azure/autorest.powershell/tree/master/docs
+- autorest.powershell doc -- https://github.com/Azure/autorest.powershell/tree/main/docs
 - Examples
   - See https://github.com/Azure/azure-powershell/tree/generation/src/Databricks for a simple example
   - See https://github.com/Azure/azure-powershell/tree/generation/src for more complex examples
