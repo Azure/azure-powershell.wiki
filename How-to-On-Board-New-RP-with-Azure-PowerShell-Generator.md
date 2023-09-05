@@ -150,28 +150,153 @@ And in the test folder, there is a test file called utils.ps1. And in the file, 
 
 Regarding to the Pester test stubs, we will generate one test case per parameter set, and you should implement the test logic accordingly.
 
-### Test Recording
+### Test Modes
+
 After you have completed the test cases, you may run ‘test-module.ps1’ to run the test.
 Test supports 3 modes.
+
 - Live
-    - Switch is `-Live`
-    - Run a live test
+  - Switch is `-Live`
+  - Run a live test
+
     ```powershell
     ./test-module.ps1 -live
     ```
+
+  - In this mode, the tests will be run lively (sending requests to Azure services), no recording files will be saved.
+
 - Record
-    - Switch is `-Record`
-    - Run a live test and meanwhile record the response from server in a local json file
+  - Switch is `-Record`
+  - Run a live test and meanwhile record the response from server in a local json file
+
     ```powershell
     ./test-module.ps1 -Record
     ```
+
+  - In this mode, the tests will be run lively (sending requests to Azure services), and recording files will be saved as `<cmdlet-name>.Recording.json`.
+
 - Playback
-    - Switch Is `-Playback`
-    - Run a mock test and data is from the json file generated in the record mode
-    - Before running the playback test, you will need to run **Clear-AzContext** first to clear the context
-    ```powershell
+  - Switch Is `-Playback`
+  - Run a mock test and data is from the json file generated in the record mode
+  - Before running the playback test, you will need to run **Clear-AzContext** first to clear the context
+   
+  ```powershell
     ./test-module.ps1 -Playback
     ```
+
+  - In this mode, the tests will not send the requests to Azure services, but rely on recording files named as `<cmdlet-name>.Recording.json`. 
+
+### Run Specific Test Cases
+
+If you only want to run one or more specific test cases, here is the example. Provide the cmdlet names to parameter `TestName` and seperate them with `,`.
+
+```powershell
+./test-module.ps1 -TestName Get-AzDatabricksWorkspace
+```
+
+or
+
+```powershell
+./test-module.ps1 -TestName Get-AzDatabricksWorkspace,New-AzDatabricksWorkspace
+```
+
+#### Limitations on Supporting Recording Specific Cases
+
+If we only record some specific test cases, we may use a different subscription id from the previous one. In this case, after recording, you have to replace all old subscription ids with the new one.
+
+#### Use Previous Config in Recording
+
+In recording tests, we use `env.json` to save the test environment variables. Normally we use `setupEnv` function in `utils.ps1` file to prepare the environment. For example, in [src/Databricks/test/utils.ps1](https://github.com/Azure/azure-powershell/blob/dbe531320f982f0e77676fb7896e097f610c814b/src/Databricks/test/utils.ps1), we set an environment variable `workSpaceName1`:
+
+```powershell
+$workSpaceName1 = RandomString -allChars $false -len 6
+$env.Add("workSpaceName1", $workSpaceName1)
+``````
+
+In this case, the `env.json` will be updated with the new `$workSpaceName1` every time in recording tests. (Since it's a random string.)
+
+If we don't want to update `env.json` every time but only use the preview configured variables, we can use a parameter `-UsePreviousConfigForRecord`.
+
+Here are 2 steps:
+- Always use the function `$env.AddWithCache` instead of `$env.Add` to add the environment variables.
+- Add a new parameter `-UsePreviousConfigForRecord` to `test-module.ps1` if you want to use the previous config.
+
+Take `$workSpaceName1` in [src/Databricks/test/utils.ps1](https://github.com/Azure/azure-powershell/blob/dbe531320f982f0e77676fb7896e097f610c814b/src/Databricks/test/utils.ps1) for example, the script should be
+
+```powershell
+$workSpaceName1 = RandomString -allChars $false -len 6
+$env.AddWithCache("workSpaceName1", $workSpaceName1, $UsePreviousConfigForRecord)
+``````
+
+And run `test-module.ps1` like this:
+
+```powershell 
+./test-module.ps1 -TestName Get-AzDatabricksWorkspace -Record -UsePreviousConfigForRecord
+``````
+
+#### Avoid unnecessary loadings 
+
+**NOTE: You can skip this section if you're using the latest `autorest`.**
+
+An old version of `autorest` will generate tests with header like this (`<cmdlet-name>` should be the actual cmdlet name.):
+
+```powershell
+$loadEnvPath = Join-Path $PSScriptRoot 'loadEnv.ps1'
+if (-Not (Test-Path -Path $loadEnvPath)) {
+    $loadEnvPath = Join-Path $PSScriptRoot '..\loadEnv.ps1'
+}
+. ($loadEnvPath)
+$TestRecordingFile = Join-Path $PSScriptRoot '<cmdlet-name>.Recording.json'
+$currentPath = $PSScriptRoot
+while(-not $mockingPath) {
+    $mockingPath = Get-ChildItem -Path $currentPath -Recurse -Include 'HttpPipelineMocking.ps1' -File
+    $currentPath = Split-Path -Path $currentPath -Parent
+}
+. ($mockingPath | Select-Object -First 1).FullName
+``````
+
+This script will load `$loadEnvPath` and `$mockingPath` even if you are not running this test case.
+
+To avoid the unnecessary loadings, you can update the scripts to the new version:
+
+```powershell
+if(($null -eq $TestName) -or ($TestName -contains '<cmdlet-name>'))
+{
+  $loadEnvPath = Join-Path $PSScriptRoot 'loadEnv.ps1'
+  if (-Not (Test-Path -Path $loadEnvPath)) {
+      $loadEnvPath = Join-Path $PSScriptRoot '..\loadEnv.ps1'
+  }
+  . ($loadEnvPath)
+  $TestRecordingFile = Join-Path $PSScriptRoot '<cmdlet-name>.Recording.json'
+  $currentPath = $PSScriptRoot
+  while(-not $mockingPath) {
+      $mockingPath = Get-ChildItem -Path $currentPath -Recurse -Include 'HttpPipelineMocking.ps1' -File
+      $currentPath = Split-Path -Path $currentPath -Parent
+  }
+  . ($mockingPath | Select-Object -First 1).FullName
+}
+``````
+
+### Skip a Test
+
+If you don't want to run a test case at all but only want to keep it, you can add "-skip" to it. E.g.
+
+```powershell
+Describe '<cmdlet-name>' {
+    It '<parameter-set-name>' -skip {
+        ...
+    }
+}
+``````
+
+### Make a Test LiveOnly
+
+If you don't want to record a test case but only run it lively, you can add a "LiveOnly" tag to it. E.g.
+
+```powershell
+Describe 'New-AzDatabricksWorkspace' -Tag 'LiveOnly'{
+}
+``````
 
 ## Code Review
 Source code files needs to be checked in.
